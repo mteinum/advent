@@ -59,6 +59,7 @@ figure{margin:20px 0 0}
 .sch .mut{fill:var(--mut)}
 figcaption{font-size:13px;color:var(--mut);margin:8px 0 0}
 .photo{margin:0 0 8px}.photo img{display:block;width:100%;height:auto;border-radius:8px;background:#1a1410}
+.photo.cad{margin:20px 0 0}.photo.cad img{background:none;border-radius:0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
 td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -332,6 +333,10 @@ void loop() {
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
 <p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<figure class="photo cad">
+<img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem">
+<figcaption>Figur 3. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
+</figure>
 <p>Kortet kan være bunnplata i den 3D-printede staken, med lysdiodene montert rett under telyskoppene (38 mm). Bruker du ferdige LED-telys, er to hull for ledningene nok.</p>
 </section>
 
