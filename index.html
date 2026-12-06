@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Bit Advent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tørr datablad-humor, presist og lunt
+   IDEA: databladet til en tenkt brikke, ADV-2B, et 2-bit adventsregister
+   PICTURE: kretskort med to telys som utganger Q1/Q0, kobret til U1, pluss tidsdiagram
+   COLOUR and TYPE: loddemaske-grønn, hvit silketrykk, kobber, flamme-rav; Plex Sans + Plex Mono
+   LAYOUT: databladhode, kort i fullbredde, kontroller, sannhetstabell + tidsdiagram */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0d110f);--ink:light-dark(#141714,#e8ece6);--mut:light-dark(#5b625c,#98a29a);--line:light-dark(#d9dcd5,#27302a);--pcb:light-dark(#0b5a34,#0a4227);--pcbD:light-dark(#084a2a,#073220);--silk:#eef0e6;--cu:#c99a3d;--fl:#ffb547;--flC:#fff1c9;--hi:light-dark(#ffe6b8,#4a3612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.dsh{border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:18px 0 8px;font-size:14px;color:var(--mut)}
+.dsh b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding:24px 0 20px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
+.hero p{margin:6px 0 0;color:var(--mut);font-size:17px;max-width:60ch}
+.reg{text-align:right}
+.reg .v{font-size:clamp(44px,9vw,76px);line-height:1;font-weight:600;letter-spacing:.04em}
+.reg .l{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.reg{text-align:left}}
+</style>
+<div class="wrap">
+<div class="dsh mono"><span><b>ADV-2B</b> · 2-bit adventsregister</span><span>Datablad rev. A · <span id="yr"></span></span></div>
+<section class="hero">
+<div>
+<h1>2 Bit Advent</h1>
+<p id="sub">Leser klokka …</p>
+</div>
+<div class="reg mono" aria-live="polite"><div class="l">Q1 Q0</div><div class="v" id="regv">--</div><div class="l" id="regl"></div></div>
+</section>
+</div>
+
+<style>
+.board{background:var(--pcbD);padding:clamp(16px,3vw,36px) max(5vw,16px)}
+.board svg{display:block;width:100%;max-width:880px;height:auto;margin:0 auto}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite;transition:opacity .4s,transform .4s}
+.flame.r{animation-duration:1.9s;animation-delay:-.7s}
+.off .flame{opacity:0;animation:none;transform:scale(.2)}
+.glow,.led{transition:opacity .5s}.off .glow{opacity:0}.off .led{opacity:.15}
+.cand{cursor:pointer;outline:none}.cand:focus-visible .ring{stroke:var(--fl);stroke-width:4}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.94,1.06) rotate(-2deg)}50%{transform:scale(1.04,.95) rotate(1.5deg)}75%{transform:scale(.97,1.04) rotate(-1deg)}}
+.sk{fill:var(--silk);font-family:"IBM Plex Mono",monospace}
+.tr{stroke:var(--cu);stroke-width:5;fill:none;stroke-linejoin:round;opacity:.85}
+</style>
+<section class="board" aria-label="Kretskortet">
+<svg viewBox="0 0 680 380" role="img" aria-labelledby="bt">
+<title id="bt">Kretskort med to telys som utganger Q1 og Q0 koblet til brikken U1</title>
+<defs>
+<radialGradient id="g"><stop offset="0" stop-color="#ffb547" stop-opacity=".5"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0,-9 L2.6,-2.6 L9,-2.6 L3.9,1.9 L5.8,8.4 L0,4.5 L-5.8,8.4 L-3.9,1.9 L-9,-2.6 L-2.6,-2.6Z"/>
+<g id="hole"><circle r="11" fill="var(--cu)"/><circle r="6" fill="var(--pcbD)"/></g>
+</defs>
+<rect x="8" y="8" width="664" height="364" rx="18" fill="var(--pcb)"/>
+<rect x="8" y="8" width="664" height="364" rx="18" fill="none" stroke="var(--silk)" stroke-opacity=".25" stroke-width="2"/>
+<use href="#hole" x="36" y="36"/><use href="#hole" x="644" y="36"/><use href="#hole" x="36" y="344"/><use href="#hole" x="644" y="344"/>
+<path class="tr" d="M300 300 H230 L200 270 V230"/>
+<path class="tr" d="M380 300 H450 L480 270 V230"/>
+<path class="tr" d="M300 316 H120 L90 286 V120"/><circle cx="90" cy="120" r="7" fill="var(--cu)"/>
+<path class="tr" d="M380 316 H560 L590 286 V120"/><circle cx="590" cy="120" r="7" fill="var(--cu)"/>
+<text class="sk" x="90" y="100" text-anchor="middle" font-size="12">CLK</text>
+<text class="sk" x="590" y="100" text-anchor="middle" font-size="12">RST</text>
+<text class="sk" x="90" y="84" text-anchor="middle" font-size="11" opacity=".7">søndag</text>
+<text class="sk" x="590" y="84" text-anchor="middle" font-size="11" opacity=".7">25. des</text>
+<g id="c0" class="cand">
+ <circle class="glow" cx="200" cy="140" r="125" fill="url(#g)"/>
+ <circle class="ring" cx="200" cy="145" r="84" fill="none" stroke="var(--cu)" stroke-width="6"/>
+ <circle cx="200" cy="145" r="72" fill="#c9ccd0" stroke="#9aa0a6" stroke-width="2"/>
+ <circle cx="200" cy="145" r="63" fill="#fbf8f1"/>
+ <line x1="200" y1="145" x2="200" y2="128" stroke="#3a2e25" stroke-width="3" stroke-linecap="round"/>
+ <path class="flame" d="M200 62 C214 86 220 104 213 118 C208 128 192 128 187 118 C180 104 186 86 200 62Z" fill="var(--fl)"/>
+ <path class="flame" d="M200 92 C206 104 208 112 205 119 C202 124 198 124 195 119 C192 112 194 104 200 92Z" fill="var(--flC)"/>
+ <circle class="led" cx="268" cy="70" r="7" fill="var(--fl)"/>
+</g>
+<g id="c1" class="cand">
+ <circle class="glow" cx="480" cy="140" r="125" fill="url(#g)"/>
+ <circle class="ring" cx="480" cy="145" r="84" fill="none" stroke="var(--cu)" stroke-width="6"/>
+ <circle cx="480" cy="145" r="72" fill="#c9ccd0" stroke="#9aa0a6" stroke-width="2"/>
+ <circle cx="480" cy="145" r="63" fill="#fbf8f1"/>
+ <line x1="480" y1="145" x2="480" y2="128" stroke="#3a2e25" stroke-width="3" stroke-linecap="round"/>
+ <path class="flame r" d="M480 62 C494 86 500 104 493 118 C488 128 472 128 467 118 C460 104 466 86 480 62Z" fill="var(--fl)"/>
+ <path class="flame r" d="M480 92 C486 104 488 112 485 119 C482 124 478 124 475 119 C472 112 474 104 480 92Z" fill="var(--flC)"/>
+ <circle class="led" cx="548" cy="70" r="7" fill="var(--fl)"/>
+</g>
+<text class="sk" x="200" y="250" text-anchor="middle" font-size="14">D1 · Q1 · 2¹</text>
+<text class="sk" x="480" y="250" text-anchor="middle" font-size="14">D2 · Q0 · 2⁰</text>
+<text class="sk" x="268" y="54" text-anchor="middle" font-size="11" id="b0">0</text>
+<text class="sk" x="548" y="54" text-anchor="middle" font-size="11" id="b1">0</text>
+<rect x="300" y="278" width="80" height="56" rx="4" fill="#1b1d1c"/>
+<circle cx="312" cy="290" r="3" fill="#555"/>
+<text x="340" y="311" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="#d8d8d0">ADV-2B</text>
+<g fill="#b8b8b0"><rect x="290" y="296" width="10" height="4"/><rect x="290" y="312" width="10" height="4"/><rect x="380" y="296" width="10" height="4"/><rect x="380" y="312" width="10" height="4"/></g>
+<text class="sk" x="340" y="352" text-anchor="middle" font-size="12">U1</text>
+<g fill="var(--silk)"><use href="#star" x="340" y="60"/><use href="#star" x="316" y="76" opacity=".6"/><use href="#star" x="364" y="76" opacity=".6"/></g>
+<text class="sk" x="340" y="120" text-anchor="middle" font-size="15">2 Bit Advent</text>
+<text class="sk" x="340" y="140" text-anchor="middle" font-size="11" opacity=".7">rev. A · ikke rør flammen</text>
+<text class="sk" x="640" y="364" text-anchor="end" font-size="10" opacity=".6">made with ♥ and off-by-one</text>
+</svg>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:22px 0 4px}
+.ctl span{font-size:14px;color:var(--mut);margin-right:4px}
+.ctl button{font:500 15px "IBM Plex Mono",monospace;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
+.note{color:var(--mut);font-size:14px;margin:4px 0 0;min-height:1.5em}
+</style>
+<div class="wrap">
+<nav class="ctl" aria-label="Velg søndag"><span>Klokkepuls</span>
+<button data-w="0">nå</button><button data-w="1">clk 1</button><button data-w="2">clk 2</button><button data-w="3">clk 3</button><button data-w="4">clk 4</button>
+</nav>
+<p class="note" id="note"></p>
+</div>
+
+<style>
+.spec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:32px 0 8px}
+@media(max-width:760px){.spec{grid-template-columns:1fr}}
+.spec h2{font-size:17px;font-weight:600;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.on td{background:var(--hi)}
+.fig{position:relative;height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mut);margin:8px 0 0}
+</style>
+<div class="wrap">
+<section class="spec">
+<div>
+<h2>Sannhetstabell</h2>
+<table class="mono"><thead><tr><th>Q1</th><th>Q0</th><th class="n">Søndag</th><th class="n">Dato</th></tr></thead><tbody id="tt"></tbody></table>
+<p class="cap">Utgangen er nullindeksert: 00 betyr 1. søndag. Dette er en feature.</p>
+</div>
+<div>
+<h2>Tidsdiagram</h2>
+<div class="fig"><svg id="td" aria-label="Tidsdiagram for CLK, Q1 og Q0 gjennom advent"></svg></div>
+<p class="cap">Stigende flanke på CLK hver adventssøndag. RST ved jul. Den stiplede linja er nå.</p>
+</div>
+</section>
+</div>
+
+<style>
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:2px solid var(--ink);margin-top:32px;padding:20px 0 48px}
+.foot h3{font-size:15px;font-weight:600;margin:0 0 4px}
+.foot p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
+</style>
+<div class="wrap">
+<section class="foot">
+<div><h3>Elektriske egenskaper</h3><p class="mono" style="font-size:14px">Forsyning: 2 × telys<br>Effekt: ca. 30–40 W termisk per lys<br>Brenntid: ca. 4 t per lys</p></div>
+<div><h3>Bruk</h3><p>Trykk på et lys for å sette biten selv. Ellers følger registeret datoen og regner ut søndagene for inneværende år.</p></div>
+<div><h3>Kjente feil</h3><p>Før 1. søndag finnes ingen gyldig tilstand, siden 00 allerede er tatt. Registeret står da som udefinert, XX.</p></div>
+</section>
+</div>
+
+<script>
+{
+const M=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+const fmt=d=>d.getDate()+'. '+M[d.getMonth()];
+const day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((b-a)/864e5);
+const today=day(new Date());
+function sundays(y){const x=new Date(y,11,25),dw=x.getDay();const a4=add(x,-(dw===0?7:dw));return[add(a4,-21),add(a4,-14),add(a4,-7),a4]}
+let y=today.getFullYear();
+if(today.getMonth()===0&&today.getDate()<=6) y--;
+const S=sundays(y),X=new Date(y,11,25);
+let autoW,msg;
+if(today<S[0]){autoW=0;msg='Ingen klokkepuls ennå. Første flanke kommer '+fmt(S[0])+', om '+diff(today,S[0])+' dager.'}
+else if(today>=X){autoW=4;msg='Jul. Registeret holder 11 til RST.'}
+else{autoW=Math.min(4,Math.floor(diff(S[0],today)/7)+1);
+ msg=(diff(S[autoW-1],today)===0?'Flanke i dag. ':'Siste flanke '+fmt(S[autoW-1])+'. ')+(autoW<4?'Neste om '+diff(today,S[autoW])+' dager, '+fmt(S[autoW])+'.':'Julaften om '+diff(today,new Date(y,11,24))+' dager.')}
+document.getElementById('yr').textContent=y;
+let bits=[0,0],mode=0;
+const c=[document.getElementById('c0'),document.getElementById('c1')];
+const $=id=>document.getElementById(id);
+function cur(){return mode===0&&autoW===0?null:bits[0]*2+bits[1]}
+function render(){
+ const v=cur();
+ c.forEach((g,i)=>{g.classList.toggle('off',!bits[i]);$('b'+i).textContent=bits[i];g.setAttribute('aria-label',(i?'Q0':'Q1')+', '+(bits[i]?'tent':'slukket'))});
+ $('regv').textContent=v===null?'XX':''+bits[0]+bits[1];
+ $('regl').textContent=v===null?'udefinert':'= '+(v+1)+'. søndag';
+ $('sub').textContent=v===null?'Registeret venter på første klokkepuls.':'Utgang '+bits[0]+bits[1]+': '+(v+1)+'. søndag i advent, '+fmt(S[v])+'.';
+ document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.w===mode)));
+ $('note').textContent=mode===0?msg:'Manuelt satt til '+(v+1)+'. søndag. Velg «nå» for å følge klokka igjen.';
+ $('tt').innerHTML=S.map((d,i)=>'<tr'+(i===v?' class="on"':'')+'><td>'+(i>>1)+'</td><td>'+(i&1)+'</td><td class="n">'+(i+1)+'.</td><td class="n">'+fmt(d)+'</td></tr>').join('');
+ draw();
+}
+function setW(m){mode=m;const w=m===0?autoW:m;bits=w===0?[0,0]:[((w-1)>>1)&1,(w-1)&1];render()}
+document.querySelectorAll('[data-w]').forEach(x=>x.addEventListener('click',()=>setW(+x.dataset.w)));
+c.forEach((g,i)=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
+ const t=()=>{bits[i]^=1;mode=bits[0]*2+bits[1]+1;render()};
+ g.addEventListener('click',t);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+const s=$('td');
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const narrow=W<520,L=narrow?34:44,R=10,t0=add(S[0],-5),t1=add(X,2),span=diff(t0,t1);
+ const x=d=>L+(W-L-R)*diff(t0,d)/span;
+ const lanes=[['CLK',30],['Q1',90],['Q0',150]],hgt=28;
+ const ink='currentColor';
+ let o='';
+ lanes.forEach(([n,yy])=>{o+='<text x="0" y="'+(yy+4)+'" font-family="IBM Plex Mono" font-size="13" fill="'+ink+'">'+n+'</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(yy+hgt/2)+'" y2="'+(yy+hgt/2)+'" stroke="'+ink+'" stroke-opacity=".08"/>'});
+ let p='M'+L+' 44';
+ S.forEach(d=>{const a=x(d);p+=' H'+a+' V16 H'+(a+6)+' V44'});
+ p+=' H'+(W-R);
+ o+='<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="2"/>';
+ const sig=b=>{let q='',pts=[[t0,null]].concat(S.map((d,i)=>[d,(i>>b)&1])).concat([[X,null]]);
+  for(let i=0;i<pts.length-1;i++){const a=x(pts[i][0]),e=x(pts[i+1][0]),v=pts[i][1],base=b?90:150;
+   if(v===null){q+='<rect x="'+a+'" y="'+base+'" width="'+(e-a)+'" height="'+hgt+'" fill="'+ink+'" fill-opacity=".07"/>';continue}
+   const yy=v?base:base+hgt;q+='<path d="M'+a+' '+(base)+' V'+(base+hgt)+' M'+a+' '+yy+' H'+e+'" stroke="var(--fl)" stroke-width="3" fill="none"/>'}
+  return q};
+ o+=sig(1)+sig(0);
+ if(!narrow)S.forEach((d,i)=>{o+='<text x="'+x(d)+'" y="206" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="'+ink+'" fill-opacity=".6">'+fmt(d)+'</text>'});
+ else S.forEach((d,i)=>{o+='<text x="'+x(d)+'" y="206" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="'+ink+'" fill-opacity=".6">'+(i+1)+'</text>'});
+ const nd=mode===0?today:S[cur()];
+ if(nd>=t0&&nd<=t1){const a=x(nd);o+='<line x1="'+a+'" x2="'+a+'" y1="8" y2="186" stroke="'+ink+'" stroke-dasharray="4 4" stroke-width="1.5"/>'}
+ s.innerHTML=o;
+}
+s.style.color='var(--ink)';
+const ro=new ResizeObserver(draw);ro.observe(s);
+setW(0);
+}
+</script>
+</body>
+</html>
