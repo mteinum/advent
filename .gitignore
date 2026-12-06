@@ -1,2 +1,8 @@
 .DS_Store
 blender/render/
+kicad/*-backups/
+kicad/*.kicad_prl
+kicad/fp-info-cache
+kicad/_autosave-*
+kicad/*.lck
+__pycache__/
