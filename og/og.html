@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="no"><head><meta charset="utf-8">
-<!-- Kilde for og.png (1200x630). Lag på nytt med: bash og/render.sh -->
+<!-- Kilde for og-xx.png, og-00.png … og-11.png (1200x630). Tilstanden står etter # i adressen. Lag på nytt med: bash og/render.sh -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfbf8;--ink:#141714;--mut:#5b625c;--pcb:#0b5a34;--pcbD:#084a2a;--silk:#eef0e6;--cu:#c99a3d;--fl:#ffb547;--flC:#fff1c9}
@@ -15,13 +15,15 @@ p{font-size:26px;line-height:1.35;color:var(--mut);margin:22px 0 0}
 .pcb{position:absolute;left:470px;top:118px;width:690px;height:452px;background:var(--pcbD);border-radius:22px;display:flex;align-items:center;justify-content:center}
 .b{width:660px;height:auto}
 .sk{fill:var(--silk);font-family:"IBM Plex Mono",monospace}
+.off .flame,.off .glow{opacity:0}.off .led{opacity:.15}
+.reg small{font-size:22px;margin-left:14px;letter-spacing:0;font-weight:400;color:var(--mut)}
 .tr{stroke:var(--cu);stroke-width:5;fill:none;stroke-linejoin:round;opacity:.85}
 .url{position:absolute;left:64px;bottom:40px;font-size:24px;color:var(--ink)}
 </style></head><body>
 <div class="hd mono"><span><b>ADV-2B</b> · 2-bit adventsregister</span><span>Datablad rev. A</span></div>
 <div class="txt"><h1>2 Bit Advent</h1>
 <p>To telys teller adventssøndagene binært.</p>
-<div class="reg mono">Q1 Q0<span>11</span></div></div>
+<div class="reg mono">Q1 Q0<span><b id="regv">11</b><small id="regl"></small></span></div></div>
 <div class="url mono">advent.teinum.no</div>
 <div class="pcb"><svg class="b" viewBox="0 0 680 380" role="img" aria-labelledby="bt">
 <title id="bt">Kretskort med to telys som utganger Q1 og Q0 koblet til brikken U1</title>
@@ -74,4 +76,13 @@ p{font-size:26px;line-height:1.35;color:var(--mut);margin:22px 0 0}
 <text class="sk" x="340" y="120" text-anchor="middle" font-size="15">2 Bit Advent</text>
 <text class="sk" x="640" y="364" text-anchor="end" font-size="10" opacity=".6">made with ♥ and off-by-one</text>
 </svg></div>
+<script>
+// #xx før advent, #00 til #11 for 1. til 4. søndag
+const st=(location.hash.slice(1)||'11').toLowerCase();
+const bits=st==='xx'?[0,0]:[+st[0],+st[1]];
+['c0','c1'].forEach((id,i)=>document.getElementById(id).classList.toggle('off',!bits[i]));
+document.getElementById('b0').textContent=bits[0];document.getElementById('b1').textContent=bits[1];
+document.getElementById('regv').textContent=st.toUpperCase();
+document.getElementById('regl').textContent=st==='xx'?'udefinert':'= '+(bits[0]*2+bits[1]+1)+'. søndag';
+</script>
 </body></html>

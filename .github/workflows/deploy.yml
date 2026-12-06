@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test valg av delingsbilde
+        run: bash deploy/test_index.sh
       - name: Publiser med SSH og rsync
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
@@ -37,5 +39,8 @@ jobs:
         run: |
           curl -fsS -o /dev/null -w 'index %{http_code}\n' https://advent.teinum.no/
           curl -fsS https://advent.teinum.no/ | grep -q '2 Bit Advent'
-          curl -fsS -o /dev/null -w 'og.png %{http_code} %{content_type}\n' https://advent.teinum.no/og.png
+          for st in xx 00 01 10 11; do curl -fsS -o /dev/null -w "og-$st.png %{http_code} %{content_type}\n" https://advent.teinum.no/og-$st.png; done
+          want=$(TZ=Europe/Oslo php index.php | grep -o 'og-[x0-9]*\.png' | head -1)
+          got=$(curl -fsS https://advent.teinum.no/ | grep -o 'og-[x0-9]*\.png' | head -1)
+          echo "delingsbilde $got (ventet $want)"; test "$got" = "$want"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://advent.teinum.no/)" = 301
