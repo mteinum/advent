@@ -10,10 +10,11 @@
 <link rel="canonical" href="https://advent.teinum.no/diy">
 <meta property="og:title" content="Bygg ADV-2B selv">
 <meta property="og:description" content="To D-vipper, to knapper og to blafrende lysdioder. En kveld med breadboard.">
-<meta property="og:image" content="https://advent.teinum.no/og-11.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kretskort med to tente telys, merket Q1 og Q0, og teksten 2 Bit Advent">
+<meta property="og:image" content="https://advent.teinum.no/diy-11.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord">
 <meta property="og:locale" content="nb_NO">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -406,7 +407,19 @@ void loop() {
 </table>
 </div>
 <p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 175 SEK. Frakten til Norge ser du først i kassen.</p>
-<p><b>Lysdiodene</b> har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
+<p><b>Lysdiodene</b> med blafring har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
+<p>Vil du ha alt i én pakke, har Electrokit vanlige 5 mm lysdioder som passer rett i D1 og D2. De lyser jevnt, uten blafring:</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Lysdiode</th><th>Art.nr.</th><th class="n">SEK for 10</th><th>R3, R4</th><th>Merknad</th></tr></thead>
+<tbody>
+<tr><td>Varmhvit, diffus, 3300 K</td><td class="mono"><a href="https://www.electrokit.com/en/led-5mm-varmvit-diffus-4500mcd">4030&nbsp;7027</a></td><td class="n">15,00</td><td class="mono">100 Ω</td><td>Ligner mest på en flamme. Ca. 18 mA.</td></tr>
+<tr><td>Oransje, diffus</td><td class="mono"><a href="https://www.electrokit.com/en/led-5mm-orange-diffus-700mcd">4030&nbsp;7022</a></td><td class="n">15,00</td><td class="mono">150 Ω</td><td>Varmere farge, men svakere lys.</td></tr>
+<tr><td>Gul, diffus</td><td class="mono"><a href="https://www.electrokit.com/en/led-5mm-gul-diffus-1500mcd">4030&nbsp;7021</a></td><td class="n">15,00</td><td class="mono">150 Ω</td><td>Mellom de to i lysstyrke.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Gule og oransje lysdioder har lavere spenningsfall (ca. 2,0 V mot 3,2 V). Med 100 Ω får de 30 mA, og de tåler 25. Bytt derfor R3 og R4 til 150 Ω for dem.</p>
 </section>
 
 <aside class="err" aria-labelledby="errh">
