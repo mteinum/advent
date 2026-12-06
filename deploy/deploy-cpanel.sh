@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publiserer index.html, diy.html (med diy-11.jpg, Gerber-filene og kort-topp.png fra kicad/produksjon), index.php, .htaccess og delingsbildene til advent.teinum.no med SSH og rsync.
+# Publiserer index.html, diy.html (med diy-11.jpg, og Gerber-filene og KiCad-bildene fra kicad/produksjon), index.php, .htaccess og delingsbildene til advent.teinum.no med SSH og rsync.
 # Bygget på deploy-cpanel.sh fra fly.teinum.no. Kjøres av GitHub Actions med CPANEL_* fra secrets.
 set -Eeuo pipefail
 fail() { printf 'Deployment error: %s\n' "$*" >&2; exit 1; }
@@ -19,7 +19,7 @@ destination=$CPANEL_DEPLOY_PATH
 [[ "$port" =~ ^[0-9]{1,5}$ ]] || fail 'Invalid SSH port.'
 while [[ "$destination" == */ ]]; do destination=${destination%/}; done
 [[ "$destination" =~ ^/([A-Za-z0-9_-][A-Za-z0-9._-]*/)+advent\.teinum\.no$ ]] || fail 'Use the absolute document root ending in /advent.teinum.no.'
-for f in kicad/produksjon/adv2b-gerber.zip kicad/produksjon/kort-topp.png index.html diy.html diy-11.jpg index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
+for f in kicad/produksjon/adv2b-gerber.zip kicad/produksjon/kort-topp.png kicad/produksjon/kort-3d.png index.html diy.html diy-11.jpg index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
 
 umask 077
 ssh_dir=$(mktemp -d "${TMPDIR:-/tmp}/advent-deploy.XXXXXXXX")
@@ -70,7 +70,7 @@ options=(-z --chmod=Fu=rw,Fgo=r --no-perms --no-owner --no-group --itemize-chang
 [[ "$mode" == --deploy ]] || options+=(--dry-run)
 # Bildene først, så siden aldri peker på et bilde som ikke er lastet opp. .htaccess sist:
 # før den er på plass svarer index.html som før.
-rsync "${options[@]}" -- "$site_dir"/og-*.png "$site_dir"/diy-*.jpg "$site_dir"/kicad/produksjon/adv2b-gerber.zip "$site_dir"/kicad/produksjon/kort-topp.png "advent-deploy:$destination/"
+rsync "${options[@]}" -- "$site_dir"/og-*.png "$site_dir"/diy-*.jpg "$site_dir"/kicad/produksjon/adv2b-gerber.zip "$site_dir"/kicad/produksjon/kort-topp.png "$site_dir"/kicad/produksjon/kort-3d.png "advent-deploy:$destination/"
 for f in index.html diy.html index.php .htaccess; do
   rsync "${options[@]}" -- "$site_dir/$f" "advent-deploy:$destination/$f"
 done

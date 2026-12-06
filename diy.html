@@ -58,8 +58,21 @@ figure{margin:20px 0 0}
 .sch .ol{text-decoration:overline}
 .sch .mut{fill:var(--mut)}
 figcaption{font-size:13px;color:var(--mut);margin:8px 0 0}
-.photo{margin:0 0 8px}.photo img{display:block;width:100%;height:auto;border-radius:8px;background:#1a1410}
-.photo.cad{margin:20px 0 0}.photo.cad img{background:none;border-radius:0}
+.car{margin:0 0 8px}
+.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
+.car-slide{margin:0;scroll-snap-align:start}
+.car-img{aspect-ratio:16/10;display:grid;place-items:center;border-radius:8px;background:light-dark(#eceee8,#141a16);overflow:hidden}
+.car-img img{display:block;width:100%;height:100%;object-fit:contain}
+.car-img.cad{padding:3%}
+.car-nav{display:none;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.car.js .car-nav{display:flex}
+.car-nav button{font:500 14px "IBM Plex Mono",monospace;min-height:40px;min-width:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.car-nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.car-nav button:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
+.car-nav .sp{flex:1}
+@media (prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
 td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -98,10 +111,28 @@ pre .c{color:var(--mut)}
 </dl>
 </header>
 
-<figure class="photo">
-<img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord">
-<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. LED-telys, se errata E4.</figcaption>
+<section class="car" aria-roledescription="karusell" aria-label="Kortet fra kapittel 7, tre bilder">
+<div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
+<div class="car-img"><img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord"></div>
+<figcaption>Figur 0a. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. LED-telys, se errata E4.</figcaption>
 </figure>
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
+<div class="car-img cad"><img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
+<figcaption>Figur 0b. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
+</figure>
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
+<div class="car-img cad"><img src="kort-3d.png" width="1220" height="732" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
+<figcaption>Figur 0c. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet.</figcaption>
+</figure>
+</div>
+<div class="car-nav" role="group" aria-label="Velg bilde">
+<button type="button" data-step="-1" aria-label="Forrige bilde">←</button>
+<button type="button" data-i="0">render</button><button type="button" data-i="1">ovenfra</button><button type="button" data-i="2">skrått</button>
+<span class="sp"></span>
+<button type="button" data-step="1" aria-label="Neste bilde">→</button>
+</div>
+</section>
 
 <section aria-labelledby="h1">
 <h2 id="h1"><span class="no">1</span>Slik virker det</h2>
@@ -332,11 +363,7 @@ void loop() {
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
-<figure class="photo cad">
-<img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem">
-<figcaption>Figur 3. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
-</figure>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0a–0c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
 <p>Kortet kan være bunnplata i den 3D-printede staken, med lysdiodene montert rett under telyskoppene (38 mm). Bruker du ferdige LED-telys, er to hull for ledningene nok.</p>
 </section>
 
@@ -355,5 +382,19 @@ void loop() {
 <span>made with ♥ and off-by-one</span>
 </footer>
 </div>
+<script>
+{
+const car=document.querySelector('.car'),tr=car.querySelector('.car-track'),sl=[...tr.children];
+const tabs=[...car.querySelectorAll('[data-i]')],calm=matchMedia('(prefers-reduced-motion: reduce)');
+const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+const mark=(i=cur())=>{tabs.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));sl.forEach((s,k)=>s.inert=k!==i)};
+const go=i=>{i=(i+sl.length)%sl.length;mark(i);tr.scrollTo({left:i*tr.clientWidth,behavior:calm.matches?'auto':'smooth'})};
+car.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>go(cur()+ +b.dataset.step)));
+tabs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>mark(),120)},{passive:true});
+tr.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur()+d)}});
+car.classList.add('js');mark();
+}
+</script>
 </body>
 </html>
