@@ -37,4 +37,5 @@ jobs:
         run: |
           curl -fsS -o /dev/null -w 'index %{http_code}\n' https://advent.teinum.no/
           curl -fsS https://advent.teinum.no/ | grep -q '2 Bit Advent'
+          curl -fsS -o /dev/null -w 'og.png %{http_code} %{content_type}\n' https://advent.teinum.no/og.png
           test "$(curl -s -o /dev/null -w '%{http_code}' http://advent.teinum.no/)" = 301

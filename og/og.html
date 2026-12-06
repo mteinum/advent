@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<!-- Kilde for og.png (1200x630). Lag på nytt med: bash og/render.sh -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf8;--ink:#141714;--mut:#5b625c;--pcb:#0b5a34;--pcbD:#084a2a;--silk:#eef0e6;--cu:#c99a3d;--fl:#ffb547;--flC:#fff1c9}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.hd{position:absolute;left:64px;right:64px;top:40px;display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px;font-size:22px;color:var(--mut)}
+.hd b{color:var(--ink);font-weight:600}
+.txt{position:absolute;left:64px;top:150px;width:380px}
+h1{font-size:76px;line-height:1.02;margin:0;font-weight:600;letter-spacing:-.01em}
+p{font-size:26px;line-height:1.35;color:var(--mut);margin:22px 0 0}
+.reg{margin-top:34px;font-size:22px;color:var(--mut)}.reg span{display:block;font-size:64px;line-height:1;color:var(--ink);font-weight:600;letter-spacing:.06em;margin-top:6px}
+.pcb{position:absolute;left:470px;top:118px;width:690px;height:452px;background:var(--pcbD);border-radius:22px;display:flex;align-items:center;justify-content:center}
+.b{width:660px;height:auto}
+.sk{fill:var(--silk);font-family:"IBM Plex Mono",monospace}
+.tr{stroke:var(--cu);stroke-width:5;fill:none;stroke-linejoin:round;opacity:.85}
+.url{position:absolute;left:64px;bottom:40px;font-size:24px;color:var(--ink)}
+</style></head><body>
+<div class="hd mono"><span><b>ADV-2B</b> · 2-bit adventsregister</span><span>Datablad rev. A</span></div>
+<div class="txt"><h1>2 Bit Advent</h1>
+<p>To telys teller adventssøndagene binært.</p>
+<div class="reg mono">Q1 Q0<span>11</span></div></div>
+<div class="url mono">advent.teinum.no</div>
+<div class="pcb"><svg class="b" viewBox="0 0 680 380" role="img" aria-labelledby="bt">
+<title id="bt">Kretskort med to telys som utganger Q1 og Q0 koblet til brikken U1</title>
+<defs>
+<radialGradient id="g"><stop offset="0" stop-color="#ffb547" stop-opacity=".5"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0,-9 L2.6,-2.6 L9,-2.6 L3.9,1.9 L5.8,8.4 L0,4.5 L-5.8,8.4 L-3.9,1.9 L-9,-2.6 L-2.6,-2.6Z"/>
+<g id="hole"><circle r="11" fill="var(--cu)"/><circle r="6" fill="var(--pcbD)"/></g>
+</defs>
+<rect x="8" y="8" width="664" height="364" rx="18" fill="var(--pcb)"/>
+<rect x="8" y="8" width="664" height="364" rx="18" fill="none" stroke="var(--silk)" stroke-opacity=".25" stroke-width="2"/>
+<use href="#hole" x="36" y="36"/><use href="#hole" x="644" y="36"/><use href="#hole" x="36" y="344"/><use href="#hole" x="644" y="344"/>
+<path class="tr" d="M300 300 H230 L200 270 V230"/>
+<path class="tr" d="M380 300 H450 L480 270 V230"/>
+<path class="tr" d="M300 316 H120 L90 286 V120"/><circle cx="90" cy="120" r="7" fill="var(--cu)"/>
+<path class="tr" d="M380 316 H560 L590 286 V120"/><circle cx="590" cy="120" r="7" fill="var(--cu)"/>
+<text class="sk" x="90" y="100" text-anchor="middle" font-size="12">CLK</text>
+<text class="sk" x="590" y="100" text-anchor="middle" font-size="12">RST</text>
+<text class="sk" x="90" y="84" text-anchor="middle" font-size="11" opacity=".7">søndag</text>
+<text class="sk" x="590" y="84" text-anchor="middle" font-size="11" opacity=".7">25. des</text>
+<g id="c0" class="cand">
+ <circle class="glow" cx="200" cy="140" r="125" fill="url(#g)"/>
+ <circle class="ring" cx="200" cy="145" r="84" fill="none" stroke="var(--cu)" stroke-width="6"/>
+ <circle cx="200" cy="145" r="72" fill="#c9ccd0" stroke="#9aa0a6" stroke-width="2"/>
+ <circle cx="200" cy="145" r="63" fill="#fbf8f1"/>
+ <line x1="200" y1="145" x2="200" y2="128" stroke="#3a2e25" stroke-width="3" stroke-linecap="round"/>
+ <path class="flame" d="M200 62 C214 86 220 104 213 118 C208 128 192 128 187 118 C180 104 186 86 200 62Z" fill="var(--fl)"/>
+ <path class="flame" d="M200 92 C206 104 208 112 205 119 C202 124 198 124 195 119 C192 112 194 104 200 92Z" fill="var(--flC)"/>
+ <circle class="led" cx="268" cy="70" r="7" fill="var(--fl)"/>
+</g>
+<g id="c1" class="cand">
+ <circle class="glow" cx="480" cy="140" r="125" fill="url(#g)"/>
+ <circle class="ring" cx="480" cy="145" r="84" fill="none" stroke="var(--cu)" stroke-width="6"/>
+ <circle cx="480" cy="145" r="72" fill="#c9ccd0" stroke="#9aa0a6" stroke-width="2"/>
+ <circle cx="480" cy="145" r="63" fill="#fbf8f1"/>
+ <line x1="480" y1="145" x2="480" y2="128" stroke="#3a2e25" stroke-width="3" stroke-linecap="round"/>
+ <path class="flame r" d="M480 62 C494 86 500 104 493 118 C488 128 472 128 467 118 C460 104 466 86 480 62Z" fill="var(--fl)"/>
+ <path class="flame r" d="M480 92 C486 104 488 112 485 119 C482 124 478 124 475 119 C472 112 474 104 480 92Z" fill="var(--flC)"/>
+ <circle class="led" cx="548" cy="70" r="7" fill="var(--fl)"/>
+</g>
+<text class="sk" x="200" y="250" text-anchor="middle" font-size="14">D1 · Q1 · 2¹</text>
+<text class="sk" x="480" y="250" text-anchor="middle" font-size="14">D2 · Q0 · 2⁰</text>
+<text class="sk" x="268" y="54" text-anchor="middle" font-size="11" id="b0">1</text>
+<text class="sk" x="548" y="54" text-anchor="middle" font-size="11" id="b1">1</text>
+<rect x="300" y="278" width="80" height="56" rx="4" fill="#1b1d1c"/>
+<circle cx="312" cy="290" r="3" fill="#555"/>
+<text x="340" y="311" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="#d8d8d0">ADV-2B</text>
+<g fill="#b8b8b0"><rect x="290" y="296" width="10" height="4"/><rect x="290" y="312" width="10" height="4"/><rect x="380" y="296" width="10" height="4"/><rect x="380" y="312" width="10" height="4"/></g>
+<text class="sk" x="340" y="352" text-anchor="middle" font-size="12">U1</text>
+<g fill="var(--silk)"><use href="#star" x="340" y="60"/><use href="#star" x="316" y="76" opacity=".6"/><use href="#star" x="364" y="76" opacity=".6"/></g>
+<text class="sk" x="340" y="120" text-anchor="middle" font-size="15">2 Bit Advent</text>
+<text class="sk" x="640" y="364" text-anchor="end" font-size="10" opacity=".6">made with ♥ and off-by-one</text>
+</svg></div>
+</body></html>
