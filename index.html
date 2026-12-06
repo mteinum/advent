@@ -67,6 +67,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.94,1.06) rotate(-2deg)}50%{transform:scale(1.04,.95) rotate(1.5deg)}75%{transform:scale(.97,1.04) rotate(-1deg)}}
 .sk{fill:var(--silk);font-family:"IBM Plex Mono",monospace}
 .tr{stroke:var(--cu);stroke-width:5;fill:none;stroke-linejoin:round;opacity:.85}
+.nisse{display:none}
+.xmas .nisse{display:inline}
+.xmas .nled{animation:blink .5s steps(1) infinite}
+.xmas .led{animation:blink .25s steps(1) infinite}
+.xmas .flame{animation-duration:.35s}
+.xmas .flame.r{animation-duration:.4s}
+.xmas .glow{transform-box:fill-box;transform-origin:center;animation:pulse .7s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pulse{50%{transform:scale(1.12)}}
 </style>
 <section class="board" aria-label="Kretskortet">
 <svg viewBox="0 0 680 380" role="img" aria-labelledby="bt">
@@ -119,6 +128,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 <g fill="var(--silk)"><use href="#star" x="340" y="60"/><use href="#star" x="316" y="76" opacity=".6"/><use href="#star" x="364" y="76" opacity=".6"/></g>
 <text class="sk" x="340" y="120" text-anchor="middle" font-size="15">2 Bit Advent</text>
 <text class="sk" x="340" y="140" text-anchor="middle" font-size="11" opacity=".7">rev. A · ikke rør flammen</text>
+<g class="nisse"><circle class="nled" cx="340" cy="196" r="7" fill="#ff3b30"/><text class="sk" x="340" y="220" text-anchor="middle" font-size="10">NISSE_DETECT</text></g>
 <text class="sk" x="640" y="364" text-anchor="end" font-size="10" opacity=".6">made with ♥ and off-by-one</text>
 </svg>
 </section>
@@ -163,6 +173,42 @@ tr.on td{background:var(--hi)}
 <p class="cap">Stigende flanke på CLK hver adventssøndag. RST ved jul. Den stiplede linja er nå.</p>
 </div>
 </section>
+</div>
+
+<style>
+.fs{padding:32px 0 8px}
+.fs h2{font-size:17px;font-weight:600;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.fs td{white-space:normal;vertical-align:top}
+.fs td:first-child{font-weight:600;width:30%}
+.fs td:nth-child(2){color:var(--mut);width:30%}
+@media(max-width:600px){.fs table,.fs tbody,.fs tr,.fs td{display:block;width:auto!important}.fs thead{display:none}.fs tr{border-bottom:1px solid var(--line);padding:8px 0}.fs td{border:0;padding:2px 0}}
+.err{margin:32px 0 0;border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:6px;padding:16px 20px;background:light-dark(#fffaf0,#16130c)}
+.err h2{font-size:17px;font-weight:600;margin:0 0 8px}
+.err ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.err li{display:grid;grid-template-columns:3ch 1fr;gap:12px}
+.err b{font-family:"IBM Plex Mono",monospace;color:var(--cu)}
+.fs a,.err a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}
+</style>
+<div class="wrap">
+<section class="fs">
+<h2>Feilsøking</h2>
+<table><thead><tr><th>Symptom</th><th>Sannsynlig årsak</th><th>Tiltak</th></tr></thead><tbody>
+<tr><td>Begge lys slukket 1. søndag</td><td>Forventet oppførsel. Utgangen er nullindeksert.</td><td>Ingen. Forklar nullindeksering for gjestene, eller la være.</td></tr>
+<tr><td>Katten veltet registeret</td><td>Mekanisk sjokk. Ukjent tilstand.</td><td>Trykk RST, tørk opp stearin, tenn på nytt.</td></tr>
+<tr><td>Svigermor forstår ikke</td><td>Brukeren forventer desimal.</td><td>Utenfor spesifikasjonen. Se ADV-4D (fire lys, desimal, utgått).</td></tr>
+<tr><td>Lyset brant ned før 4. søndag</td><td>Brenntiden er 4 timer, ikke 4 uker.</td><td>Bytt telys. Registeret husker biten, ikke stearinen.</td></tr>
+<tr><td>Registeret oppfører seg rart 24. desember</td><td>Testmodus <a class="mono" href="#juleaften">#juleaften</a> er aktiv.</td><td>Normalt. Nissen har prioritet over CLK.</td></tr>
+</tbody></table>
+</section>
+
+<aside class="err" aria-labelledby="errh">
+<h2 id="errh">Errata, rev. A</h2>
+<ol>
+<li><b>E1</b><span>Rev. A teller ikke til 5. søndag. Skulle det oppstå en 5. søndag i advent, oppgrader til ADV-3B (tre lys, teller til 8, kommer 2027).</span></li>
+<li><b>E2</b><span>Effekten på 30–40 W per lys er termisk og kan ikke brukes til å lade telefonen.</span></li>
+<li><b>E3</b><span>Flammen er ikke ESD-sikker. Ikke rør flammen.</span></li>
+</ol>
+</aside>
 </div>
 
 <style>
@@ -243,7 +289,15 @@ function draw(){
 }
 s.style.color='var(--ink)';
 const ro=new ResizeObserver(draw);ro.observe(s);
-setW(0);
+const xmas=()=>location.hash==='#juleaften'||(today.getMonth()===11&&today.getDate()===24);
+function applyX(){
+ const on=xmas();
+ document.documentElement.classList.toggle('xmas',on);
+ setW(on?4:0);
+ if(on){$('regl').textContent='= overklokket';$('sub').textContent='Utgang 11: juleaften. Alle biter høye, alle lys tent.';$('note').textContent='Testmodus #juleaften: CLK overklokket, begge utganger tvunget høye. NISSE_DETECT aktiv.'}
+}
+addEventListener('hashchange',applyX);
+applyX();
 }
 </script>
 </body>
