@@ -2,6 +2,7 @@
 # med 74HC74, 74HC14, 2N7000, knapper og LED-telys. Kjøres av render.applescript:
 #   Blender -b --factory-startup -P blender/adv2b.py -- --state 11 --out blender/render/adv2b-11.png
 # Tilstander: xx, 00, 01, 10, 11 og jul (begge lys + NISSE_DETECT).
+# Med --kort brukes kortet fra KiCad (kicad/adv2b.kicad_pcb); uten tegnes det for hånd etter forsiden.
 # Koordinatene er de samme som SVG-en i index.html (viewBox 680x380), skalert så telyset er 38 mm.
 import argparse
 import math
@@ -20,6 +21,7 @@ ap.add_argument("--blend", default="")
 ap.add_argument("--samples", type=int, default=256)
 ap.add_argument("--res", default="1600x1000")
 ap.add_argument("--view", default="front", choices=["front", "top", "low"])
+ap.add_argument("--kort", default="", help="GLB fra kicad-cli pcb export glb")
 args = ap.parse_args(argv)
 
 STATE = args.state
@@ -290,54 +292,51 @@ def trace(d, width=5):
 
 # ---------------------------------------------------------------- kortet
 T = 1.6 * MM
-board = slab("kretskort", [tuple(P(x, y))[:2] for x, y in rounded_rect(8, 8, 672, 372, 18)], -T, 0, M["mask"])
-for x, y in ((36, 36), (644, 36), (36, 344), (644, 344)):
-    cut = cyl("hull", 6 * S, -T - MM, MM, None, loc=P(x, y)[:2], segs=32)
-    cut.hide_render = True
-    cut.display_type = "WIRE"
-    b = board.modifiers.new("hull", "BOOLEAN")
-    b.object = cut
-    b.solver = "EXACT"
-    ring("monteringshull", 6 * S, 11 * S, -T - 0.035 * MM, 0.035 * MM, M["enig"], loc=P(x, y)[:2])
-    # M3-skrue oppå og messingavstandsstykke under
-    head = sphere("skruehode", (2.7 * MM, 2.7 * MM, 1.4 * MM), P(x, y, 0.035 * MM), M["steel"],
-                  shape=lambda x, y, z: (x, y, max(z, 0)))
-    box("spor i skrue", (3.2 * MM, 0.5 * MM, 0.8 * MM), P(x, y, 1.4 * MM), M["black"])
-    hexo = cyl("avstandsstykke", 3.2 * MM, -T - 6 * MM, -T, M["brass"], loc=P(x, y)[:2], segs=6)
+def handmade_board():
+    """Kortet tegnet etter SVG-en på forsiden, for når KiCad-modellen mangler."""
+    board = slab("kretskort", [tuple(P(x, y))[:2] for x, y in rounded_rect(8, 8, 672, 372, 18)], -T, 0, M["mask"])
+    for x, y in HOLES:
+        cut = cyl("hull", 6 * S, -T - MM, MM, None, loc=P(x, y)[:2], segs=32)
+        cut.hide_render = True
+        cut.display_type = "WIRE"
+        b = board.modifiers.new("hull", "BOOLEAN")
+        b.object = cut
+        b.solver = "EXACT"
+        ring("monteringshull", 6 * S, 11 * S, -T - 0.035 * MM, 0.035 * MM, M["enig"], loc=P(x, y)[:2])
 
-for d in ("M300 300 H230 L200 270 V230", "M380 300 H450 L480 270 V230",
-          "M300 316 H120 L90 286 V120", "M380 316 H560 L590 286 V120",
-          "M268 76 V100 L248 120", "M548 76 V100 L528 120", "M340 203 V260 L360 278"):
-    trace(d)
+    for d in ("M300 300 H230 L200 270 V230", "M380 300 H450 L480 270 V230",
+              "M300 316 H120 L90 286 V120", "M380 316 H560 L590 286 V120",
+              "M268 76 V100 L248 120", "M548 76 V100 L528 120", "M340 203 V260 L360 278"):
+        trace(d)
 
-# Kobberringene rundt telyskoppene og loddeøyene der knappene sitter
-for cx in (200, 480):
-    ring("kobberring", 81 * S, 87 * S, 0, 0.035 * MM, M["enig"], loc=P(cx, 145)[:2], segs=128)
+    # Kobberringene rundt telyskoppene og loddeøyene der knappene sitter
+    for cx in (200, 480):
+        ring("kobberring", 81 * S, 87 * S, 0, 0.035 * MM, M["enig"], loc=P(cx, 145)[:2], segs=128)
 
-# ---------------------------------------------------------------- silketrykk
-star = [(0, -9), (2.6, -2.6), (9, -2.6), (3.9, 1.9), (5.8, 8.4), (0, 4.5), (-5.8, 8.4), (-3.9, 1.9), (-9, -2.6), (-2.6, -2.6)]
-for sx, sy, k in ((340, 60, 1.0), (316, 76, 0.75), (364, 76, 0.75)):
-    slab("stjerne", [tuple(P(sx + px * k, sy + py * k))[:2] for px, py in reversed(star)], 0, 0.00004, M["silk"])
+    # ---------------------------------------------------------------- silketrykk
+    star = [(0, -9), (2.6, -2.6), (9, -2.6), (3.9, 1.9), (5.8, 8.4), (0, 4.5), (-5.8, 8.4), (-3.9, 1.9), (-9, -2.6), (-2.6, -2.6)]
+    for sx, sy, k in ((340, 60, 1.0), (316, 76, 0.75), (364, 76, 0.75)):
+        slab("stjerne", [tuple(P(sx + px * k, sy + py * k))[:2] for px, py in reversed(star)], 0, 0.00004, M["silk"])
 
-text("2 Bit Advent", 340, 120, 17 * S)
-text("rev. A · ikke rør flammen", 340, 140, 11 * S)
-text("D1 · Q1 · 2¹", 200, 252, 14 * S)
-text("D2 · Q0 · 2⁰", 480, 252, 14 * S)
-text("CLK", 90, 100, 12 * S)
-text("søndag", 90, 84, 11 * S)
-text("RST", 590, 100, 12 * S)
-text("25. des", 590, 84, 11 * S)
-text(str(Q1), 268, 54, 11 * S)
-text(str(Q0), 548, 54, 11 * S)
-text("NISSE_DETECT", 340, 226, 10 * S)
-text("made with ♥ and off-by-one", 640, 364, 10 * S, align="RIGHT")
-text("U1", 340, 342, 11 * S)
-for t, x, y, a in (("U2", 190, 324, "CENTER"), ("C4", 130, 324, "CENTER"), ("C1", 238, 324, "CENTER"),
-                   ("R1", 278, 324, "CENTER"), ("R2", 402, 324, "CENTER"), ("C2", 442, 324, "CENTER"),
-                   ("C3", 476, 324, "CENTER"), ("T1", 132, 220, "LEFT"), ("R3", 126, 268, "LEFT"),
-                   ("T2", 548, 220, "RIGHT"), ("R4", 554, 268, "RIGHT"), ("J1 5V", 648, 230, "CENTER"),
-                   ("SW1", 90, 150, "CENTER"), ("SW2", 590, 150, "CENTER")):
-    text(t, x, y, 8 * S, align=a)
+    text("2 Bit Advent", 340, 120, 17 * S)
+    text("rev. A · ikke rør flammen", 340, 140, 11 * S)
+    text("D1 · Q1 · 2¹", 200, 252, 14 * S)
+    text("D2 · Q0 · 2⁰", 480, 252, 14 * S)
+    text("CLK", 90, 100, 12 * S)
+    text("søndag", 90, 84, 11 * S)
+    text("RST", 590, 100, 12 * S)
+    text("25. des", 590, 84, 11 * S)
+    text(str(Q1), 268, 54, 11 * S)
+    text(str(Q0), 548, 54, 11 * S)
+    text("NISSE_DETECT", 340, 226, 10 * S)
+    text("made with ♥ and off-by-one", 640, 364, 10 * S, align="RIGHT")
+    text("U1", 340, 342, 11 * S)
+    for t, x, y, a in (("U2", 190, 324, "CENTER"), ("C4", 130, 324, "CENTER"), ("C1", 238, 324, "CENTER"),
+                       ("R1", 278, 324, "CENTER"), ("R2", 402, 324, "CENTER"), ("C2", 442, 324, "CENTER"),
+                       ("C3", 476, 324, "CENTER"), ("T1", 132, 220, "LEFT"), ("R3", 126, 268, "LEFT"),
+                       ("T2", 548, 220, "RIGHT"), ("R4", 554, 268, "RIGHT"), ("J1 5V", 648, 230, "CENTER"),
+                       ("SW1", 90, 150, "CENTER"), ("SW2", 590, 150, "CENTER")):
+        text(t, x, y, 8 * S, align=a)
 
 
 # ---------------------------------------------------------------- komponenter
@@ -497,26 +496,66 @@ def tealight(name, cx, lit):
         light(name + " lys", P(cx, 145, 22 * MM), (1.0, 0.55, 0.2), 0.03, 2 * MM)
 
 
+def handmade_parts():
+    smd_led("Q1 indikator", 268, 70, Q1)
+    smd_led("Q0 indikator", 548, 70, Q0)
+    dip14("U1", 340, 306, "74HC74", "ADV-2B 2647")
+    dip14("U2", 190, 345, "74HC14", "2647")
+    to92("T1", 110, 215)
+    to92("T2", 570, 215)
+    resistor("R1", 278, 345, ("gul", "fiolett", "oransje", "gull"))
+    resistor("R2", 402, 345, ("gul", "fiolett", "oransje", "gull"))
+    resistor("R3", 110, 258, ("brun", "svart", "brun", "gull"), rot=math.pi / 2)
+    resistor("R4", 570, 258, ("brun", "svart", "brun", "gull"), rot=math.pi / 2)
+    capacitor("C1", 238, 345, M["cap1u"])
+    capacitor("C2", 442, 345, M["cap1u"])
+    capacitor("C3", 476, 345, M["cap100n"])
+    capacitor("C4", 130, 345, M["cap100n"])
+    tact("SW1", 90, 120, M["capclk"])
+    tact("SW2", 590, 120, M["caprst"])
+    usb_c("J1", 648, 262)
+
+
+def import_kort(path):
+    """Kortet fra KiCad (kicad-cli pcb export glb), med scenens egne materialer."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in new:
+        if o.parent is None:
+            o.location.z -= T  # KiCad har kortet fra z=0 til 1,6 mm; scenen har toppen i z=0
+    mask = mat("loddemaske KiCad", srgb("#0b5a34"), 0.3, Coat_Weight=0.6, Coat_Roughness=0.12, Alpha=0.9)
+    swap = {"mat_0": M["epoxy"], "mat_1": M["tin"], "mat_2": M["cap1u"], "mat_3": M["res"], "mat_4": M["enig"],
+            "mat_5": M["enig"], "mat_6": M["enig"], "mat_7": M["silk"], "mat_8": mask, "mat_9": mask, "mat_10": M["fr4"]}
+    for o in new:
+        if o.type != "MESH":
+            continue
+        ref = o.parent.name if o.parent else ""
+        for slot in o.material_slots:
+            name = slot.material.name.split(".")[0] if slot.material else ""
+            m = M["cap100n"] if name == "mat_2" and ref in ("C3", "C4") else swap.get(name)
+            if m:
+                slot.link = "OBJECT"
+                slot.material = m
+
+HOLES = ((36, 36), (644, 36), (36, 344), (644, 344))
+for x, y in HOLES:  # M3-skrue oppå og messingavstandsstykke under
+    sphere("skruehode", (2.7 * MM, 2.7 * MM, 1.4 * MM), P(x, y, 0.035 * MM), M["steel"],
+           shape=lambda x, y, z: (x, y, max(z, 0)))
+    box("spor i skrue", (3.2 * MM, 0.5 * MM, 0.8 * MM), P(x, y, 1.4 * MM), M["black"])
+    cyl("avstandsstykke", 3.2 * MM, -T - 6 * MM, -T, M["brass"], loc=P(x, y)[:2], segs=6)
+
+
 tealight("D1", 200, Q1)
 tealight("D2", 480, Q0)
-smd_led("Q1 indikator", 268, 70, Q1)
-smd_led("Q0 indikator", 548, 70, Q0)
-led_3mm("NISSE_DETECT", 340, 196, srgb("#ff3b30"), NISSE)
-dip14("U1", 340, 306, "74HC74", "ADV-2B 2647")
-dip14("U2", 190, 345, "74HC14", "2647")
-to92("T1", 110, 215)
-to92("T2", 570, 215)
-resistor("R1", 278, 345, ("gul", "fiolett", "oransje", "gull"))
-resistor("R2", 402, 345, ("gul", "fiolett", "oransje", "gull"))
-resistor("R3", 110, 258, ("brun", "svart", "brun", "gull"), rot=math.pi / 2)
-resistor("R4", 570, 258, ("brun", "svart", "brun", "gull"), rot=math.pi / 2)
-capacitor("C1", 238, 345, M["cap1u"])
-capacitor("C2", 442, 345, M["cap1u"])
-capacitor("C3", 476, 345, M["cap100n"])
-capacitor("C4", 130, 345, M["cap100n"])
-tact("SW1", 90, 120, M["capclk"])
-tact("SW2", 590, 120, M["caprst"])
-usb_c("J1", 648, 262)
+if NISSE or not args.kort:  # NISSE_DETECT er bare et silketrykk på kortet til den monteres
+    led_3mm("NISSE_DETECT", 340, 196, srgb("#ff3b30"), NISSE)
+if args.kort:
+    import_kort(args.kort)
+else:
+    handmade_board()
+    handmade_parts()
+
 
 # ---------------------------------------------------------------- bord og lys
 TABLE_Z = -T - 6 * MM

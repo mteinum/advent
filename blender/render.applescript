@@ -1,8 +1,9 @@
--- ADV-2B i Blender: bygger kortet med adv2b.py, rendrer det og viser bildene i Forhåndsvisning.
+-- ADV-2B i Blender: henter kortet fra KiCad, bygger scenen med adv2b.py, rendrer den og viser bildene i Forhåndsvisning.
 -- Bruk:  osascript blender/render.applescript [xx 00 01 10 11 jul] [--utkast] [--blender]
 --   uten tilstander: velg i en liste
 --   --utkast   800x500 og 32 samples, for å sjekke raskt
 --   --blender  åpne scenen i Blender etterpå
+--   --hånd    tegn kortet for hånd etter forsiden i stedet for å bruke KiCad-kortet
 -- Bildene, .blend-filene og loggene havner i blender/render/.
 
 on run argv
@@ -13,12 +14,15 @@ on run argv
 	set states to {}
 	set draft to false
 	set openBlender to false
+	set useKicad to true
 	repeat with a in argv
 		set a to a as text
 		if a is "--utkast" then
 			set draft to true
 		else if a is "--blender" then
 			set openBlender to true
+		else if a is "--hånd" then
+			set useKicad to false
 		else
 			set end of states to a
 		end if
@@ -33,6 +37,31 @@ on run argv
 	do shell script "mkdir -p " & quoted form of outDir
 	set extra to ""
 	if draft then set extra to " --samples 32 --res 800x500"
+
+	-- Kortet fra kicad/adv2b.kicad_pcb som 3D-modell. D1 og D2 står under telysene og tas ikke med.
+	if useKicad then
+		try
+			tell application "Finder" to set kicadApp to POSIX path of (application file id "org.kicad.kicad" as alias)
+		on error
+			set kicadApp to ""
+		end try
+		if kicadApp is "" then
+			display notification "Fant ikke KiCad. Tegner kortet for hånd." with title "ADV-2B"
+		else
+			set glb to outDir & "/kort.glb"
+			display notification "Henter kortet fra KiCad …" with title "ADV-2B"
+			try
+				do shell script quoted form of (kicadApp & "Contents/MacOS/kicad-cli") & " pcb export glb -f -o " & quoted form of glb & ¬
+					" --component-filter 'U*,T*,R*,C*,SW*,J*' --include-tracks --include-pads --include-zones" & ¬
+					" --include-silkscreen --include-soldermask --subst-models --user-origin 127.6x88.0333mm " & ¬
+					quoted form of (here & "/../kicad/adv2b.kicad_pcb") & " > " & quoted form of (outDir & "/kort.log") & " 2>&1"
+			on error
+				display dialog "KiCad-eksporten feilet. Se " & outDir & "/kort.log" with title "ADV-2B" buttons {"OK"} default button 1 with icon caution
+				return "Feil i KiCad-eksporten"
+			end try
+			set extra to extra & " --kort " & quoted form of glb
+		end if
+	end if
 	set written to {}
 	set lastBlend to ""
 	repeat with tilst in states
