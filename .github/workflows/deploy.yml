@@ -42,7 +42,7 @@ jobs:
           curl -fsS https://advent.teinum.no/diy | grep -q 'Bygg ADV-2B selv'
           curl -fsS -o /dev/null -w 'diy-11.jpg %{http_code} %{content_type}\n' https://advent.teinum.no/diy-11.jpg
           curl -fsS -o /dev/null -w 'adv2b-gerber.zip %{http_code} %{content_type}\n' https://advent.teinum.no/adv2b-gerber.zip
-          for f in kort-topp.png kort-3d.png; do curl -fsS -o /dev/null -w "$f %{http_code} %{content_type}\n" https://advent.teinum.no/$f; done
+          for f in kort-topp.png kort-3d.png kort-bunn.png; do curl -fsS -o /dev/null -w "$f %{http_code} %{content_type}\n" https://advent.teinum.no/$f; done
           for st in xx 00 01 10 11; do curl -fsS -o /dev/null -w "og-$st.png %{http_code} %{content_type}\n" https://advent.teinum.no/og-$st.png; done
           want=$(TZ=Europe/Oslo php index.php | grep -o 'og-[x0-9]*\.png' | head -1)
           got=$(curl -fsS https://advent.teinum.no/ | grep -o 'og-[x0-9]*\.png' | head -1)

@@ -19,7 +19,7 @@ destination=$CPANEL_DEPLOY_PATH
 [[ "$port" =~ ^[0-9]{1,5}$ ]] || fail 'Invalid SSH port.'
 while [[ "$destination" == */ ]]; do destination=${destination%/}; done
 [[ "$destination" =~ ^/([A-Za-z0-9_-][A-Za-z0-9._-]*/)+advent\.teinum\.no$ ]] || fail 'Use the absolute document root ending in /advent.teinum.no.'
-for f in kicad/produksjon/adv2b-gerber.zip kicad/produksjon/kort-topp.png kicad/produksjon/kort-3d.png index.html diy.html diy-11.jpg index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
+for f in kicad/produksjon/adv2b-gerber.zip kicad/produksjon/kort-topp.png kicad/produksjon/kort-3d.png kicad/produksjon/kort-bunn.png index.html diy.html diy-11.jpg index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
 
 umask 077
 ssh_dir=$(mktemp -d "${TMPDIR:-/tmp}/advent-deploy.XXXXXXXX")
@@ -70,7 +70,7 @@ options=(-z --chmod=Fu=rw,Fgo=r --no-perms --no-owner --no-group --itemize-chang
 [[ "$mode" == --deploy ]] || options+=(--dry-run)
 # Bildene først, så siden aldri peker på et bilde som ikke er lastet opp. .htaccess sist:
 # før den er på plass svarer index.html som før.
-rsync "${options[@]}" -- "$site_dir"/og-*.png "$site_dir"/diy-*.jpg "$site_dir"/kicad/produksjon/adv2b-gerber.zip "$site_dir"/kicad/produksjon/kort-topp.png "$site_dir"/kicad/produksjon/kort-3d.png "advent-deploy:$destination/"
+rsync "${options[@]}" -- "$site_dir"/og-*.png "$site_dir"/diy-*.jpg "$site_dir"/kicad/produksjon/adv2b-gerber.zip "$site_dir"/kicad/produksjon/kort-topp.png "$site_dir"/kicad/produksjon/kort-3d.png "$site_dir"/kicad/produksjon/kort-bunn.png "advent-deploy:$destination/"
 for f in index.html diy.html index.php .htaccess; do
   rsync "${options[@]}" -- "$site_dir/$f" "advent-deploy:$destination/$f"
 done

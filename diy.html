@@ -58,7 +58,8 @@ figure{margin:20px 0 0}
 .sch .ol{text-decoration:overline}
 .sch .mut{fill:var(--mut)}
 figcaption{font-size:13px;color:var(--mut);margin:8px 0 0}
-.car{margin:0 0 8px}
+.top{margin:0 0 8px}
+.car{margin:20px 0 16px}
 .car-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
 .car-track::-webkit-scrollbar{display:none}
 .car-track:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
@@ -111,28 +112,10 @@ pre .c{color:var(--mut)}
 </dl>
 </header>
 
-<section class="car" aria-roledescription="karusell" aria-label="Kortet fra kapittel 7, tre bilder">
-<div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
-<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
+<figure class="top">
 <div class="car-img"><img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord"></div>
-<figcaption>Figur 0a. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. LED-telys, se errata E4.</figcaption>
+<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. LED-telys, se errata E4.</figcaption>
 </figure>
-<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
-<div class="car-img cad"><img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
-<figcaption>Figur 0b. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
-</figure>
-<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
-<div class="car-img cad"><img src="kort-3d.png" width="1220" height="732" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
-<figcaption>Figur 0c. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet.</figcaption>
-</figure>
-</div>
-<div class="car-nav" role="group" aria-label="Velg bilde">
-<button type="button" data-step="-1" aria-label="Forrige bilde">←</button>
-<button type="button" data-i="0">render</button><button type="button" data-i="1">ovenfra</button><button type="button" data-i="2">skrått</button>
-<span class="sp"></span>
-<button type="button" data-step="1" aria-label="Neste bilde">→</button>
-</div>
-</section>
 
 <section aria-labelledby="h1">
 <h2 id="h1"><span class="no">1</span>Slik virker det</h2>
@@ -363,8 +346,56 @@ void loop() {
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0a–0c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<section class="car" aria-roledescription="karusell" aria-label="Kortet i KiCad, tre bilder">
+<div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
+<div class="car-img cad"><img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
+<figcaption>Figur 3a. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
+</figure>
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
+<div class="car-img cad"><img src="kort-3d.png" width="1220" height="732" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
+<figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet.</figcaption>
+</figure>
+<figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
+<div class="car-img cad"><img src="kort-bunn.png" width="1040" height="600" loading="lazy" alt="Undersiden av kretskortet i KiCad, speilvendt: GND-flate, loddeøyne for alle hullmonterte komponenter og noen få spor, blant annet de to tykke sporene fra lysdiodene til transistorene"></div>
+<figcaption>Figur 3c. Undersiden, speilvendt, så J1 havner til venstre. Ingen komponenter, bare loddeøyne, GND-flate og sporene som ikke fikk plass oppå.</figcaption>
+</figure>
+</div>
+<div class="car-nav" role="group" aria-label="Velg bilde">
+<button type="button" data-step="-1" aria-label="Forrige bilde">←</button>
+<button type="button" data-i="0">ovenfra</button><button type="button" data-i="1">skrått</button><button type="button" data-i="2">undersiden</button>
+<span class="sp"></span>
+<button type="button" data-step="1" aria-label="Neste bilde">→</button>
+</div>
+</section>
 <p>Kortet kan være bunnplata i den 3D-printede staken, med lysdiodene montert rett under telyskoppene (38 mm). Bruker du ferdige LED-telys, er to hull for ledningene nok.</p>
+
+<h3>Handleliste</h3>
+<p>Kortet og komponentene kommer i hver sin pakke. Begge butikkene står i VOEC-registeret, så norsk mva. betales i kassen, og du slipper fortolling.</p>
+<p><b>Kortet</b> bestiller du hos <a href="https://jlcpcb.com/">JLCPCB</a>. Last opp zip-filen og velg innstillingene over. Minste antall er 5. Fire av dem blir gaver, eller reservedeler til neste år.</p>
+<p><b>Komponentene</b> bestiller du hos <a href="https://www.electrokit.com/">Electrokit</a> i Sverige:</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Ref</th><th class="n">Kjøp</th><th>Del</th><th>Art.nr.</th><th class="n">SEK</th></tr></thead>
+<tbody>
+<tr><td class="mono">U1</td><td class="n">1</td><td>74HC74N, DIP-14 (TI)</td><td class="mono"><a href="https://www.electrokit.com/en/74hc74n-dip-14-dual-d-type-flip-flop-with-set-and-reset">4037&nbsp;0074</a></td><td class="n">10,50</td></tr>
+<tr><td class="mono">U2</td><td class="n">1</td><td>74HC14, DIP-14 (TI)</td><td class="mono"><a href="https://www.electrokit.com/en/74hc14-dip-14-hex-inverter-with-schmitt-trigger">4037&nbsp;0014</a></td><td class="n">10,80</td></tr>
+<tr><td class="mono">T1, T2</td><td class="n">10</td><td>2N7000, TO-92</td><td class="mono"><a href="https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma">4032&nbsp;7000</a></td><td class="n">13,50</td></tr>
+<tr><td class="mono">R1, R2</td><td class="n">10</td><td>47 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-47kohm-47k">4081&nbsp;0447</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">R3, R4</td><td class="n">10</td><td>100 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/product/resistor-carbon-film-0-25w-100ohm-100r/">4081&nbsp;0210</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">C1, C2</td><td class="n">4</td><td>1 µF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/product/keramisk-mlcc-1uf-%C2%B110-50v-5mm/">4101&nbsp;7671</a></td><td class="n">15,60</td></tr>
+<tr><td class="mono">C3, C4</td><td class="n">4</td><td>100 nF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/keramisk-mlcc-100nf-50v-x7r-5mm">4101&nbsp;5538</a></td><td class="n">14,40</td></tr>
+<tr><td class="mono">SW1</td><td class="n">6</td><td>Taktil bryter 6 × 6, rød</td><td class="mono"><a href="https://www.electrokit.com/en/tryckknapp-pcb-0.8mm-rod">4100&nbsp;2818</a></td><td class="n">15,00</td></tr>
+<tr><td class="mono">SW2</td><td class="n">10</td><td>Taktil bryter 6 × 6, svart</td><td class="mono"><a href="https://www.electrokit.com/en/tryckknapp-pcb-6x6x4.8mm-svart">4100&nbsp;1412</a></td><td class="n">12,50</td></tr>
+<tr><td class="mono">J1</td><td class="n">1</td><td>Stiftlist 1 × 40, brekkbar</td><td class="mono"><a href="https://www.electrokit.com/en/product/male-header-straight-2-54mm-1x40p-breakable-gold/">4100&nbsp;1167</a></td><td class="n">9,50</td></tr>
+<tr><td class="mono">–</td><td class="n">1</td><td>USB-C-breakout, 5,1 kΩ på CC</td><td class="mono"><a href="https://www.electrokit.com/en/breakout-board-usb-c-6-pins-3A">4103&nbsp;6209</a></td><td class="n">19,00</td></tr>
+<tr><td class="mono">–</td><td class="n">6</td><td>IC-sokkel DIP-14, valgfritt</td><td class="mono"><a href="https://www.electrokit.com/en/dil-hallare-14-pin">4041&nbsp;0014</a></td><td class="n">11,70</td></tr>
+</tbody>
+</table>
+</div>
+<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 150 SEK. Frakten til Norge ser du først i kassen.</p>
+<p><b>Lysdiodene</b> har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
 </section>
 
 <aside class="err" aria-labelledby="errh">
@@ -379,6 +410,7 @@ void loop() {
 
 <footer class="foot mono">
 <a href="./">← Tilbake til databladet</a>
+<a href="https://github.com/mteinum/advent">Kildekode på GitHub</a>
 <span>made with ♥ and off-by-one</span>
 </footer>
 </div>
