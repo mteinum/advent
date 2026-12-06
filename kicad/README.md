@@ -6,7 +6,7 @@ Kretskortet fra bruksnotat AN-01 (kapittel 7 på /diy), variant A: 74HC74, 74HC1
 
 ## Bestille kort
 
-`produksjon/adv2b-gerber.zip` har Gerber- og borefilene. Spesifikasjon: 2 lag, 175,3 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk, ENIG (så kobberringene rundt koppene faktisk ser ut som kobber).
+`produksjon/adv2b-gerber.zip` har Gerber- og borefilene. Spesifikasjon: 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk, ENIG (så kobberringene rundt koppene faktisk ser ut som kobber).
 
 `produksjon/stykkliste.csv` er stykklisten, `produksjon/skjema.pdf` skjemaet, og `kort-*.png` er KiCads 3D-visning.
 
