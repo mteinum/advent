@@ -52,7 +52,7 @@ on run argv
 			display notification "Henter kortet fra KiCad …" with title "ADV-2B"
 			try
 				do shell script quoted form of (kicadApp & "Contents/MacOS/kicad-cli") & " pcb export glb -f -o " & quoted form of glb & ¬
-					" --component-filter 'U*,T*,R*,C*,SW*,J*' --include-tracks --include-pads --include-zones" & ¬
+					" --component-filter 'U*,T*,R*,C*,SW*,J*,D3' --include-tracks --include-pads --include-zones" & ¬
 					" --include-silkscreen --include-soldermask --subst-models --user-origin 127.6x88.0333mm " & ¬
 					quoted form of (here & "/../kicad/adv2b.kicad_pcb") & " > " & quoted form of (outDir & "/kort.log") & " 2>&1"
 			on error

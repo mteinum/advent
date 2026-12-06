@@ -147,12 +147,15 @@ place("J1", 1, *J1_AT)
 place("R1", 1, g(18), g(11))
 place("C1", 1, g(23), g(24))
 place("SW1", 1, g(16), g(30))
+place("R5", 1, g(26), g(31))
 place("U2", 1, g(32), g(20))
 place("U1", 1, g(48), g(20))
 place("U1", 2, g(66), g(20))
 place("R2", 1, g(18), g(39))
 place("C2", 1, g(23), g(50))
 place("SW2", 1, g(16), g(56))
+place("R6", 1, g(26), g(57))
+place("D3", 1, g(27), g(40))
 for i, (r, t, d) in enumerate((("R3", "T1", "D1"), ("R4", "T2", "D2"))):
     x = g(86 + 16 * i)
     place(r, 1, x, g(9))
@@ -179,7 +182,7 @@ if missing:
 notes = [
     ("ADV-2B · 2-bit adventsregister · variant A (bruksnotat AN-01)", g(6), g(64), 2.0),
     ("PRE på begge vippene (pinne 4 og 10) til VCC. Ubrukte innganger på 74HC14 til GND.", g(6), g(67), 1.5),
-    ("C2 gir power-on reset, så registeret starter i 00. 100 nF tett ved hver brikke.", g(6), g(69), 1.5),
+    ("C2 gir power-on reset, så registeret starter i 00. D3 tømmer C2 når strømmen går. 100 nF tett ved hver brikke.", g(6), g(69), 1.5),
     ("D1 = venstre lys (Q1, 2¹), D2 = høyre (Q0, 2⁰).", g(6), g(71), 1.5),
     ("made with ♥ and off-by-one", g(6), g(73.5), 1.5),
 ]
@@ -191,7 +194,7 @@ for i, (t, x, y, s) in enumerate(notes):
 
 sch = ["kicad_sch", ["version", "20250114"], ["generator", Q("eeschema")], ["generator_version", Q("9.0")],
        ["uuid", ROOT], ["paper", Q("A4")],
-       ["title_block", ["title", Q("ADV-2B · 2 Bit Advent")], ["date", Q("2026-12-06")], ["rev", Q("A")],
+       ["title_block", ["title", Q("ADV-2B · 2 Bit Advent")], ["date", Q("2026-12-07")], ["rev", Q("A")],
         ["company", Q("advent.teinum.no")], ["comment", 1, Q("Variant A: 74HC74 + 74HC14, to flicker-LED-er")],
         ["comment", 2, Q("Bruksnotat AN-01, https://advent.teinum.no/diy")]],
        ["lib_symbols", *lib.values()], *items,

@@ -525,18 +525,29 @@ def import_kort(path):
         if o.parent is None:
             o.location.z -= T  # KiCad har kortet fra z=0 til 1,6 mm; scenen har toppen i z=0
     mask = mat("loddemaske KiCad", srgb("#0b5a34"), 0.3, Coat_Weight=0.6, Coat_Roughness=0.12, Alpha=0.9)
-    swap = {"mat_0": M["epoxy"], "mat_1": M["tin"], "mat_2": M["cap1u"], "mat_3": M["res"], "mat_4": M["enig"],
-            "mat_5": M["enig"], "mat_6": M["enig"], "mat_7": M["silk"], "mat_8": mask, "mat_9": mask, "mat_10": M["fr4"]}
+    # KiCad nummererer materialene etter rekkefølgen i kortfilen, så de kjennes igjen på fargen i stedet.
+    swap = {"#2a2a2a": M["epoxy"], "#d1d0c6": M["tin"], "#cd6c2a": M["cap1u"], "#e0b47d": M["res"], "#dabb7e": M["enig"],
+            "#d9cc00": M["enig"], "#bababa": M["enig"], "#ffffff": M["silk"], "#517b68": mask, "#acb191": M["fr4"]}
+
+    def farge(m):
+        c = m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
+        return "#%02x%02x%02x" % tuple(int(round(v ** (1 / 2.2) * 255)) for v in c[:3])
+
+    ukjent = set()
     for o in new:
         if o.type != "MESH":
             continue
         ref = o.parent.name if o.parent else ""
         for slot in o.material_slots:
-            name = slot.material.name.split(".")[0] if slot.material else ""
-            m = M["cap100n"] if name == "mat_2" and ref in ("C3", "C4") else swap.get(name)
+            name = farge(slot.material) if slot.material else ""
+            m = M["cap100n"] if name == "#cd6c2a" and ref in ("C3", "C4") else swap.get(name)
             if m:
                 slot.link = "OBJECT"
                 slot.material = m
+            elif name:
+                ukjent.add((ref, name))
+    if ukjent:
+        print("ADV-2B: beholder KiCads materiale for", sorted(ukjent))
 
 HOLES = ((36, 36), (644, 36), (36, 344), (644, 344))
 for x, y in HOLES:  # M3-skrue oppå og messingavstandsstykke under

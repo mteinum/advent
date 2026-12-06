@@ -52,7 +52,7 @@ ds.SetBoardThickness(mm(1.6))
 tb = board.GetTitleBlock()
 tb.SetTitle("ADV-2B · 2 Bit Advent")
 tb.SetRevision("A")
-tb.SetDate("2026-12-06")
+tb.SetDate("2026-12-07")
 tb.SetCompany("advent.teinum.no")
 tb.SetComment(0, "Variant A, bruksnotat AN-01")
 tb.SetComment(1, "2 lag, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk, ENIG")
@@ -111,6 +111,7 @@ PLACE = {
     "U2": (190, 345, 90), "C4": (130, 345, 0),
     "C1": (242, 345, 0), "R1": (282, 345, 0),
     "R2": (398, 345, 0), "C2": (440, 345, 0),
+    "R5": (62, 190, 90), "R6": (618, 190, 90), "D3": (488, 345, 0),
     "J1": (648, 262, 0),
     "H1": (36, 36, 0), "H2": (644, 36, 0), "H3": (36, 344, 0), "H4": (644, 344, 0),
 }
@@ -214,7 +215,7 @@ def poly(points, layer):
 
 
 text("2 Bit Advent", 340, 122, 2.2, thick=0.35)
-text("rev. A · ikke rør flammen", 340, 138, 0.95)
+text("rev. A · ikke rør flammen", 340, 138, 1.0)
 text("D1 · Q1 · 2¹", 200, 250, 1.8)
 text("D2 · Q0 · 2⁰", 480, 250, 1.8)
 text("CLK", 90, 96, 1.6)
@@ -226,6 +227,7 @@ silk_circle((340, 196), 6)
 text("made with ♥ and off-by-one", 640, 366, 1.2, just="r")
 text("ADV-2B · rev. A · advent.teinum.no/diy", 340, 28, 1.0)
 text("+5V", 648, 236, 1.0)
+text("GND", 648, 284, 1.0)
 star = [(0, -9), (2.6, -2.6), (9, -2.6), (3.9, 1.9), (5.8, 8.4), (0, 4.5), (-5.8, 8.4), (-3.9, 1.9), (-9, -2.6), (-2.6, -2.6)]
 for sx, sy, k in ((340, 60, 1.0), (316, 76, 0.75), (364, 76, 0.75)):
     poly([(sx + px * k, sy + py * k) for px, py in star], pn.F_SilkS)

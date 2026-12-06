@@ -131,9 +131,10 @@ pre .c{color:var(--mut)}
 <h2 id="h2"><span class="no">2</span>Koblingsskjema</h2>
 <figure class="sch" aria-labelledby="f1c">
 <svg viewBox="0 0 780 380" role="img" aria-labelledby="f1t">
-<title id="f1t">Koblingsskjema: søndagsknapp med RC-filter og Schmitt-trigger klokker to D-vipper koblet som 2-bits teller. Resetknapp med RC til CLR på begge vippene.</title>
+<title id="f1t">Koblingsskjema: søndagsknapp med RC-filter og Schmitt-trigger klokker to D-vipper koblet som 2-bits teller. Resetknapp med RC til CLR på begge vippene. Hver knapp har 220 ohm i serie, og en diode over R2 tømmer C2 når strømmen går.</title>
 <!-- CLK: R1, C1, SW1, U2A -->
-<path class="w" d="M80 40 H100 M90 40 V62 M90 98 V130 H180 M90 130 H40 V160 M28 160 H52 M28 168 H52 M40 168 V195 M90 130 V160 M90 193 V205"/>
+<path class="w" d="M80 40 H100 M90 40 V62 M90 98 V130 H180 M90 130 H40 V160 M28 160 H52 M28 168 H52 M40 168 V195 M90 130 V136 M90 158 V160 M90 193 V205"/>
+<rect class="chip" x="84" y="136" width="12" height="22"/>
 <rect class="chip" x="84" y="62" width="12" height="36"/>
 <path class="w" d="M28 195 H52 M33 200 H47 M38 205 H42 M78 205 H102 M83 210 H97 M88 215 H92"/>
 <circle class="w" cx="90" cy="163" r="3"/><circle class="w" cx="90" cy="190" r="3"/><path class="w" d="M90 187 L106 166"/>
@@ -141,6 +142,7 @@ pre .c{color:var(--mut)}
 <text x="90" y="32" text-anchor="middle">VCC</text>
 <text x="104" y="78">R1</text><text x="104" y="92" class="mut">47k</text>
 <text x="56" y="162">C1</text><text x="56" y="176" class="mut">1µ</text>
+<text x="104" y="151">R5 <tspan class="mut">220</tspan></text>
 <text x="112" y="182">SW1</text><text x="112" y="196" class="mut">søndag</text>
 <path class="chip" d="M180 112 V148 L216 130 Z"/><circle class="w" cx="221" cy="130" r="5"/>
 <path class="w" d="M188 136 H196 V124 H204 M192 136 V124" style="stroke-width:1.2"/>
@@ -166,18 +168,23 @@ pre .c{color:var(--mut)}
 <path class="w" d="M690 90 H710 V50 H565 V90 H580 M690 170 H718 M635 200 V300"/>
 <path class="flag" d="M718 162 H750 L758 170 L750 178 H718 Z"/><text x="736" y="174" text-anchor="middle">Q1</text>
 <!-- RST: R2, C2, SW2 -->
-<path class="w" d="M190 226 H210 M200 226 V240 M200 276 V322 M188 322 H212 M188 330 H212 M200 330 V350 M200 300 H130 V315 M130 348 V350 M200 300 H635"/>
+<path class="w" d="M190 226 H210 M200 226 V240 M200 276 V322 M188 322 H212 M188 330 H212 M200 330 V350 M200 300 H183 M147 300 H130 V315 M130 348 V350 M200 300 H635 M200 232 H160 V252 M160 268 V284 H200"/>
+<rect class="chip" x="147" y="294" width="36" height="12"/>
+<path class="chip" d="M152 268 H168 L160 252 Z"/><path class="w" d="M152 252 H168"/>
+<circle class="dot" cx="200" cy="232" r="3.5"/><circle class="dot" cx="200" cy="284" r="3.5"/>
 <rect class="chip" x="194" y="240" width="12" height="36"/>
 <path class="w" d="M188 350 H212 M193 355 H207 M198 360 H202 M118 350 H142 M123 355 H137 M128 360 H132"/>
 <circle class="w" cx="130" cy="318" r="3"/><circle class="w" cx="130" cy="345" r="3"/><path class="w" d="M130 342 L146 321"/>
 <circle class="dot" cx="200" cy="300" r="3.5"/><circle class="dot" cx="385" cy="300" r="3.5"/>
 <text x="200" y="218" text-anchor="middle">VCC</text>
+<text x="146" y="258" text-anchor="end">D3</text><text x="146" y="272" text-anchor="end" class="mut">1N4148</text>
+<text x="143" y="291" text-anchor="end">R6 <tspan class="mut">220</tspan></text>
 <text x="214" y="256">R2</text><text x="214" y="270" class="mut">47k</text>
 <text x="218" y="330">C2</text><text x="218" y="344" class="mut">1µ</text>
 <text x="118" y="330" text-anchor="end">SW2</text><text x="118" y="344" text-anchor="end" class="mut">25. des</text>
 <text x="510" y="292" text-anchor="middle" class="mut ol">RST</text>
 </svg>
-<figcaption id="f1c">Figur 1. Registeret. PRE̅ på begge vippene (pinne 4 og 10) går til VCC. Ubrukte innganger på 74HC14 går til GND. Sett 100 nF fra VCC til GND tett ved hver brikke. C2 gir power-on reset, så registeret starter i 00.</figcaption>
+<figcaption id="f1c">Figur 1. Registeret. PRE̅ på begge vippene (pinne 4 og 10) går til VCC. Ubrukte innganger på 74HC14 går til GND. Sett 100 nF fra VCC til GND tett ved hver brikke. C2 gir power-on reset, så registeret starter i 00. D3 tømmer C2 når strømmen går, så det virker etter korte brudd også. R5 og R6 skåner knappene.</figcaption>
 </figure>
 
 <div class="two">
@@ -221,6 +228,8 @@ pre .c{color:var(--mut)}
 <tr><td class="mono">D1, D2</td><td class="n">2</td><td>Flicker-LED 5 mm, varmhvit</td><td>Har innebygd blafre-IC. Alternativt LED-telys fra butikken, se steg 6.</td></tr>
 <tr><td class="mono">R1, R2</td><td class="n">2</td><td class="mono">47 kΩ</td><td>Pull-up for knappene.</td></tr>
 <tr><td class="mono">R3, R4</td><td class="n">2</td><td class="mono">100 Ω</td><td>Ca. 20 mA per lys ved 5 V.</td></tr>
+<tr><td class="mono">R5, R6</td><td class="n">2</td><td class="mono">220 Ω</td><td>I serie med knappene. Uten dem kortslutter hvert trykk en ladet kondensator.</td></tr>
+<tr><td class="mono">D3</td><td class="n">1</td><td class="mono">1N4148</td><td>Tømmer C2 når strømmen går. Streken er katoden.</td></tr>
 <tr><td class="mono">C1, C2</td><td class="n">2</td><td class="mono">1 µF</td><td>Keramisk. Filter og power-on reset.</td></tr>
 <tr><td class="mono">C3, C4</td><td class="n">2</td><td class="mono">100 nF</td><td>Avkobling, én ved hver brikke.</td></tr>
 <tr><td class="mono">SW1, SW2</td><td class="n">2</td><td>Taktil bryter</td><td>Gjerne to farger: CLK og RST.</td></tr>
@@ -237,13 +246,13 @@ pre .c{color:var(--mut)}
 <table>
 <thead><tr><th>Nett</th><th>U1 74HC74</th><th>U2 74HC14</th><th>Annet</th></tr></thead>
 <tbody class="mono">
-<tr><td>VCC</td><td>14, 4 (1PRE̅), 10 (2PRE̅)</td><td>14</td><td>R1, R2, R3, R4, C3, C4</td></tr>
+<tr><td>VCC</td><td>14, 4 (1PRE̅), 10 (2PRE̅)</td><td>14</td><td>R1, R2, R3, R4, C3, C4, D3 (katode)</td></tr>
 <tr><td>GND</td><td>7</td><td>7, 3, 5, 9, 11, 13</td><td>C1, C2, SW1, SW2, source T1/T2</td></tr>
-<tr><td>CLK-knapp</td><td>–</td><td>1 (1A)</td><td>R1, C1, SW1</td></tr>
+<tr><td>CLK-knapp</td><td>–</td><td>1 (1A)</td><td>R1, C1, R5 → SW1</td></tr>
 <tr><td>CLK</td><td>3 (1CLK)</td><td>2 (1Y)</td><td></td></tr>
 <tr><td>Q̄0</td><td>6 (1Q̄), 2 (1D), 11 (2CLK)</td><td></td><td></td></tr>
 <tr><td>Q̄1</td><td>8 (2Q̄), 12 (2D)</td><td></td><td></td></tr>
-<tr><td>RST</td><td>1 (1CLR̅), 13 (2CLR̅)</td><td></td><td>R2, C2, SW2</td></tr>
+<tr><td>RST</td><td>1 (1CLR̅), 13 (2CLR̅)</td><td></td><td>R2, C2, D3 (anode), R6 → SW2</td></tr>
 <tr><td>Q0</td><td>5 (1Q)</td><td></td><td>gate T2 → D2</td></tr>
 <tr><td>Q1</td><td>9 (2Q)</td><td></td><td>gate T1 → D1</td></tr>
 </tbody>
@@ -256,10 +265,10 @@ pre .c{color:var(--mut)}
 <p>Test etter hvert steg. Det er mye lettere å finne en feil i fire ledninger enn i førti.</p>
 <ol class="steps">
 <li><b>Strøm og avkobling.</b> Sett begge brikkene i breadboardet med VCC og GND, og en 100 nF over hver. Koble PRE̅ (pinne 4 og 10) til VCC, og de ubrukte 74HC14-inngangene til GND. Flytende CMOS-innganger gjør rare ting.</li>
-<li><b>Knappen.</b> Bygg R1, C1 og SW1 og koble noden til pinne 1 på 74HC14. Sett en lysdiode med 1 kΩ på pinne 2 som midlertidig prøve: den skal lyse mens du holder knappen inne, uten flimmer.</li>
+<li><b>Knappen.</b> Bygg R1, C1, R5 og SW1 og koble noden til pinne 1 på 74HC14. Sett en lysdiode med 1 kΩ på pinne 2 som midlertidig prøve: den skal lyse mens du holder knappen inne, uten flimmer.</li>
 <li><b>Første vippe.</b> Koble 1Q̄ (6) til 1D (2), og Schmitt-utgangen til 1CLK (3). Flytt prøve-LED-en til 1Q (5). Hvert trykk skal nå skru den av eller på.</li>
 <li><b>Andre vippe.</b> Koble 1Q̄ (6) til 2CLK (11), og 2Q̄ (8) til 2D (12). Nå teller du: 00, 01, 10, 11, 00.</li>
-<li><b>Reset.</b> Bygg R2, C2 og SW2 og koble noden til 1CLR̅ (1) og 2CLR̅ (13). Trekk ut og sett i strømmen igjen: registeret skal starte på 00. Trykk RST midt i en telling: tilbake til 00.</li>
+<li><b>Reset.</b> Bygg R2, C2, D3, R6 og SW2 og koble noden til 1CLR̅ (1) og 2CLR̅ (13). Trekk ut og sett i strømmen igjen: registeret skal starte på 00. Trykk RST midt i en telling: tilbake til 00.</li>
 <li><b>Lysene.</b> Bygg utgangstrinnet i figur 2 to ganger. Vil du bruke ferdige LED-telys, åpne dem, ta ut CR2032-batteriet og lodd to ledninger der batteriet satt: pluss til VCC gjennom en 100 Ω motstand, minus til drain på MOSFET-en. Telyset er laget for et 3 V knappcellebatteri og tåler ikke 5 V rett på.</li>
 <li><b>Inn i staken.</b> Lysdiodene går opp i telyskoppene i den 3D-printede staken, og breadboardet (eller kortet fra kapittel 7) i bunnen. Merk knappene «søndag» og «25. des».</li>
 </ol>
@@ -346,19 +355,19 @@ void loop() {
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 79 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 84 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
 <section class="car" aria-roledescription="karusell" aria-label="Kortet i KiCad, tre bilder">
 <div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
-<div class="car-img cad"><img src="kort-topp.png" width="1306" height="736" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
+<div class="car-img cad"><img src="kort-topp.png" width="1023" height="587" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
 <figcaption>Figur 3a. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
-<div class="car-img cad"><img src="kort-3d.png" width="1220" height="732" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
+<div class="car-img cad"><img src="kort-3d.png" width="1123" height="676" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
 <figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet.</figcaption>
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
-<div class="car-img cad"><img src="kort-bunn.png" width="1040" height="600" loading="lazy" alt="Undersiden av kretskortet i KiCad, speilvendt: GND-flate, loddeøyne for alle hullmonterte komponenter og noen få spor, blant annet de to tykke sporene fra lysdiodene til transistorene"></div>
+<div class="car-img cad"><img src="kort-bunn.png" width="990" height="554" loading="lazy" alt="Undersiden av kretskortet i KiCad, speilvendt: GND-flate, loddeøyne for alle hullmonterte komponenter og noen få spor, blant annet de to tykke sporene fra lysdiodene til transistorene"></div>
 <figcaption>Figur 3c. Undersiden, speilvendt, så J1 havner til venstre. Ingen komponenter, bare loddeøyne, GND-flate og sporene som ikke fikk plass oppå.</figcaption>
 </figure>
 </div>
@@ -384,6 +393,8 @@ void loop() {
 <tr><td class="mono">T1, T2</td><td class="n">10</td><td>2N7000, TO-92</td><td class="mono"><a href="https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma">4032&nbsp;7000</a></td><td class="n">13,50</td></tr>
 <tr><td class="mono">R1, R2</td><td class="n">10</td><td>47 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-47kohm-47k">4081&nbsp;0447</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">R3, R4</td><td class="n">10</td><td>100 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/product/resistor-carbon-film-0-25w-100ohm-100r/">4081&nbsp;0210</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">R5, R6</td><td class="n">10</td><td>220 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-220ohm-220r">4081&nbsp;0222</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">D3</td><td class="n">50</td><td>1N4148, DO-35</td><td class="mono"><a href="https://www.electrokit.com/en/1n4148-do-35-75v-300ma">4031&nbsp;0010</a></td><td class="n">12,50</td></tr>
 <tr><td class="mono">C1, C2</td><td class="n">4</td><td>1 µF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/product/keramisk-mlcc-1uf-%C2%B110-50v-5mm/">4101&nbsp;7671</a></td><td class="n">15,60</td></tr>
 <tr><td class="mono">C3, C4</td><td class="n">4</td><td>100 nF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/keramisk-mlcc-100nf-50v-x7r-5mm">4101&nbsp;5538</a></td><td class="n">14,40</td></tr>
 <tr><td class="mono">SW1</td><td class="n">6</td><td>Taktil bryter 6 × 6, rød</td><td class="mono"><a href="https://www.electrokit.com/en/tryckknapp-pcb-0.8mm-rod">4100&nbsp;2818</a></td><td class="n">15,00</td></tr>
@@ -394,7 +405,7 @@ void loop() {
 </tbody>
 </table>
 </div>
-<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 150 SEK. Frakten til Norge ser du først i kassen.</p>
+<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 175 SEK. Frakten til Norge ser du først i kassen.</p>
 <p><b>Lysdiodene</b> har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
 </section>
 
