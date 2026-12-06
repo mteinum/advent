@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bygg ADV-2B selv · 2 Bit Advent</title>
+<meta name="description" content="Bruksnotat AN-01: bygg 2-bits adventsregisteret med ekte komponenter. To D-vipper, to knapper og to blafrende lysdioder.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://advent.teinum.no/diy">
+<link rel="canonical" href="https://advent.teinum.no/diy">
+<meta property="og:title" content="Bygg ADV-2B selv">
+<meta property="og:description" content="To D-vipper, to knapper og to blafrende lysdioder. En kveld med breadboard.">
+<meta property="og:image" content="https://advent.teinum.no/og-11.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kretskort med to tente telys, merket Q1 og Q0, og teksten 2 Bit Advent">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: samme tørre datablad-humor som forsiden, men dette er en oppskrift som skal fungere
+   IDEA: bruksnotat AN-01 til den tenkte brikken ADV-2B
+   PICTURE: koblingsskjema i silketrykk-stil, stykkliste, koblingsliste, fastvare
+   COLOUR and TYPE: arvet fra forsiden; Plex Sans + Plex Mono */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0d110f);--ink:light-dark(#141714,#e8ece6);--mut:light-dark(#5b625c,#98a29a);--line:light-dark(#d9dcd5,#27302a);--pcb:light-dark(#0b5a34,#0a4227);--pcbD:light-dark(#084a2a,#073220);--silk:#eef0e6;--cu:#c99a3d;--fl:#ffb547;--hi:light-dark(#ffe6b8,#4a3612);--code:light-dark(#f1f2ec,#141a16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.mono,code,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
+.dsh{border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:18px 0 8px;font-size:14px;color:var(--mut)}
+.dsh b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding:24px 0 28px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
+.hero p{margin:8px 0 0;color:var(--mut);font-size:17px;max-width:58ch}
+.facts{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:14px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
+@media(max-width:640px){.hero{grid-template-columns:1fr}}
+section{padding:28px 0 4px}
+h2{font-size:20px;font-weight:600;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+h2 .no{font:600 14px "IBM Plex Mono",monospace;color:var(--cu)}
+h3{font-size:16px;font-weight:600;margin:24px 0 6px}
+p,li{max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+figure{margin:20px 0 0}
+.sch{border:1px solid var(--line);border-radius:8px;overflow-x:auto;padding:12px;background:light-dark(#fff,#101511)}
+.sch svg{display:block;width:100%;height:auto;min-width:620px;color:var(--ink)}
+.sch.small svg{min-width:0;max-width:380px;margin:0 auto}
+.sch text{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:currentColor;stroke:none}
+.sch .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sch .chip{fill:none;stroke:currentColor;stroke-width:2}
+.sch .dot{fill:currentColor}
+.sch .flag{fill:var(--hi);stroke:var(--cu);stroke-width:1.5}
+.sch .led{fill:var(--fl);stroke:currentColor;stroke-width:2}
+.sch .ol{text-decoration:overline}
+.sch .mut{fill:var(--mut)}
+figcaption{font-size:13px;color:var(--mut);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right}
+.tbl{overflow-x:auto}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.seq li{font:600 15px "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.seq li.arr{border:0;padding:4px 0;color:var(--mut)}
+ol.steps{padding-left:1.4em;display:grid;gap:10px}
+ol.steps li::marker{font-family:"IBM Plex Mono",monospace;color:var(--cu);font-weight:600}
+code{font-size:.92em}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:12px 0 0}
+pre .c{color:var(--mut)}
+.err{margin:36px 0 0;border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:6px;padding:16px 20px;background:light-dark(#fffaf0,#16130c)}
+.err h2{border:0;padding:0;font-size:17px;margin:0 0 8px}
+.err ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.err li{display:grid;grid-template-columns:3ch 1fr;gap:12px;max-width:none}
+.err b{font-family:"IBM Plex Mono",monospace;color:var(--cu)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:2px solid var(--ink);margin-top:36px;padding:16px 0 48px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="dsh mono"><span><a href="./"><b>ADV-2B</b></a> · 2-bit adventsregister</span><span>Bruksnotat AN-01 · rev. A</span></div>
+
+<header class="hero">
+<div>
+<h1>Bygg ADV-2B selv</h1>
+<p>Fra nettside til ekte silisium: to D-vipper, to knapper og to blafrende lysdioder. Registeret teller adventssøndagene binært, akkurat som <a href="./">databladet</a> lover.</p>
+</div>
+<dl class="facts mono">
+<dt>Byggetid</dt><dd>én kveld</dd>
+<dt>Lodding</dt><dd>valgfritt</dd>
+<dt>Brikker</dt><dd>2 × DIP-14</dd>
+<dt>Kode</dt><dd>ingen (variant A)</dd>
+</dl>
+</header>
+
+<section aria-labelledby="h1">
+<h2 id="h1"><span class="no">1</span>Slik virker det</h2>
+<p>Hjertet er en <b>74HC74</b>, to D-vipper i én brikke. Hver vippe er koblet som en vekselvippe: utgangen <span class="mono">Q̄</span> går tilbake til <span class="mono">D</span>, så vippa bytter tilstand på hver stigende klokkeflanke.</p>
+<p>Den første vippa er <span class="mono">Q0</span> og får klokka fra søndagsknappen. Den andre er <span class="mono">Q1</span> og får klokka fra <span class="mono">Q̄0</span>, som stiger akkurat når <span class="mono">Q0</span> faller fra 1 til 0. Det er hele telleren.</p>
+<ul class="seq" aria-label="Tellesekvens">
+<li>00</li><li class="arr">→</li><li>01</li><li class="arr">→</li><li>10</li><li class="arr">→</li><li>11</li><li class="arr">→</li><li>00</li>
+</ul>
+<p class="mono" style="font-size:13px;color:var(--mut)">Klokker du Q1 fra Q0 i stedet for Q̄0, teller registeret nedover: 00, 11, 10, 01. Spør hvordan vi vet det.</p>
+</section>
+
+<section aria-labelledby="h2">
+<h2 id="h2"><span class="no">2</span>Koblingsskjema</h2>
+<figure class="sch" aria-labelledby="f1c">
+<svg viewBox="0 0 780 380" role="img" aria-labelledby="f1t">
+<title id="f1t">Koblingsskjema: søndagsknapp med RC-filter og Schmitt-trigger klokker to D-vipper koblet som 2-bits teller. Resetknapp med RC til CLR på begge vippene.</title>
+<!-- CLK: R1, C1, SW1, U2A -->
+<path class="w" d="M80 40 H100 M90 40 V62 M90 98 V130 H180 M90 130 H40 V160 M28 160 H52 M28 168 H52 M40 168 V195 M90 130 V160 M90 193 V205"/>
+<rect class="chip" x="84" y="62" width="12" height="36"/>
+<path class="w" d="M28 195 H52 M33 200 H47 M38 205 H42 M78 205 H102 M83 210 H97 M88 215 H92"/>
+<circle class="w" cx="90" cy="163" r="3"/><circle class="w" cx="90" cy="190" r="3"/><path class="w" d="M90 187 L106 166"/>
+<circle class="dot" cx="90" cy="130" r="3.5"/>
+<text x="90" y="32" text-anchor="middle">VCC</text>
+<text x="104" y="78">R1</text><text x="104" y="92" class="mut">47k</text>
+<text x="56" y="162">C1</text><text x="56" y="176" class="mut">1µ</text>
+<text x="112" y="182">SW1</text><text x="112" y="196" class="mut">søndag</text>
+<path class="chip" d="M180 112 V148 L216 130 Z"/><circle class="w" cx="221" cy="130" r="5"/>
+<path class="w" d="M188 136 H196 V124 H204 M192 136 V124" style="stroke-width:1.2"/>
+<text x="196" y="104" text-anchor="middle">U2A</text><text x="196" y="166" text-anchor="middle" class="mut">74HC14</text>
+<path class="w" d="M226 130 H290 V150 H330"/>
+<text x="258" y="122" text-anchor="middle" class="mut">CLK</text>
+<!-- U1A -->
+<rect class="chip" x="330" y="70" width="110" height="130"/>
+<path class="w" d="M330 142 L340 150 L330 158"/>
+<text x="338" y="94">D</text><text x="432" y="94" text-anchor="end" class="ol">Q</text><text x="432" y="174" text-anchor="end">Q</text>
+<text x="385" y="192" text-anchor="middle" class="ol">CLR</text>
+<text x="385" y="128" text-anchor="middle">U1A</text><text x="385" y="144" text-anchor="middle" class="mut">74HC74</text>
+<path class="w" d="M440 90 H460 V50 H315 V90 H330 M460 90 H510 V150 H580 M440 170 H468 M385 200 V300"/>
+<circle class="dot" cx="460" cy="90" r="3.5"/>
+<path class="flag" d="M468 162 H500 L508 170 L500 178 H468 Z"/><text x="486" y="174" text-anchor="middle">Q0</text>
+<text x="535" y="142" text-anchor="middle" class="mut ol">Q0</text>
+<!-- U1B -->
+<rect class="chip" x="580" y="70" width="110" height="130"/>
+<path class="w" d="M580 142 L590 150 L580 158"/>
+<text x="588" y="94">D</text><text x="682" y="94" text-anchor="end" class="ol">Q</text><text x="682" y="174" text-anchor="end">Q</text>
+<text x="635" y="192" text-anchor="middle" class="ol">CLR</text>
+<text x="635" y="128" text-anchor="middle">U1B</text><text x="635" y="144" text-anchor="middle" class="mut">74HC74</text>
+<path class="w" d="M690 90 H710 V50 H565 V90 H580 M690 170 H718 M635 200 V300"/>
+<path class="flag" d="M718 162 H750 L758 170 L750 178 H718 Z"/><text x="736" y="174" text-anchor="middle">Q1</text>
+<!-- RST: R2, C2, SW2 -->
+<path class="w" d="M190 226 H210 M200 226 V240 M200 276 V322 M188 322 H212 M188 330 H212 M200 330 V350 M200 300 H130 V315 M130 348 V350 M200 300 H635"/>
+<rect class="chip" x="194" y="240" width="12" height="36"/>
+<path class="w" d="M188 350 H212 M193 355 H207 M198 360 H202 M118 350 H142 M123 355 H137 M128 360 H132"/>
+<circle class="w" cx="130" cy="318" r="3"/><circle class="w" cx="130" cy="345" r="3"/><path class="w" d="M130 342 L146 321"/>
+<circle class="dot" cx="200" cy="300" r="3.5"/><circle class="dot" cx="385" cy="300" r="3.5"/>
+<text x="200" y="218" text-anchor="middle">VCC</text>
+<text x="214" y="256">R2</text><text x="214" y="270" class="mut">47k</text>
+<text x="218" y="330">C2</text><text x="218" y="344" class="mut">1µ</text>
+<text x="118" y="330" text-anchor="end">SW2</text><text x="118" y="344" text-anchor="end" class="mut">25. des</text>
+<text x="510" y="292" text-anchor="middle" class="mut ol">RST</text>
+</svg>
+<figcaption id="f1c">Figur 1. Registeret. PRE̅ på begge vippene (pinne 4 og 10) går til VCC. Ubrukte innganger på 74HC14 går til GND. Sett 100 nF fra VCC til GND tett ved hver brikke. C2 gir power-on reset, så registeret starter i 00.</figcaption>
+</figure>
+
+<div class="two">
+<figure class="sch small" aria-labelledby="f2c">
+<svg viewBox="0 0 340 250" role="img" aria-labelledby="f2t">
+<title id="f2t">Utgangstrinn: Q-utgangen styrer gaten på en 2N7000. Lysdioden og en 100 ohms motstand sitter mellom VCC og drain.</title>
+<path class="w" d="M190 20 H210 M200 20 V34 M200 70 V86 M200 110 V150 H188 M188 190 H200 V230 M188 170 H200 V190 M116 170 H180"/>
+<rect class="chip" x="194" y="34" width="12" height="36"/>
+<path class="led" d="M186 86 H214 L200 110 Z"/><path class="w" d="M186 110 H214"/>
+<path class="w" d="M218 92 L232 82 M226 82 H232 V88 M218 102 L232 92 M226 92 H232 V98" style="stroke-width:1.5"/>
+<path class="w" d="M188 146 V158 M188 164 V176 M188 182 V194 M180 152 V188"/>
+<path class="dot" d="M188 170 L196 165 V175 Z"/>
+<path class="w" d="M188 230 H212 M193 235 H207 M198 240 H202"/>
+<path class="flag" d="M40 162 H108 L116 170 L108 178 H40 Z"/><text x="76" y="174" text-anchor="middle">Q1 / Q0</text>
+<text x="200" y="13" text-anchor="middle">VCC</text>
+<text x="214" y="50">R3 / R4</text><text x="214" y="64" class="mut">100 Ω</text>
+<text x="240" y="100">D1 / D2</text><text x="240" y="114" class="mut">flicker-LED</text>
+<text x="214" y="166">T1 / T2</text><text x="214" y="180" class="mut">2N7000</text>
+</svg>
+<figcaption id="f2c">Figur 2. Utgangstrinnet, ett per lys. D1 er venstre lys (Q1, 2¹), D2 er høyre (Q0, 2⁰), som på forsiden.</figcaption>
+</figure>
+<div>
+<h3 style="margin-top:20px">Hvorfor RC og Schmitt-trigger?</h3>
+<p>En knapp spretter. Uten filter kan ett trykk gi tre flanker, og da hopper registeret rett fra 1. til 4. søndag. R1 og C1 jevner ut sprettingen (τ ≈ 47 ms), og 74HC14 gjør den langsomme kurven om til én skarp flanke.</p>
+<p>Inverteren gjør at flanken stiger når du <em>trykker</em>, ikke når du slipper. Det føles riktig.</p>
+<h3>Hvorfor ikke koble lysene rett på Q?</h3>
+<p>Det går, men da kjører brikken nær grensen sin, og strømstøtene fra blafre-IC-en gir støy på den samme forsyningen som vippene klokker på. Med en MOSFET imellom slipper vippene å tenke på lysene.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h3">
+<h2 id="h3"><span class="no">3</span>Stykkliste</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Ref</th><th class="n">Ant.</th><th>Del</th><th>Merknad</th></tr></thead>
+<tbody>
+<tr><td class="mono">U1</td><td class="n">1</td><td class="mono">74HC74</td><td>Dobbel D-vippe, DIP-14. Selve registeret.</td></tr>
+<tr><td class="mono">U2</td><td class="n">1</td><td class="mono">74HC14</td><td>Seks Schmitt-invertere, DIP-14. Vi bruker én.</td></tr>
+<tr><td class="mono">T1, T2</td><td class="n">2</td><td class="mono">2N7000</td><td>N-MOSFET, TO-92. Passer rett i breadboard.</td></tr>
+<tr><td class="mono">D1, D2</td><td class="n">2</td><td>Flicker-LED 5 mm, varmhvit</td><td>Har innebygd blafre-IC. Alternativt LED-telys fra butikken, se steg 6.</td></tr>
+<tr><td class="mono">R1, R2</td><td class="n">2</td><td class="mono">47 kΩ</td><td>Pull-up for knappene.</td></tr>
+<tr><td class="mono">R3, R4</td><td class="n">2</td><td class="mono">100 Ω</td><td>Ca. 20 mA per lys ved 5 V.</td></tr>
+<tr><td class="mono">C1, C2</td><td class="n">2</td><td class="mono">1 µF</td><td>Keramisk. Filter og power-on reset.</td></tr>
+<tr><td class="mono">C3, C4</td><td class="n">2</td><td class="mono">100 nF</td><td>Avkobling, én ved hver brikke.</td></tr>
+<tr><td class="mono">SW1, SW2</td><td class="n">2</td><td>Taktil bryter</td><td>Gjerne to farger: CLK og RST.</td></tr>
+<tr><td class="mono">J1</td><td class="n">1</td><td>USB-C-breakout, 5 V</td><td>Eller en gammel USB-kabel. Se errata E1 før du velger batteri.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="h4">
+<h2 id="h4"><span class="no">4</span>Koblingsliste</h2>
+<p>Pinnenumrene gjelder DIP-14-utgavene av begge brikkene. Hakket i brikken peker mot pinne 1.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Nett</th><th>U1 74HC74</th><th>U2 74HC14</th><th>Annet</th></tr></thead>
+<tbody class="mono">
+<tr><td>VCC</td><td>14, 4 (1PRE̅), 10 (2PRE̅)</td><td>14</td><td>R1, R2, R3, R4, C3, C4</td></tr>
+<tr><td>GND</td><td>7</td><td>7, 3, 5, 9, 11, 13</td><td>C1, C2, SW1, SW2, source T1/T2</td></tr>
+<tr><td>CLK-knapp</td><td>–</td><td>1 (1A)</td><td>R1, C1, SW1</td></tr>
+<tr><td>CLK</td><td>3 (1CLK)</td><td>2 (1Y)</td><td></td></tr>
+<tr><td>Q̄0</td><td>6 (1Q̄), 2 (1D), 11 (2CLK)</td><td></td><td></td></tr>
+<tr><td>Q̄1</td><td>8 (2Q̄), 12 (2D)</td><td></td><td></td></tr>
+<tr><td>RST</td><td>1 (1CLR̅), 13 (2CLR̅)</td><td></td><td>R2, C2, SW2</td></tr>
+<tr><td>Q0</td><td>5 (1Q)</td><td></td><td>gate T2 → D2</td></tr>
+<tr><td>Q1</td><td>9 (2Q)</td><td></td><td>gate T1 → D1</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="h5">
+<h2 id="h5"><span class="no">5</span>Bygg det, steg for steg</h2>
+<p>Test etter hvert steg. Det er mye lettere å finne en feil i fire ledninger enn i førti.</p>
+<ol class="steps">
+<li><b>Strøm og avkobling.</b> Sett begge brikkene i breadboardet med VCC og GND, og en 100 nF over hver. Koble PRE̅ (pinne 4 og 10) til VCC, og de ubrukte 74HC14-inngangene til GND. Flytende CMOS-innganger gjør rare ting.</li>
+<li><b>Knappen.</b> Bygg R1, C1 og SW1 og koble noden til pinne 1 på 74HC14. Sett en lysdiode med 1 kΩ på pinne 2 som midlertidig prøve: den skal lyse mens du holder knappen inne, uten flimmer.</li>
+<li><b>Første vippe.</b> Koble 1Q̄ (6) til 1D (2), og Schmitt-utgangen til 1CLK (3). Flytt prøve-LED-en til 1Q (5). Hvert trykk skal nå skru den av eller på.</li>
+<li><b>Andre vippe.</b> Koble 1Q̄ (6) til 2CLK (11), og 2Q̄ (8) til 2D (12). Nå teller du: 00, 01, 10, 11, 00.</li>
+<li><b>Reset.</b> Bygg R2, C2 og SW2 og koble noden til 1CLR̅ (1) og 2CLR̅ (13). Trekk ut og sett i strømmen igjen: registeret skal starte på 00. Trykk RST midt i en telling: tilbake til 00.</li>
+<li><b>Lysene.</b> Bygg utgangstrinnet i figur 2 to ganger. Vil du bruke ferdige LED-telys, åpne dem, ta ut CR2032-batteriet og lodd to ledninger der batteriet satt: pluss til VCC gjennom en 100 Ω motstand, minus til drain på MOSFET-en. Telyset er laget for et 3 V knappcellebatteri og tåler ikke 5 V rett på.</li>
+<li><b>Inn i staken.</b> Lysdiodene går opp i telyskoppene i den 3D-printede staken, og breadboardet (eller kortet fra kapittel 7) i bunnen. Merk knappene «søndag» og «25. des».</li>
+</ol>
+</section>
+
+<section aria-labelledby="h6">
+<h2 id="h6"><span class="no">6</span>Variant B: la en brikke trykke for deg</h2>
+<p>Variant A krever at du husker å trykke hver søndag. Variant B legger til en mikrokontroller og en sanntidsklokke som gjør det for deg. Registeret er fortsatt 74HC74: brikken bare «trykker på knappene» ved å trekke de samme nodene lave, og leser Q0 og Q1 for å se om det stemmer. Den manuelle knappen virker fortsatt, og blir rettet opp igjen ved neste midnatt.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Del</th><th>Pinne</th><th>Koblet til</th></tr></thead>
+<tbody>
+<tr><td class="mono">ATtiny1614</td><td class="mono">PA4</td><td>CLK-knappnoden, gjennom 220 Ω</td></tr>
+<tr><td></td><td class="mono">PA5</td><td>RST-noden, gjennom 220 Ω</td></tr>
+<tr><td></td><td class="mono">PA6, PA7</td><td>Q0 (U1 pinne 5) og Q1 (U1 pinne 9)</td></tr>
+<tr><td></td><td class="mono">PA2</td><td>INT̅ fra RTC. PA2 kan vekke brikken fra dyp søvn på en flanke.</td></tr>
+<tr><td></td><td class="mono">PB0, PB1</td><td>SCL og SDA til RTC</td></tr>
+<tr><td class="mono">RV-3028-C7</td><td></td><td>Sanntidsklokke, ca. 45 nA. CR2032 som backup, så datoen overlever strømbrudd.</td></tr>
+</tbody>
+</table>
+</div>
+<p>220 Ω-motstandene er der fordi brikken lader ut en 1 µF kondensator når den trekker noden lav. Uten dem blir strømtoppen større enn pinnen liker.</p>
+<p>Fastvaren under er en skisse for <a href="https://github.com/SpenceKonde/megaTinyCore">megaTinyCore</a>. De tre <code>rtc_*</code>-funksjonene hentes fra RTC-biblioteket du velger. Adventsregelen er den samme som forsiden bruker, og vi har sjekket den mot nettsidens JavaScript for hver dag fra november til januar i 2020–2035.</p>
+<pre><code><span class="c">// ADV-2B klokkekilde · ATtiny1614 + RV-3028 · megaTinyCore
+// Brikken trykker på knappene for deg. Registeret er fortsatt 74HC74.</span>
+#include &lt;avr/sleep.h&gt;
+
+const uint8_t CLK_UT = PIN_PA4, RST_UT = PIN_PA5;
+const uint8_t Q0_INN = PIN_PA6, Q1_INN = PIN_PA7, RTC_INT = PIN_PA2;
+
+<span class="c">// Dager siden 1970-01-01 (days_from_civil, Howard Hinnant)</span>
+long dager(int y, int m, int d) {
+  y -= m &lt;= 2;
+  long era = (y &gt;= 0 ? y : y - 399) / 400;
+  unsigned yoe = (unsigned)(y - era * 400);
+  unsigned doy = (153 * (m &gt; 2 ? m - 3 : m + 9) + 2) / 5 + d - 1;
+  unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+  return era * 146097 + doe - 719468;
+}
+
+<span class="c">// -1 = XX (før 1. søndag), 0..3 = 1.–4. søndag. Holder 11 til og med 6. januar.</span>
+int advent_q(int y, int m, int d) {
+  int ay = (m == 1 &amp;&amp; d &lt;= 6) ? y - 1 : y;
+  long t = dager(y, m, d), jul = dager(ay, 12, 25);
+  int w = (int)((jul + 4) % 7);               <span class="c">// 0 = søndag (1970-01-01 var torsdag)</span>
+  long s1 = jul - (w ? w : 7) - 21;           <span class="c">// 1. søndag i advent</span>
+  if (t &lt; s1) return -1;
+  if (t &gt;= jul) return 3;
+  return (int)((t - s1) / 7);
+}
+
+int registeret() { return digitalRead(Q1_INN) &lt;&lt; 1 | digitalRead(Q0_INN); }
+
+void trykk(uint8_t pin) {                     <span class="c">// åpen drain: trekk lav, slipp</span>
+  digitalWrite(pin, LOW); pinMode(pin, OUTPUT); delay(200);
+  pinMode(pin, INPUT); delay(300);            <span class="c">// la RC-leddet lade seg opp igjen</span>
+}
+
+void setup() {
+  pinMode(Q0_INN, INPUT); pinMode(Q1_INN, INPUT);
+  pinMode(RTC_INT, INPUT_PULLUP);
+  rtc_start();                                <span class="c">// daglig alarm kl. 00:00</span>
+  attachInterrupt(digitalPinToInterrupt(RTC_INT), [] {}, FALLING);
+  set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+}
+
+void loop() {
+  int y, m, d;
+  rtc_dato(&amp;y, &amp;m, &amp;d);
+  int q = advent_q(y, m, d);
+  if (q &lt; 0) {
+    if (registeret() != 0) trykk(RST_UT);     <span class="c">// XX: begge lys av</span>
+  } else {
+    for (int i = 0; i &lt; 4 &amp;&amp; registeret() != q; i++) trykk(CLK_UT);
+  }
+  rtc_kvitter_alarm();
+  sleep_mode();                               <span class="c">// sov til neste midnatt</span>
+}</code></pre>
+<p style="font-size:14px;color:var(--mut)">Legg merke til at XX og 00 ser like ut: begge lysene er av. Det er den samme kjente feilen som i databladet, nå i maskinvare.</p>
+
+<h3>Valgfritt: NISSE_DETECT</h3>
+<p>En AM312 PIR-sensor og en rød lysdiode på en ledig pinne, aktiv bare 24. desember. Fastvaren for dette er overlatt til leseren og nissen.</p>
+</section>
+
+<section aria-labelledby="h7">
+<h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
+<p>Når breadboardet virker, kan du tegne kortet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden. To lag holder lenge. Velg grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket skal selvfølgelig ha med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Kortet kan være bunnplata i den 3D-printede staken, med lysdiodene montert rett under telyskoppene (38 mm). Bruker du ferdige LED-telys, er to hull for ledningene nok.</p>
+</section>
+
+<aside class="err" aria-labelledby="errh">
+<h2 id="errh">Errata, AN-01 rev. A</h2>
+<ol>
+<li><b>E1</b><span>To lysdioder på 20 mA tømmer 3 × AA på to–tre døgn. Advent varer i fire uker. Bruk USB.</span></li>
+<li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Variant B retter det opp så snart den våkner.</span></li>
+<li><b>E3</b><span>Mellom 01 og 10 står registeret i noen nanosekunder på 00, fordi Q0 faller før Q1 stiger. Dette er en ripple-teller. Øyet merker det ikke, og flammen heller ikke.</span></li>
+<li><b>E4</b><span>Ikke sett ekte telys på kortet. FR4 og stearin er ikke venner, og 30–40 W termisk er langt utenfor spesifikasjonen til en 74HC74.</span></li>
+</ol>
+</aside>
+
+<footer class="foot mono">
+<a href="./">← Tilbake til databladet</a>
+<span>made with ♥ and off-by-one</span>
+</footer>
+</div>
+</body>
+</html>

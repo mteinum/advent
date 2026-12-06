@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publiserer index.html, index.php, .htaccess og delingsbildene til advent.teinum.no med SSH og rsync.
+# Publiserer index.html, diy.html, index.php, .htaccess og delingsbildene til advent.teinum.no med SSH og rsync.
 # Bygget på deploy-cpanel.sh fra fly.teinum.no. Kjøres av GitHub Actions med CPANEL_* fra secrets.
 set -Eeuo pipefail
 fail() { printf 'Deployment error: %s\n' "$*" >&2; exit 1; }
@@ -19,7 +19,7 @@ destination=$CPANEL_DEPLOY_PATH
 [[ "$port" =~ ^[0-9]{1,5}$ ]] || fail 'Invalid SSH port.'
 while [[ "$destination" == */ ]]; do destination=${destination%/}; done
 [[ "$destination" =~ ^/([A-Za-z0-9_-][A-Za-z0-9._-]*/)+advent\.teinum\.no$ ]] || fail 'Use the absolute document root ending in /advent.teinum.no.'
-for f in index.html index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
+for f in index.html diy.html index.php .htaccess og-xx.png og-00.png og-01.png og-10.png og-11.png; do [[ -s "$site_dir/$f" ]] || fail "$f is missing."; done
 
 umask 077
 ssh_dir=$(mktemp -d "${TMPDIR:-/tmp}/advent-deploy.XXXXXXXX")
@@ -71,7 +71,7 @@ options=(-z --chmod=Fu=rw,Fgo=r --no-perms --no-owner --no-group --itemize-chang
 # Bildene først, så siden aldri peker på et bilde som ikke er lastet opp. .htaccess sist:
 # før den er på plass svarer index.html som før.
 rsync "${options[@]}" -- "$site_dir"/og-*.png "advent-deploy:$destination/"
-for f in index.html index.php .htaccess; do
+for f in index.html diy.html index.php .htaccess; do
   rsync "${options[@]}" -- "$site_dir/$f" "advent-deploy:$destination/$f"
 done
 [[ "$mode" == --deploy ]] && printf 'Published to https://advent.teinum.no/\n' || printf 'Dry run complete; nothing published.\n'

@@ -1,3 +1,6 @@
 # index.php setter delingsbildet etter dato; index.html er siden den leser
 DirectoryIndex index.php index.html
 Options -Indexes
+# /diy viser bruksnotatet (diy.html)
+RewriteEngine On
+RewriteRule ^diy/?$ diy.html [L]
