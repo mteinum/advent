@@ -284,6 +284,7 @@ pre .c{color:var(--mut)}
 <section aria-labelledby="h6">
 <h2 id="h6"><span class="no">6</span>Klokkemodulen</h2>
 <p>Registeret kan telle, men det vet ikke hvilken dag det er. Det vet klokkemodulen: en <b>Seeed XIAO ESP32-C3</b>, en mikrokontrollermodul på størrelse med et frimerke. Den har to jobber: å gi kretsen strøm, og å si fra når det er søndag. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
+<p>Har du ikke wifi, vet ikke modulen hvilken dag det er, og da rører den ikke registeret. Da er det knappene som gjelder: trykk «søndag» én gang hver søndag, og «25. des» for å nullstille. Etter et strømbrudd starter registeret på 00, og du trykker deg fram igjen.</p>
 <p>USB-C-kontakten på modulen forsyner hele kortet med 5 V. Før du har lastet opp koden, er det alt den gjør, og da teller du selv.</p>
 <div class="tbl">
 <table>
