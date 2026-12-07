@@ -9715,7 +9715,7 @@
 		)
 		(uuid "e99ef2cc-a240-57c5-9608-27dbfa0c210e")
 	)
-	(text "XIAO ESP32-C3 i J2 og J3 gir 5 V fra USB-C. T3 og T4 står over knappene og trykker for modulen."
+	(text "Klokkemodulen XIAO ESP32-C3 i J2 og J3 gir 5 V fra USB-C. T3 og T4 står over knappene og trykker for modulen."
 		(exclude_from_sim no)
 		(at 274.32 10.16 0)
 		(effects
@@ -9737,7 +9737,7 @@
 		)
 		(uuid "b765c67e-5bd6-5c98-be0a-b539205864c6")
 	)
-	(text "R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT (valgfri): AM312 i J4, rød lysdiode D4."
+	(text "R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT: AM312 i J4, rød lysdiode D4."
 		(exclude_from_sim no)
 		(at 274.32 20.32 0)
 		(effects

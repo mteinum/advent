@@ -441,6 +441,31 @@ def usb_c(name, x, y):
         box("stift", (0.6 * MM, 0.6 * MM, 1.2 * MM), (-4.5 * MM, (i - 1.5) * 2.54 * MM, 3.9 * MM), M["tin"], e)
 
 
+def xiao(name, x, y):
+    """Klokkemodulen: Seeed XIAO ESP32-C3 (21 × 17,8 mm) i hylselistene J2 og J3, med USB-C ut over venstre kortkant."""
+    e = empty(name, P(x, y))
+    z = 11.0 * MM  # hylselist 8,5 mm + plasten på stiftlisten 2,5 mm
+    for s in (-1, 1):
+        box("stiftlist", (17.78 * MM, 2.5 * MM, 2.5 * MM), (0, s * 7.62 * MM, z - 1.25 * MM), M["black"], e)
+        for i in range(7):
+            cyl("lodding", 0.75 * MM, z + 1.0 * MM, z + 1.35 * MM, M["tin"], e, loc=((i - 3) * 2.54 * MM, s * 7.62 * MM), segs=16)
+    box("kort", (21 * MM, 17.8 * MM, 1.0 * MM), (0, 0, z + 0.5 * MM), M["pcbJ1"], e, bevel=0.4 * MM)
+    box("USB-C", (7.35 * MM, 8.94 * MM, 3.2 * MM), (-8.3 * MM, 0, z + 2.6 * MM), M["steel"], e, bevel=1.4 * MM, segs=8)
+    box("munning", (0.4 * MM, 7.0 * MM, 1.6 * MM), (-11.9 * MM, 0, z + 2.6 * MM), M["black"], e, bevel=0.5 * MM, segs=4)
+    box("skjerm", (9.0 * MM, 10.0 * MM, 2.0 * MM), (2.6 * MM, 0, z + 2.0 * MM), M["tin"], e, bevel=0.3 * MM)
+    cyl("U.FL", 1.0 * MM, z + 1.0 * MM, z + 1.9 * MM, M["enig"], e, loc=(8.9 * MM, -3.4 * MM), segs=24)
+    for s, n in ((-1, "BOOT"), (1, "RESET")):
+        box(n, (1.6 * MM, 2.6 * MM, 1.0 * MM), (9.0 * MM, s * 3.0 * MM + 1.4 * MM, z + 1.5 * MM), M["steel"], e, bevel=0.2 * MM)
+
+
+def am312(name, x, y):
+    """PIR-sensoren til NISSE_DETECT: hvit kuppel på et lite rundt kort, oppå stiftlisten J4."""
+    e = empty(name, P(x, y))
+    cyl("kort", 5.0 * MM, 6.0 * MM, 7.0 * MM, M["pcbJ1"], e, segs=40)
+    cyl("hus", 4.4 * MM, 7.0 * MM, 10.5 * MM, M["silk"], e, segs=40)
+    sphere("kuppel", (4.4 * MM, 4.4 * MM, 4.4 * MM), (0, 0, 10.5 * MM), M["wax"], e, shape=lambda x, y, z: (x, y, max(z, 0)))
+
+
 def smd_led(name, x, y, lit):
     e = empty(name, P(x, y))
     box("led hus", (2.0 * MM, 1.25 * MM, 0.6 * MM), (0, 0, 0.3 * MM), M["silk"], e, bevel=0.05 * MM)
@@ -563,6 +588,8 @@ if NISSE or not args.kort:  # NISSE_DETECT er bare et silketrykk på kortet til 
     led_3mm("NISSE_DETECT", 340, 196, srgb("#ff3b30"), NISSE)
 if args.kort:
     import_kort(args.kort)
+    xiao("klokkemodul", 47.8, 275)  # hylselistene kommer fra KiCad, modulen står oppå
+    am312("AM312", 340, 168)
 else:
     handmade_board()
     handmade_parts()

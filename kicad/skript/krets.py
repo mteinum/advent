@@ -1,6 +1,6 @@
 # ADV-2B: komponenter og nett, rett fra koblingslistene i bruksnotat AN-01 (/diy, kapittel 3, 4 og 6).
 # XIAO-modulen i J2 og J3 er kortets strøminngang (USB-C, 5 V), og med koden i fastvare/ trykker den på knappene.
-# NISSE_DETECT (J4, D4, R13) er valgfri.
+# NISSE_DETECT (J4, D4, R13) lyser bare 24. desember, når modulen ser bevegelse.
 # Leses av lag_skjema.py og lag_kort.py, så skjema og kort alltid har samme nettliste.
 
 # ref: (bibliotekssymbol, verdi, fotavtrykk, beskrivelse)
@@ -35,7 +35,7 @@ PARTS = {
     "R10": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q0 fra 5 V til 3,3 V"),
     "R11": ("Device:R", "22k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q1 fra 5 V til 3,3 V"),
     "R12": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q1 fra 5 V til 3,3 V"),
-    # ---- NISSE_DETECT, valgfri
+    # ---- NISSE_DETECT
     "J4": ("Connector_Generic:Conn_01x03", "AM312", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "PIR-sensor AM312: +, UT, −"),
     "D4": ("Device:LED", "Rød 3 mm", "LED_THT:LED_D3.0mm", "NISSE_DETECT"),
     "R13": ("Device:R", "220", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Ca. 6 mA i D4 ved 3,3 V"),

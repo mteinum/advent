@@ -198,9 +198,9 @@ notes = [
     ("C2 gir power-on reset, så registeret starter i 00. D3 tømmer C2 når strømmen går. 100 nF tett ved hver brikke.", g(6), g(69), 1.5),
     ("D1 = venstre lys (Q1, 2¹), D2 = høyre (Q0, 2⁰).", g(6), g(71), 1.5),
     ("made with ♥ and off-by-one", g(6), g(73.5), 1.5),
-    ("XIAO ESP32-C3 i J2 og J3 gir 5 V fra USB-C. T3 og T4 står over knappene og trykker for modulen.", g(108), g(4), 1.5),
+    ("Klokkemodulen XIAO ESP32-C3 i J2 og J3 gir 5 V fra USB-C. T3 og T4 står over knappene og trykker for modulen.", g(108), g(4), 1.5),
     ("XIAO sett ovenfra med USB opp: J2 er venstre rad (D0 øverst), J3 er høyre rad (5V øverst).", g(108), g(6), 1.5),
-    ("R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT (valgfri): AM312 i J4, rød lysdiode D4.", g(108), g(8), 1.5),
+    ("R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT: AM312 i J4, rød lysdiode D4.", g(108), g(8), 1.5),
 ]
 for i, (t, x, y, s) in enumerate(notes):
     eff = font(s, justify=["left", "bottom"])
