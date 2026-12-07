@@ -1,6 +1,6 @@
 # ADV-2B i KiCad
 
-Kretskortet fra bruksnotat AN-01 (kapittel 7 på /diy), variant A: 74HC74, 74HC14, 2 × 2N7000 og to flicker-LED-er rett under telyskoppene. Kortformen og silketrykket er de samme som SVG-en på forsiden, skalert så koppene er 38 mm.
+Kretskortet fra bruksnotat AN-01 (kapittel 7 på /diy). Variant A er grunnbestykningen: 74HC74, 74HC14, 2 × 2N7000 og to flicker-LED-er rett under telyskoppene. Variant B (en Seeed XIAO ESP32-C3 i J2 og J3, med T3, T4 og R7–R12) og NISSE_DETECT (J4, D4, R13) er valgfrie plasser på samme kort. Fastvaren ligger i `fastvare/adv2b/`. Kortformen og silketrykket er de samme som SVG-en på forsiden, skalert så koppene er 38 mm.
 
 Åpne `adv2b.kicad_pro` i KiCad 10.
 

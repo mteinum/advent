@@ -115,7 +115,7 @@ pre .c{color:var(--mut)}
 
 <figure class="top">
 <div class="car-img"><img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord"></div>
-<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. LED-telys, se errata E4.</figcaption>
+<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. Variant B venter på modulen sin til venstre. LED-telys, se errata E4.</figcaption>
 </figure>
 
 <section aria-labelledby="h1">
@@ -277,28 +277,63 @@ pre .c{color:var(--mut)}
 
 <section aria-labelledby="h6">
 <h2 id="h6"><span class="no">6</span>Variant B: la en brikke trykke for deg</h2>
-<p>Variant A krever at du husker å trykke hver søndag. Variant B legger til en mikrokontroller og en sanntidsklokke som gjør det for deg. Registeret er fortsatt 74HC74: brikken bare «trykker på knappene» ved å trekke de samme nodene lave, og leser Q0 og Q1 for å se om det stemmer. Den manuelle knappen virker fortsatt, og blir rettet opp igjen ved neste midnatt.</p>
+<p>Variant A krever at du husker å trykke hver søndag. Variant B legger til en <b>Seeed XIAO ESP32-C3</b>, en mikrokontrollermodul på størrelse med et frimerke, som gjør det for deg. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
+<p>Kortet fra kapittel 7 har plass til alt. Lar du plassene stå tomme, har du variant A.</p>
 <div class="tbl">
 <table>
-<thead><tr><th>Del</th><th>Pinne</th><th>Koblet til</th></tr></thead>
+<thead><tr><th>XIAO-pinne</th><th>Koblet til</th><th>Hvorfor</th></tr></thead>
 <tbody>
-<tr><td class="mono">ATtiny1614</td><td class="mono">PA4</td><td>CLK-knappnoden, gjennom 220 Ω</td></tr>
-<tr><td></td><td class="mono">PA5</td><td>RST-noden, gjennom 220 Ω</td></tr>
-<tr><td></td><td class="mono">PA6, PA7</td><td>Q0 (U1 pinne 5) og Q1 (U1 pinne 9)</td></tr>
-<tr><td></td><td class="mono">PA2</td><td>INT̅ fra RTC. PA2 kan vekke brikken fra dyp søvn på en flanke.</td></tr>
-<tr><td></td><td class="mono">PB0, PB1</td><td>SCL og SDA til RTC</td></tr>
-<tr><td class="mono">RV-3028-C7</td><td></td><td>Sanntidsklokke, ca. 45 nA. CR2032 som backup, så datoen overlever strømbrudd.</td></tr>
+<tr><td class="mono">D1 (GPIO3)</td><td>Gate på T3, og R7 (47 kΩ) til GND</td><td>T3 står over søndagsknappen: drain til SW1, source til GND.</td></tr>
+<tr><td class="mono">D2 (GPIO4)</td><td>Gate på T4, og R8 (47 kΩ) til GND</td><td>T4 står over resetknappen på samme måte.</td></tr>
+<tr><td class="mono">D3 (GPIO5)</td><td>Q0 (U1 pinne 5) gjennom R9 (22 kΩ), og R10 (47 kΩ) til GND</td><td>Spenningsdeler: 5 V blir 3,4 V.</td></tr>
+<tr><td class="mono">D4 (GPIO6)</td><td>Q1 (U1 pinne 9) gjennom R11 (22 kΩ), og R12 (47 kΩ) til GND</td><td>Samme som over.</td></tr>
+<tr><td class="mono">5V, GND</td><td>VCC og GND</td><td>USB-C på modulen forsyner hele kortet. Da skal J1 stå tom: to strømkilder samtidig går mot hverandre.</td></tr>
+<tr><td class="mono">D5 (GPIO7)</td><td>R13 (220 Ω) og D4, rød lysdiode</td><td>NISSE_DETECT, se under.</td></tr>
+<tr><td class="mono">3V3, D10 (GPIO10)</td><td>J4: pluss og utgang på AM312</td><td>NISSE_DETECT, se under.</td></tr>
 </tbody>
 </table>
 </div>
-<p>220 Ω-motstandene er der fordi brikken lader ut en 1 µF kondensator når den trekker noden lav. Uten dem blir strømtoppen større enn pinnen liker.</p>
-<p>Fastvaren under er en skisse for <a href="https://github.com/SpenceKonde/megaTinyCore">megaTinyCore</a>. De tre <code>rtc_*</code>-funksjonene hentes fra RTC-biblioteket du velger. Adventsregelen er den samme som forsiden bruker, og vi har sjekket den mot nettsidens JavaScript for hver dag fra november til januar i 2020–2035.</p>
-<pre><code><span class="c">// ADV-2B klokkekilde · ATtiny1614 + RV-3028 · megaTinyCore
-// Brikken trykker på knappene for deg. Registeret er fortsatt 74HC74.</span>
-#include &lt;avr/sleep.h&gt;
+<div class="tbl">
+<table>
+<thead><tr><th>Ref</th><th class="n">Ant.</th><th>Del</th><th>Merknad</th></tr></thead>
+<tbody>
+<tr><td class="mono">J2, J3</td><td class="n">1</td><td>Seeed XIAO ESP32-C3</td><td>I to hylselister, 1 × 7. Stiftlistene følger med modulen og må loddes på.</td></tr>
+<tr><td class="mono">T3, T4</td><td class="n">2</td><td class="mono">2N7000</td><td>Samme som T1 og T2.</td></tr>
+<tr><td class="mono">R7, R8, R10, R12</td><td class="n">4</td><td class="mono">47 kΩ</td><td>Samme som R1 og R2.</td></tr>
+<tr><td class="mono">R9, R11</td><td class="n">2</td><td class="mono">22 kΩ</td><td>Øvre halvdel av spenningsdelerne.</td></tr>
+<tr><td class="mono">J4</td><td class="n">1</td><td>AM312 PIR-sensor</td><td>Bare for NISSE_DETECT.</td></tr>
+<tr><td class="mono">D4</td><td class="n">1</td><td>Rød lysdiode, 3 mm</td><td>Bare for NISSE_DETECT.</td></tr>
+<tr><td class="mono">R13</td><td class="n">1</td><td class="mono">220 Ω</td><td>Bare for NISSE_DETECT. Samme som R5 og R6.</td></tr>
+</tbody>
+</table>
+</div>
+<p>ESP32-C3 går på 3,3 V og tåler ikke 5 V på pinnene. Derfor går ingenting rett mellom modulen og registeret. T3 og T4 (2N7000, samme type som T1 og T2) skiller de to sidene på vei ut, og spenningsdelerne på vei inn. R7 og R8 holder transistorene av mens modulen starter, så den ikke trykker på noe før den vet hva den gjør.</p>
 
-const uint8_t CLK_UT = PIN_PA4, RST_UT = PIN_PA5;
-const uint8_t Q0_INN = PIN_PA6, Q1_INN = PIN_PA7, RTC_INT = PIN_PA2;
+<h3>Fastvaren</h3>
+<p>Koden under ligger også på <a href="https://github.com/mteinum/advent/blob/main/fastvare/adv2b/adv2b.ino">GitHub</a>. Installer <a href="https://www.arduino.cc/en/software">Arduino IDE</a>, legg til kortpakken «esp32» fra Espressif, velg kortet «XIAO_ESP32C3», koble til med USB-C og last opp. Den bruker ingen ekstra biblioteker. Adventsregelen er den samme som forsiden bruker.</p>
+<ol class="steps">
+<li><b>Første gang</b> lager modulen sitt eget wifi-nett, «ADV-2B». Koble til med mobilen. Oppsettsiden åpner seg selv, eller du går til <code>192.168.4.1</code>.</li>
+<li><b>Velg hjemmenettet</b> og skriv passordet. Det lagres i modulen, ikke i koden.</li>
+<li><b>Modulen starter på nytt</b>, henter klokka og stiller registeret. Bytter du ruter, dukker «ADV-2B» opp igjen etter ett minutt uten nett.</li>
+</ol>
+<pre><code><span class="c">// ADV-2B klokkekilde · Seeed XIAO ESP32-C3 · Arduino (esp32 3.x), ingen ekstra biblioteker</span>
+<span class="c">// Modulen trykker på knappene for deg. Registeret er fortsatt 74HC74.</span>
+<span class="c">// Første gang: koble mobilen til wifi-nettet «ADV-2B» og velg hjemmenettet på http://192.168.4.1</span>
+#include &lt;DNSServer.h&gt;
+#include &lt;Preferences.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;time.h&gt;
+
+const uint8_t CLK_UT = 3, RST_UT = 4;       <span class="c">// D1, D2: gate på T3 og T4, som står over knappene</span>
+const uint8_t Q0_INN = 5, Q1_INN = 6;       <span class="c">// D3, D4: Q0 og Q1 gjennom spenningsdelere</span>
+const uint8_t NISSE_LED = 7, PIR = 10;      <span class="c">// D5, D10: NISSE_DETECT</span>
+const char *OSLO = "CET-1CEST,M3.5.0,M10.5.0/3";
+
+Preferences minne;
+WebServer web(80);
+DNSServer dns;
+bool portal = false;
 
 <span class="c">// Dager siden 1970-01-01 (days_from_civil, Howard Hinnant)</span>
 long dager(int y, int m, int d) {
@@ -323,49 +358,100 @@ int advent_q(int y, int m, int d) {
 
 int registeret() { return digitalRead(Q1_INN) &lt;&lt; 1 | digitalRead(Q0_INN); }
 
-void trykk(uint8_t pin) {                     <span class="c">// åpen drain: trekk lav, slipp</span>
-  digitalWrite(pin, LOW); pinMode(pin, OUTPUT); delay(200);
-  pinMode(pin, INPUT); delay(300);            <span class="c">// la RC-leddet lade seg opp igjen</span>
+void trykk(uint8_t pin) {
+  digitalWrite(pin, HIGH); delay(200);        <span class="c">// transistoren kortslutter knappen</span>
+  digitalWrite(pin, LOW); delay(300);         <span class="c">// la RC-leddet lade seg opp igjen</span>
+}
+
+<span class="c">// ---- wifi-oppsett fra mobilen</span>
+void side() {
+  String s = F("&lt;!doctype html&gt;&lt;meta name=viewport content='width=device-width'&gt;&lt;title&gt;ADV-2B&lt;/title&gt;"
+               "&lt;body style='font:16px monospace;max-width:22em;margin:2em auto'&gt;&lt;h1&gt;ADV-2B&lt;/h1&gt;"
+               "&lt;p&gt;Registeret trenger wifi for å vite hvilken dag det er.&lt;/p&gt;&lt;form method=post action=/lagre&gt;"
+               "&lt;p&gt;Nett&lt;br&gt;&lt;input name=ssid list=nett required&gt;&lt;datalist id=nett&gt;");
+  int n = WiFi.scanComplete();
+  for (int i = 0; i &lt; n; i++) s += "&lt;option&gt;" + WiFi.SSID(i) + "&lt;/option&gt;";
+  s += F("&lt;/datalist&gt;&lt;p&gt;Passord&lt;br&gt;&lt;input name=pass type=password&gt;&lt;p&gt;&lt;button&gt;Lagre&lt;/button&gt;&lt;/form&gt;");
+  web.send(200, "text/html; charset=utf-8", s);
+}
+
+void lagre() {
+  minne.putString("ssid", web.arg("ssid"));
+  minne.putString("pass", web.arg("pass"));
+  web.send(200, "text/html; charset=utf-8", F("&lt;meta name=viewport content='width=device-width'&gt;"
+           "&lt;body style='font:16px monospace;margin:2em'&gt;Lagret. Registeret starter på nytt."));
+  delay(1000);
+  ESP.restart();
+}
+
+void start_portal() {
+  WiFi.mode(WIFI_AP_STA);
+  WiFi.softAP("ADV-2B");
+  WiFi.scanNetworks(true);
+  dns.start(53, "*", WiFi.softAPIP());        <span class="c">// alle adresser peker hit, så mobilen åpner siden selv</span>
+  web.on("/lagre", HTTP_POST, lagre);
+  web.onNotFound(side);
+  web.begin();
+  portal = true;
+  Serial.println("Oppsett: koble til wifi-nettet ADV-2B");
 }
 
 void setup() {
-  pinMode(Q0_INN, INPUT); pinMode(Q1_INN, INPUT);
-  pinMode(RTC_INT, INPUT_PULLUP);
-  rtc_start();                                <span class="c">// daglig alarm kl. 00:00</span>
-  attachInterrupt(digitalPinToInterrupt(RTC_INT), [] {}, FALLING);
-  set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+  Serial.begin(115200);
+  pinMode(CLK_UT, OUTPUT); pinMode(RST_UT, OUTPUT); pinMode(NISSE_LED, OUTPUT);
+  pinMode(Q0_INN, INPUT); pinMode(Q1_INN, INPUT); pinMode(PIR, INPUT_PULLDOWN);
+  minne.begin("adv2b");
+  String ssid = minne.getString("ssid", "");
+  configTzTime(OSLO, "pool.ntp.org", "time.cloudflare.com");
+  if (ssid.length()) {
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(ssid.c_str(), minne.getString("pass", "").c_str());
+  } else {
+    start_portal();
+  }
 }
 
 void loop() {
-  int y, m, d;
-  rtc_dato(&amp;y, &amp;m, &amp;d);
-  int q = advent_q(y, m, d);
+  static unsigned long sist = 0;
+  if (portal) { dns.processNextRequest(); web.handleClient(); }
+  <span class="c">// Feil passord eller ny ruter: åpne oppsettet igjen etter ett minutt uten nett</span>
+  if (!portal &amp;&amp; WiFi.status() != WL_CONNECTED &amp;&amp; millis() &gt; 60000 &amp;&amp; time(nullptr) &lt; 1700000000) start_portal();
+
+  struct tm t;
+  bool vet_dato = getLocalTime(&amp;t, 0) &amp;&amp; t.tm_year &gt; 120;
+  bool julaften = vet_dato &amp;&amp; t.tm_mon == 11 &amp;&amp; t.tm_mday == 24;
+  digitalWrite(NISSE_LED, julaften &amp;&amp; digitalRead(PIR));
+
+  if (!vet_dato || millis() - sist &lt; 10000) return;
+  sist = millis();
+  int q = advent_q(t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
   if (q &lt; 0) {
     if (registeret() != 0) trykk(RST_UT);     <span class="c">// XX: begge lys av</span>
   } else {
     for (int i = 0; i &lt; 4 &amp;&amp; registeret() != q; i++) trykk(CLK_UT);
   }
-  rtc_kvitter_alarm();
-  sleep_mode();                               <span class="c">// sov til neste midnatt</span>
+  Serial.printf("%04d-%02d-%02d %02d:%02d  skal være %d, registeret er %d\n",
+                t.tm_year + 1900, t.tm_mon + 1, t.tm_mday, t.tm_hour, t.tm_min, q, registeret());
 }</code></pre>
 <p style="font-size:14px;color:var(--mut)">Legg merke til at XX og 00 ser like ut: begge lysene er av. Det er den samme kjente feilen som i databladet, nå i maskinvare.</p>
 
 <h3>Valgfritt: NISSE_DETECT</h3>
-<p>En AM312 PIR-sensor og en rød lysdiode på en ledig pinne, aktiv bare 24. desember. Fastvaren for dette er overlatt til leseren og nissen.</p>
+<p>Midt på kortet, mellom lysene, er det plass til en AM312 PIR-sensor (J4) og en rød 3 mm lysdiode (D4). Lysdioden lyser når noe varmt beveger seg foran sensoren, men bare 24. desember. Resten av året er den av, og nissen går fri. NISSE_DETECT trenger variant B, siden det er modulen som vet hvilken dag det er.</p>
+<p>J4 er merket «+ UT −» i silketrykket. Sjekk merkingen på sensoren din før du lodder: snur du den, bytter pluss og minus plass.</p>
 </section>
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 84 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 119 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Kortet har plass til variant B og NISSE_DETECT også, se kapittel 6. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
 <section class="car" aria-roledescription="karusell" aria-label="Kortet i KiCad, tre bilder">
 <div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
-<div class="car-img cad"><img src="kort-topp.png" width="1023" height="587" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
+<div class="car-img cad"><img src="kort-topp.png" width="1032" height="587" loading="lazy" alt="Kretskortet i KiCad sett ovenfra: to kobberringer for telyskoppene med D1 og D2 i midten, knappene CLK og RST ytterst, brikkene U1 og U2 nederst, transistorene T1 og T2 og sporene mellom dem"></div>
 <figcaption>Figur 3a. Kortet i KiCad, sett ovenfra. Rutet med Freerouting, med GND-flate på begge sider. Under koppene går sporene på undersiden, så kobberringene får være i fred.</figcaption>
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
-<div class="car-img cad"><img src="kort-3d.png" width="1123" height="676" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
-<figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet.</figcaption>
+<div class="car-img cad"><img src="kort-3d.png" width="1124" height="676" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
+<figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet. De to hylselistene til venstre er plassen til XIAO-modulen i variant B.</figcaption>
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
 <div class="car-img cad"><img src="kort-bunn.png" width="990" height="554" loading="lazy" alt="Undersiden av kretskortet i KiCad, speilvendt: GND-flate, loddeøyne for alle hullmonterte komponenter og noen få spor, blant annet de to tykke sporene fra lysdiodene til transistorene"></div>
@@ -407,6 +493,19 @@ void loop() {
 </table>
 </div>
 <p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 175 SEK. Frakten til Norge ser du først i kassen.</p>
+<p><b>Variant B</b> trenger fire varer til fra Electrokit, ca. 150 SEK. Transistorene og resten av motstandene har du allerede til overs fra listen over.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Ref</th><th class="n">Kjøp</th><th>Del</th><th>Art.nr.</th><th class="n">SEK</th></tr></thead>
+<tbody>
+<tr><td class="mono">–</td><td class="n">1</td><td>Seeed XIAO ESP32-C3, med antenne og stiftlister</td><td class="mono"><a href="https://www.electrokit.com/en/seeed-studio-xiao-esp32c3">4102&nbsp;4000</a></td><td class="n">109,00</td></tr>
+<tr><td class="mono">J2, J3</td><td class="n">4</td><td>Hylselist 1 × 7, 2,54 mm</td><td class="mono"><a href="https://www.electrokit.com/en/hylslist-2.54mm-1x7p">4101&nbsp;6712</a></td><td class="n">14,20</td></tr>
+<tr><td class="mono">R9, R11</td><td class="n">10</td><td>22 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-22kohm-22k">4081&nbsp;0422</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">D4</td><td class="n">10</td><td>Rød lysdiode 3 mm, diffus. Bare for NISSE_DETECT.</td><td class="mono"><a href="https://www.electrokit.com/en/led-3mm-rod-diffus-1300mcd">4030&nbsp;7000</a></td><td class="n">15,00</td></tr>
+</tbody>
+</table>
+</div>
+<p>AM312 til NISSE_DETECT har ikke Electrokit. Kjøp den sammen med lysdiodene under.</p>
 <p><b>Lysdiodene</b> med blafring har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
 <p>Vil du ha alt i én pakke, har Electrokit vanlige 5 mm lysdioder som passer rett i D1 og D2. De lyser jevnt, uten blafring:</p>
 <div class="tbl">
@@ -426,7 +525,7 @@ void loop() {
 <h2 id="errh">Errata, AN-01 rev. A</h2>
 <ol>
 <li><b>E1</b><span>To lysdioder på 20 mA tømmer 3 × AA på to–tre døgn. Advent varer i fire uker. Bruk USB.</span></li>
-<li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Variant B retter det opp så snart den våkner.</span></li>
+<li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Variant B retter det opp så snart den er tilbake på nett.</span></li>
 <li><b>E3</b><span>Mellom 01 og 10 står registeret i noen nanosekunder på 00, fordi Q0 faller før Q1 stiger. Dette er en ripple-teller. Øyet merker det ikke, og flammen heller ikke.</span></li>
 <li><b>E4</b><span>Ikke sett ekte telys på kortet. FR4 og stearin er ikke venner, og 30–40 W termisk er langt utenfor spesifikasjonen til en 74HC74.</span></li>
 </ol>

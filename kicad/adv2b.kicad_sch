@@ -3,13 +3,13 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "ecf000a9-cece-5f83-8d9c-e64afb6c346f")
-	(paper "A4")
+	(paper "A3")
 	(title_block
 		(title "ADV-2B · 2 Bit Advent")
 		(date "2026-12-07")
 		(rev "A")
 		(company "advent.teinum.no")
-		(comment 1 "Variant A: 74HC74 + 74HC14, to flicker-LED-er")
+		(comment 1 "Variant A: 74HC74 + 74HC14. Variant B: + XIAO ESP32-C3")
 		(comment 2 "Bruksnotat AN-01, https://advent.teinum.no/diy")
 	)
 	(lib_symbols
@@ -2794,6 +2794,496 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x07"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x07"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x07_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 1.27 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6871,6 +7361,1850 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x07")
+		(at 314.96 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "58639fe0-6aea-565a-bfeb-94c2e68bd5ba")
+		(property "Reference" "J2"
+			(at 314.96 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XIAO D0–D6"
+			(at 314.96 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical"
+			(at 314.96 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 314.96 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "XIAO ESP32-C3, raden med D0–D6"
+			(at 314.96 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "002c9093-35cd-5e0b-a193-7d729c0c4856")
+		)
+		(pin "2"
+			(uuid "5f6d8dad-c37c-55dc-b1a8-85d8aa680a83")
+		)
+		(pin "3"
+			(uuid "d9f4af1f-c504-55b6-891a-4cfd350bffc2")
+		)
+		(pin "4"
+			(uuid "c9a7821f-fa07-54f6-839c-c2fdffe2cea5")
+		)
+		(pin "5"
+			(uuid "91fac913-8d98-5205-b46b-f18550607e57")
+		)
+		(pin "6"
+			(uuid "7c478fba-a803-52b5-b290-66c75c7d48fa")
+		)
+		(pin "7"
+			(uuid "a6a8c9dd-ffc9-5cf3-ae5a-80dbefdc3615")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 309.88 33.02)
+		(uuid "04c78446-a932-580b-8ae2-7e5d7de8b6b5")
+	)
+	(label "CLK_UT"
+		(at 309.88 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "004fa74f-eebb-5280-80bc-c2576bd43608")
+	)
+	(label "RST_UT"
+		(at 309.88 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cf0f9788-3368-52f0-bff5-cf1233cc741a")
+	)
+	(label "Q0_3V3"
+		(at 309.88 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7f949d84-c6c7-5fac-a6f2-f545e0995429")
+	)
+	(label "Q1_3V3"
+		(at 309.88 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2482209f-4afb-5686-880c-9ec6c8eb20a3")
+	)
+	(label "NISSE_LED"
+		(at 309.88 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5b314b07-b2f1-570d-9e30-fb12d7fb9dc0")
+	)
+	(no_connect
+		(at 309.88 48.26)
+		(uuid "250dc652-22d6-5472-882e-8c58943eb702")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x07")
+		(at 355.6 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e5a40f86-4658-5fbd-8e51-6ec4c15a4ac4")
+		(property "Reference" "J3"
+			(at 355.6 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XIAO 5V–D7"
+			(at 355.6 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical"
+			(at 355.6 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 355.6 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "XIAO ESP32-C3, raden med 5V, GND, 3V3 og D10–D7"
+			(at 355.6 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "56e70940-a8ce-5468-955f-be3124fbeb2c")
+		)
+		(pin "2"
+			(uuid "862be9aa-3747-55f6-ae41-62512ea5d161")
+		)
+		(pin "3"
+			(uuid "6bd928f1-b00e-5227-8e4f-376436559015")
+		)
+		(pin "4"
+			(uuid "49d877a0-afcc-5e1b-aa7d-9fc51fd5cc33")
+		)
+		(pin "5"
+			(uuid "0b340c5a-edde-5004-9746-5800fe6de0d1")
+		)
+		(pin "6"
+			(uuid "b24ff852-7683-5f0f-9dba-4012e84371bf")
+		)
+		(pin "7"
+			(uuid "b945c476-320b-5f52-8301-ead61e6885a4")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 350.52 33.02 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1521b7a5-2f5b-5105-9665-8013df84e29d")
+		(property "Reference" "#PWR028"
+			(at 350.52 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 350.52 29.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 350.52 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 350.52 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 350.52 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f9c2b58a-0126-5c6c-a202-0b199775e27b")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 350.52 35.56 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d12ee9c5-8901-5b6e-a858-4ecd00959e5c")
+		(property "Reference" "#PWR029"
+			(at 350.52 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 350.52 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 350.52 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 350.52 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 350.52 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e92ee429-a6d8-5b0b-b225-608969c6737f")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3V3"
+		(at 350.52 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4cba40d-0153-5ad8-80eb-d808360e2764")
+	)
+	(label "PIR"
+		(at 350.52 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "730a749c-c76c-5689-bac7-6037444cca23")
+	)
+	(no_connect
+		(at 350.52 43.18)
+		(uuid "c7f085f7-b58c-50ac-bdea-cbf9f23dda30")
+	)
+	(no_connect
+		(at 350.52 45.72)
+		(uuid "09864ae7-aea0-5943-a207-e6f73ad76266")
+	)
+	(no_connect
+		(at 350.52 48.26)
+		(uuid "3d1c15d9-e1f0-50ca-901f-ddfdf9dbe749")
+	)
+	(symbol
+		(lib_id "Transistor_FET:2N7000")
+		(at 309.88 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "abf3fdb2-f185-5f9f-9980-508cf32af244")
+		(property "Reference" "T3"
+			(at 314.96 84.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2N7000"
+			(at 314.96 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+			(at 314.96 88.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 314.96 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Trykker på søndagsknappen for modulen"
+			(at 309.88 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "60cee082-8a67-5139-bdbf-1a0c691f18e1")
+		)
+		(pin "2"
+			(uuid "ce8d4912-9d91-5957-b19e-f72581fb0ae0")
+		)
+		(pin "3"
+			(uuid "ef232e09-bf73-5f3c-877f-aa7a5c9be106")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "T3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 312.42 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "0c8cee62-44bc-5994-8d88-ebbdd8915c32")
+		(property "Reference" "#PWR030"
+			(at 312.42 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 312.42 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 312.42 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "037ac186-8cc6-5daa-950f-621e4001b0e9")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CLK_UT"
+		(at 304.8 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b33919a1-97be-5f31-a103-35f655269f0c")
+	)
+	(label "CLK_SW"
+		(at 312.42 81.28 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ab6ee87-b078-5973-8d55-bba45644e438")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 335.28 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f3835a02-804e-5888-bb2d-bbeb99a28ddf")
+		(property "Reference" "R7"
+			(at 337.31 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47k"
+			(at 335.28 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 333.5 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Holder T3 av til modulen har startet"
+			(at 335.28 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7f8ca4c2-fb9a-5804-8177-d4b371255de7")
+		)
+		(pin "2"
+			(uuid "08dd6ce5-8aeb-5de0-b037-1f86bf1c4de3")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CLK_UT"
+		(at 335.28 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "679235d9-dcc7-56b8-9575-e1b326a31616")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 335.28 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "2e657702-35a6-509a-bdd8-1382ef5351ba")
+		(property "Reference" "#PWR031"
+			(at 335.28 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 335.28 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 335.28 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "426fe791-fe3a-5223-af37-ab72366dad8f")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:2N7000")
+		(at 365.76 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3191b933-0099-5d4b-8d78-23ded50042e3")
+		(property "Reference" "T4"
+			(at 370.84 84.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2N7000"
+			(at 370.84 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+			(at 370.84 88.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 370.84 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Trykker på resetknappen for modulen"
+			(at 365.76 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "62a6f435-345e-53cd-a278-69855c6d7703")
+		)
+		(pin "2"
+			(uuid "a4146a23-4f03-5cf7-827a-18f07dabbf2f")
+		)
+		(pin "3"
+			(uuid "1db76303-eeaa-5451-b032-7e7384555524")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "T4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 368.3 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "41ecf3a4-a417-5a0d-888b-8dc887df4821")
+		(property "Reference" "#PWR032"
+			(at 368.3 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 368.3 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 368.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 368.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 368.3 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "58ef0d72-0735-5993-82e8-2abce187f26e")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "RST_UT"
+		(at 360.68 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "301bb8cf-744a-5cbf-8a8f-c555fea95140")
+	)
+	(label "RST_SW"
+		(at 368.3 81.28 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "72c250c1-f952-59fd-be59-4a0a026749d2")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 391.16 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "24cf1da2-2ab4-5c69-87e7-ff7c196fb71d")
+		(property "Reference" "R8"
+			(at 393.19 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47k"
+			(at 391.16 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 389.38 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 391.16 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Holder T4 av til modulen har startet"
+			(at 391.16 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0e092c29-463b-595b-9f5d-947509211d46")
+		)
+		(pin "2"
+			(uuid "28568a5f-e446-53f4-80a4-839a97047046")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "RST_UT"
+		(at 391.16 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cd00d16-fbcd-502c-8ade-643e805e891a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 391.16 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f4fc8411-a1f3-5e94-a4df-3ca4cee72861")
+		(property "Reference" "#PWR033"
+			(at 391.16 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 391.16 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 391.16 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 391.16 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6ce0e519-e6dd-5ac9-80d1-aacb012d54a9")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 314.96 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9ef240f9-d292-5e85-afd7-bb1ecb1ff276")
+		(property "Reference" "R9"
+			(at 316.99 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22k"
+			(at 314.96 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 313.18 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 314.96 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Spenningsdeler, Q0 fra 5 V til 3,3 V"
+			(at 314.96 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "39906b97-ffbb-53a0-9fb8-3a2e961eccdf")
+		)
+		(pin "2"
+			(uuid "fd3c1678-baab-5809-9e3d-0f1d233a2d7d")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q0"
+		(at 314.96 118.11 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f91a5b65-ee86-566f-872e-85cbe545f5a3")
+	)
+	(label "Q0_3V3"
+		(at 314.96 125.73 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cf8a64b7-a153-5218-a42c-a7b45ff69558")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 335.28 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "03186540-3814-53db-93f4-2e69a2656f88")
+		(property "Reference" "R10"
+			(at 337.31 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47k"
+			(at 335.28 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 333.5 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Spenningsdeler, Q0 fra 5 V til 3,3 V"
+			(at 335.28 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "326a4782-06fa-5dfe-8456-0eb5fccf2be6")
+		)
+		(pin "2"
+			(uuid "042e3881-1e5e-5fc6-8d9c-4427745ff200")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q0_3V3"
+		(at 335.28 118.11 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5914677b-58a0-5a6c-8318-94dfbe188853")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 335.28 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f166339a-119a-5731-9fb2-5736c39529bb")
+		(property "Reference" "#PWR034"
+			(at 335.28 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 335.28 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 335.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "775e3e94-d47f-5d12-b74e-19885e118f6a")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 370.84 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "11d59e14-db21-5ba4-939f-9c24483d9a3a")
+		(property "Reference" "R11"
+			(at 372.87 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22k"
+			(at 370.84 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 369.06 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 370.84 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Spenningsdeler, Q1 fra 5 V til 3,3 V"
+			(at 370.84 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "69f1f790-dab9-507e-9af8-b06f631c65ed")
+		)
+		(pin "2"
+			(uuid "8fdaaf29-7b42-5da1-93ce-7da1b5124ed5")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q1"
+		(at 370.84 118.11 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20d70ddd-a1ba-5fb9-b766-5f6bc4c5ae37")
+	)
+	(label "Q1_3V3"
+		(at 370.84 125.73 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "046e711d-2a84-5123-8915-a57f0423ba7e")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 391.16 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f958ca86-86f0-5f6c-a753-61ec2873c7da")
+		(property "Reference" "R12"
+			(at 393.19 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47k"
+			(at 391.16 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 389.38 121.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 391.16 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Spenningsdeler, Q1 fra 5 V til 3,3 V"
+			(at 391.16 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fd69698e-5673-5ddd-9f6b-7f3b000db3cf")
+		)
+		(pin "2"
+			(uuid "11e0c84e-8a4b-542a-8255-4868894c9c8f")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "Q1_3V3"
+		(at 391.16 118.11 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "28f2215c-677c-58ed-b12b-206440ce02c1")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 391.16 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "830408f8-db42-532d-ac80-5449986133b0")
+		(property "Reference" "#PWR035"
+			(at 391.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 391.16 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 391.16 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 391.16 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e951229c-379e-506b-a433-0133f2cfd2d4")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 314.96 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0a128477-1fa5-504d-ac43-9819aefd1b04")
+		(property "Reference" "J4"
+			(at 314.96 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM312"
+			(at 314.96 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 314.96 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 314.96 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PIR-sensor AM312: +, UT, −"
+			(at 314.96 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a3466e19-8816-516b-bcfe-e917b0d4212a")
+		)
+		(pin "2"
+			(uuid "6ff3f795-cf3c-5e0e-8848-de12127c47fe")
+		)
+		(pin "3"
+			(uuid "c1f7ff53-0199-55e2-bce4-dd721f7bcaf1")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3V3"
+		(at 309.88 154.94 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6aef8465-269c-5249-8986-c20a2d1ac02b")
+	)
+	(label "PIR"
+		(at 309.88 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2462fab6-b501-5f4f-8a63-5b850611b28e")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 309.88 160.02 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "64e618ea-15da-55c3-b0cf-ae55a7a341db")
+		(property "Reference" "#PWR036"
+			(at 309.88 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 309.88 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 309.88 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 309.88 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 309.88 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2d2d0774-3637-5d19-a9fc-4e34cc04fa1b")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 355.6 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5e7f523c-1ffa-5636-bd33-9b710e6c7f55")
+		(property "Reference" "D4"
+			(at 355.6 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Rød 3 mm"
+			(at 355.6 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 355.6 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 355.6 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "NISSE_DETECT"
+			(at 355.6 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c88e4fa3-58e4-5352-a522-64cbfac6d1d7")
+		)
+		(pin "2"
+			(uuid "5ca9ff51-57ee-56ce-be53-62f690e2c34f")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 351.79 157.48 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ae00732d-d2eb-5feb-8058-2724c5f6d127")
+		(property "Reference" "#PWR037"
+			(at 351.79 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 351.79 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 351.79 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 351.79 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 351.79 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "978b5f79-e37d-5978-8a70-908c73c08319")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "NISSE_A"
+		(at 359.41 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cd01838-d61d-5a19-9127-dde7df803616")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 381 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5d4d038-e2d6-55e1-a35c-4c242cb66a7e")
+		(property "Reference" "R13"
+			(at 383.03 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 381 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 379.22 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 381 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Ca. 6 mA i D4 ved 3,3 V"
+			(at 381 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6da2debc-43ae-51ab-b4cf-7978aa798b22")
+		)
+		(pin "2"
+			(uuid "57f2f3eb-b718-5def-96a9-f5db2cc65b00")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "NISSE_LED"
+		(at 381 153.67 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca45e48c-5253-5e3d-8b06-84aeb28fac64")
+	)
+	(label "NISSE_A"
+		(at 381 161.29 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d30fa1ac-9069-5d67-b986-2f86a16ae9b7")
+	)
+	(symbol
 		(lib_id "74xx:74HC14")
 		(at 81.28 142.24 0)
 		(unit 2)
@@ -6945,8 +9279,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1521b7a5-2f5b-5105-9665-8013df84e29d")
-		(property "Reference" "#PWR028"
+		(uuid "e234b837-fe1e-5570-b1fe-6a0bf852bc9f")
+		(property "Reference" "#PWR038"
 			(at 73.66 148.59 0)
 			(effects
 				(font
@@ -6991,12 +9325,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9c2b58a-0126-5c6c-a202-0b199775e27b")
+			(uuid "09256bfa-04be-5225-b214-98084b476c12")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR028")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -7081,8 +9415,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d12ee9c5-8901-5b6e-a858-4ecd00959e5c")
-		(property "Reference" "#PWR029"
+		(uuid "91cb5c7e-d5f5-5b67-839d-411360f26836")
+		(property "Reference" "#PWR039"
 			(at 104.14 148.59 0)
 			(effects
 				(font
@@ -7127,12 +9461,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e92ee429-a6d8-5b0b-b225-608969c6737f")
+			(uuid "8df4e410-bffa-5e7e-9fd3-863bea30b910")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR029")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -7221,8 +9555,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "0c8cee62-44bc-5994-8d88-ebbdd8915c32")
-		(property "Reference" "#PWR030"
+		(uuid "478dea07-8cdd-5264-a722-3f0502767374")
+		(property "Reference" "#PWR040"
 			(at 134.62 148.59 0)
 			(effects
 				(font
@@ -7267,12 +9601,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "037ac186-8cc6-5daa-950f-621e4001b0e9")
+			(uuid "833a76b1-f03c-5f47-afb1-6e7e07238cd6")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR030")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -7357,8 +9691,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2e657702-35a6-509a-bdd8-1382ef5351ba")
-		(property "Reference" "#PWR031"
+		(uuid "dee27c36-c72a-5f4d-9a62-e9e875c6f503")
+		(property "Reference" "#PWR041"
 			(at 165.1 148.59 0)
 			(effects
 				(font
@@ -7403,12 +9737,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "426fe791-fe3a-5223-af37-ab72366dad8f")
+			(uuid "ded09f92-1564-5e89-8288-147e9537a62d")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR031")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -7493,8 +9827,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "41ecf3a4-a417-5a0d-888b-8dc887df4821")
-		(property "Reference" "#PWR032"
+		(uuid "2046864a-047b-5618-8b19-0981e5779790")
+		(property "Reference" "#PWR042"
 			(at 195.58 148.59 0)
 			(effects
 				(font
@@ -7539,12 +9873,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "58ef0d72-0735-5993-82e8-2abce187f26e")
+			(uuid "bd91a361-adfd-5d46-af6c-774ff23e5dc2")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR032")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -7680,7 +10014,7 @@
 			)
 		)
 	)
-	(text "ADV-2B · 2-bit adventsregister · variant A (bruksnotat AN-01)"
+	(text "ADV-2B · 2-bit adventsregister · bruksnotat AN-01"
 		(exclude_from_sim no)
 		(at 15.24 162.56 0)
 		(effects
@@ -7735,6 +10069,39 @@
 			(justify left bottom)
 		)
 		(uuid "e99ef2cc-a240-57c5-9608-27dbfa0c210e")
+	)
+	(text "Variant B (valgfri): XIAO ESP32-C3 i J2 og J3. T3 og T4 står over knappene og trykker for modulen."
+		(exclude_from_sim no)
+		(at 274.32 10.16 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "10d4805e-8ff1-589f-be26-1ec1d33fd6af")
+	)
+	(text "XIAO sett ovenfra med USB opp: J2 er venstre rad (D0 øverst), J3 er høyre rad (5V øverst)."
+		(exclude_from_sim no)
+		(at 274.32 15.24 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "b765c67e-5bd6-5c98-be0a-b539205864c6")
+	)
+	(text "R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT (valgfri): AM312 i J4, rød lysdiode D4."
+		(exclude_from_sim no)
+		(at 274.32 20.32 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "454b527e-4607-56b7-a93d-18de3b713b54")
 	)
 	(sheet_instances
 		(path "/"

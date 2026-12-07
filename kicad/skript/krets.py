@@ -1,4 +1,5 @@
-# ADV-2B variant A: komponenter og nett, rett fra koblingslisten i bruksnotat AN-01 (/diy, kapittel 3 og 4).
+# ADV-2B: komponenter og nett, rett fra koblingslistene i bruksnotat AN-01 (/diy, kapittel 3, 4 og 6).
+# Variant A er alt over streken. Variant B og NISSE_DETECT er valgfrie: står plassene tomme, virker kortet som variant A.
 # Leses av lag_skjema.py og lag_kort.py, så skjema og kort alltid har samme nettliste.
 
 # ref: (bibliotekssymbol, verdi, fotavtrykk, beskrivelse)
@@ -23,6 +24,21 @@ PARTS = {
     "SW1": ("Switch:SW_Push", "søndag", "Button_Switch_THT:SW_PUSH_6mm", "Taktil bryter, CLK"),
     "SW2": ("Switch:SW_Push", "25. des", "Button_Switch_THT:SW_PUSH_6mm", "Taktil bryter, RST"),
     "J1": ("Connector_Generic:Conn_01x02", "5V", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", "Til USB-C-breakout, 5 V. Se errata E1."),
+    # ---- variant B: en XIAO ESP32-C3 trykker på knappene. Modulen står i to hylselister.
+    "J2": ("Connector_Generic:Conn_01x07", "XIAO D0–D6", "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical", "XIAO ESP32-C3, raden med D0–D6"),
+    "J3": ("Connector_Generic:Conn_01x07", "XIAO 5V–D7", "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical", "XIAO ESP32-C3, raden med 5V, GND, 3V3 og D10–D7"),
+    "T3": ("Transistor_FET:2N7000", "2N7000", "Package_TO_SOT_THT:TO-92_Inline_Wide", "Trykker på søndagsknappen for modulen"),
+    "T4": ("Transistor_FET:2N7000", "2N7000", "Package_TO_SOT_THT:TO-92_Inline_Wide", "Trykker på resetknappen for modulen"),
+    "R7": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Holder T3 av til modulen har startet"),
+    "R8": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Holder T4 av til modulen har startet"),
+    "R9": ("Device:R", "22k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q0 fra 5 V til 3,3 V"),
+    "R10": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q0 fra 5 V til 3,3 V"),
+    "R11": ("Device:R", "22k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q1 fra 5 V til 3,3 V"),
+    "R12": ("Device:R", "47k", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Spenningsdeler, Q1 fra 5 V til 3,3 V"),
+    # ---- NISSE_DETECT: trenger variant B
+    "J4": ("Connector_Generic:Conn_01x03", "AM312", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "PIR-sensor AM312: +, UT, −"),
+    "D4": ("Device:LED", "Rød 3 mm", "LED_THT:LED_D3.0mm", "NISSE_DETECT"),
+    "R13": ("Device:R", "220", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Ca. 6 mA i D4 ved 3,3 V"),
     "H1": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
     "H2": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
     "H3": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
@@ -32,26 +48,38 @@ PARTS = {
 # nett: [(ref, pinne)]
 NETS = {
     "VCC": [("U1", "14"), ("U1", "4"), ("U1", "10"), ("U2", "14"), ("R1", "1"), ("R2", "1"),
-            ("R3", "1"), ("R4", "1"), ("C3", "1"), ("C4", "1"), ("J1", "1"), ("D3", "1")],
+            ("R3", "1"), ("R4", "1"), ("C3", "1"), ("C4", "1"), ("J1", "1"), ("D3", "1"), ("J3", "1")],
     "GND": [("U1", "7"), ("U2", "7"), ("U2", "3"), ("U2", "5"), ("U2", "9"), ("U2", "11"), ("U2", "13"),
             ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"), ("SW1", "2"), ("SW2", "2"),
-            ("T1", "1"), ("T2", "1"), ("J1", "2"), ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1")],
+            ("T1", "1"), ("T2", "1"), ("J1", "2"), ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1"),
+            ("J3", "2"), ("T3", "1"), ("T4", "1"), ("R7", "2"), ("R8", "2"), ("R10", "2"), ("R12", "2"), ("J4", "3"), ("D4", "1")],
     "CLK_KNAPP": [("U2", "1"), ("R1", "2"), ("C1", "1"), ("R5", "2")],
-    "CLK_SW": [("SW1", "1"), ("R5", "1")],
+    "CLK_SW": [("SW1", "1"), ("R5", "1"), ("T3", "3")],
     "CLK": [("U2", "2"), ("U1", "3")],
     "~{Q0}": [("U1", "6"), ("U1", "2"), ("U1", "11")],
     "~{Q1}": [("U1", "8"), ("U1", "12")],
     "RST": [("U1", "1"), ("U1", "13"), ("R2", "2"), ("C2", "1"), ("R6", "2"), ("D3", "2")],
-    "RST_SW": [("SW2", "1"), ("R6", "1")],
-    "Q0": [("U1", "5"), ("T2", "2")],
-    "Q1": [("U1", "9"), ("T1", "2")],
+    "RST_SW": [("SW2", "1"), ("R6", "1"), ("T4", "3")],
+    "Q0": [("U1", "5"), ("T2", "2"), ("R9", "1")],
+    "Q1": [("U1", "9"), ("T1", "2"), ("R11", "1")],
     "D1_A": [("R3", "2"), ("D1", "2")],
     "D1_K": [("D1", "1"), ("T1", "3")],
     "D2_A": [("R4", "2"), ("D2", "2")],
     "D2_K": [("D2", "1"), ("T2", "3")],
+    # variant B. XIAO sett ovenfra med USB opp: J2 er venstre rad (D0 øverst), J3 er høyre rad (5V øverst).
+    "CLK_UT": [("J2", "2"), ("T3", "2"), ("R7", "1")],       # D1 / GPIO3
+    "RST_UT": [("J2", "3"), ("T4", "2"), ("R8", "1")],       # D2 / GPIO4
+    "Q0_3V3": [("J2", "4"), ("R9", "2"), ("R10", "1")],      # D3 / GPIO5
+    "Q1_3V3": [("J2", "5"), ("R11", "2"), ("R12", "1")],     # D4 / GPIO6
+    "NISSE_LED": [("J2", "6"), ("R13", "1")],                # D5 / GPIO7
+    "NISSE_A": [("R13", "2"), ("D4", "2")],
+    "3V3": [("J3", "3"), ("J4", "1")],
+    "PIR": [("J3", "4"), ("J4", "2")],                       # D10 / GPIO10
 }
 
 # Ubrukte utganger på 74HC14 (inngangene ligger på GND over)
 NO_CONNECT = [("U2", p) for p in ("4", "6", "8", "10", "12")]
+# Ledige pinner på XIAO. D0, D8 og D9 styrer oppstarten av ESP32-C3 og får stå i fred.
+NO_CONNECT += [("J2", "1"), ("J2", "7"), ("J3", "5"), ("J3", "6"), ("J3", "7")]
 
 POWER = {"VCC", "GND"}

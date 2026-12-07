@@ -167,6 +167,20 @@ place("C3", 1, g(68), g(42))
 place("C4", 1, g(74), g(42))
 for k in range(4):
     place(f"H{k + 1}", 1, g(84 + 6 * k), g(42))
+# Variant B og NISSE_DETECT, til høyre på arket
+place("J2", 1, g(124), g(16))
+place("J3", 1, g(140), g(16))
+place("T3", 1, g(122), g(34))
+place("R7", 1, g(132), g(34))
+place("T4", 1, g(144), g(34))
+place("R8", 1, g(154), g(34))
+place("R9", 1, g(124), g(48))
+place("R10", 1, g(132), g(48))
+place("R11", 1, g(146), g(48))
+place("R12", 1, g(154), g(48))
+place("J4", 1, g(124), g(62))
+place("D4", 1, g(140), g(62))
+place("R13", 1, g(150), g(62))
 for k, u in enumerate(range(2, 7)):
     place("U2", u, g(32 + 12 * k), g(56))
 
@@ -180,11 +194,14 @@ if missing:
     raise SystemExit(f"Ikke plassert: {sorted(missing)}")
 
 notes = [
-    ("ADV-2B · 2-bit adventsregister · variant A (bruksnotat AN-01)", g(6), g(64), 2.0),
+    ("ADV-2B · 2-bit adventsregister · bruksnotat AN-01", g(6), g(64), 2.0),
     ("PRE på begge vippene (pinne 4 og 10) til VCC. Ubrukte innganger på 74HC14 til GND.", g(6), g(67), 1.5),
     ("C2 gir power-on reset, så registeret starter i 00. D3 tømmer C2 når strømmen går. 100 nF tett ved hver brikke.", g(6), g(69), 1.5),
     ("D1 = venstre lys (Q1, 2¹), D2 = høyre (Q0, 2⁰).", g(6), g(71), 1.5),
     ("made with ♥ and off-by-one", g(6), g(73.5), 1.5),
+    ("Variant B (valgfri): XIAO ESP32-C3 i J2 og J3. T3 og T4 står over knappene og trykker for modulen.", g(108), g(4), 1.5),
+    ("XIAO sett ovenfra med USB opp: J2 er venstre rad (D0 øverst), J3 er høyre rad (5V øverst).", g(108), g(6), 1.5),
+    ("R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT (valgfri): AM312 i J4, rød lysdiode D4.", g(108), g(8), 1.5),
 ]
 for i, (t, x, y, s) in enumerate(notes):
     eff = font(s, justify=["left", "bottom"])
@@ -193,9 +210,9 @@ for i, (t, x, y, s) in enumerate(notes):
     items.append(["text", Q(t), ["exclude_from_sim", "no"], ["at", r2(x), r2(y), 0], eff, ["uuid", uid("note", i)]])
 
 sch = ["kicad_sch", ["version", "20250114"], ["generator", Q("eeschema")], ["generator_version", Q("9.0")],
-       ["uuid", ROOT], ["paper", Q("A4")],
+       ["uuid", ROOT], ["paper", Q("A3")],
        ["title_block", ["title", Q("ADV-2B · 2 Bit Advent")], ["date", Q("2026-12-07")], ["rev", Q("A")],
-        ["company", Q("advent.teinum.no")], ["comment", 1, Q("Variant A: 74HC74 + 74HC14, to flicker-LED-er")],
+        ["company", Q("advent.teinum.no")], ["comment", 1, Q("Variant A: 74HC74 + 74HC14. Variant B: + XIAO ESP32-C3")],
         ["comment", 2, Q("Bruksnotat AN-01, https://advent.teinum.no/diy")]],
        ["lib_symbols", *lib.values()], *items,
        ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]], ["embedded_fonts", "no"]]

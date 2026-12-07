@@ -95,7 +95,7 @@ for name in NETS:
     nets[name] = ni
 pin_net = {(r, p): n for n, lst in NETS.items() for r, p in lst}
 for r, p in NO_CONNECT:  # samme navn som eeschema gir ukoblede pinner
-    name = f"unconnected-({r}-Pad{p})"
+    name = f"unconnected-({r}-Pin_{p}-Pad{p})" if r.startswith("J") else f"unconnected-({r}-Pad{p})"
     nets[name] = pn.NETINFO_ITEM(board, name)
     board.Add(nets[name])
     pin_net[(r, p)] = name
@@ -113,6 +113,11 @@ PLACE = {
     "R2": (398, 345, 0), "C2": (440, 345, 0),
     "R5": (62, 190, 90), "R6": (618, 190, 90), "D3": (488, 345, 0),
     "J1": (648, 262, 0),
+    # variant B: XIAO-en ligger med USB-C ut over venstre kortkant. J3 er raden med 5V, J2 raden med D0.
+    "J3": (48, 246.1, 90), "J2": (48, 303.9, 90),
+    "R9": (160, 285, 0), "R10": (210, 285, 0), "R7": (150, 310, 0), "T3": (205, 312, 0),
+    "R11": (420, 285, 0), "R12": (470, 285, 0), "R8": (430, 310, 0), "T4": (485, 312, 0),
+    "J4": (340, 168, 90), "D4": (340, 196, 0), "R13": (340, 243, 0),
     "H1": (36, 36, 0), "H2": (644, 36, 0), "H3": (36, 344, 0), "H4": (644, 344, 0),
 }
 
@@ -139,9 +144,9 @@ for ref, (lib_id, value, fpid, desc) in PARTS.items():
             p.SetNet(nets[n])
             if n.startswith("unconnected-"):
                 p.SetPinType("no_connect")
-            if n == "GND" and ref in ("T1", "T2"):  # TO-92-pinnene står for tett for termiske eiker
+            if n == "GND" and ref in ("T1", "T2", "T3", "T4"):  # TO-92-pinnene står for tett for termiske eiker
                 p.SetLocalZoneConnection(pn.ZONE_CONNECTION_FULL)
-    if ref.startswith("H"):
+    if ref.startswith("H") or ref in ("J2", "J3"):  # J2 og J3 er merket «XIAO ESP32-C3» i silketrykket
         fp.Reference().SetVisible(False)
     fp.Value().SetVisible(False)
 
@@ -181,6 +186,12 @@ def zone(points, layer, net=None, rule=False, name=""):
 
 for cx in (200, 480):
     zone(circle_poly((cx, 145), 92), pn.F_Cu, rule=True, name=f"telyskopp {cx}")
+
+# Freerouting legger gjerne spor helt ute ved kortkanten: hold en stripe på 1,2 mm fri på begge sider.
+K = 1.2 / S
+for layer in (pn.F_Cu, pn.B_Cu):
+    for x0, y0, x1, y1 in ((8, 8, 672, 8 + K), (8, 372 - K, 672, 372), (8, 8, 8 + K, 372), (672 - K, 8, 672, 372)):
+        zone([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], layer, rule=True, name="kortkant")
 
 # ---------------------------------------------------------------- silketrykk
 def text(s, x, y, h, just="c", thick=None, layer=pn.F_SilkS):
@@ -223,7 +234,10 @@ text("søndag", 90, 82, 1.2)
 text("RST", 590, 96, 1.6)
 text("25. des", 590, 82, 1.2)
 text("NISSE_DETECT", 340, 222, 1.0)
-silk_circle((340, 196), 6)
+for i, t in enumerate(("+", "UT", "−")):
+    text(t, 340 + (i - 1) * 2.54 / S, 159, 1.0)
+text("XIAO ESP32-C3", 48, 273, 1.0)
+text("← USB", 48, 283, 1.0)
 text("made with ♥ and off-by-one", 640, 366, 1.2, just="r")
 text("ADV-2B · rev. A · advent.teinum.no/diy", 340, 28, 1.0)
 text("+5V", 648, 236, 1.0)
