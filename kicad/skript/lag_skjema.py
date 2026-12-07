@@ -180,6 +180,8 @@ place("R12", 1, g(154), g(48))
 place("J4", 1, g(124), g(62))
 place("D4", 1, g(140), g(62))
 place("R13", 1, g(150), g(62))
+place("R14", 1, g(124), g(74))
+place("BZ1", 1, g(134), g(74))
 for k, u in enumerate(range(2, 7)):
     place("U2", u, g(32 + 12 * k), g(56))
 

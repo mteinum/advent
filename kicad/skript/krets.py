@@ -39,6 +39,9 @@ PARTS = {
     "J4": ("Connector_Generic:Conn_01x03", "AM312", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "PIR-sensor AM312: +, UT, −"),
     "D4": ("Device:LED", "Rød 3 mm", "LED_THT:LED_D3.0mm", "NISSE_DETECT"),
     "R13": ("Device:R", "220", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Ca. 6 mA i D4 ved 3,3 V"),
+    # ---- piezo: lyd ved ny søndag og når nissen oppdages
+    "BZ1": ("Device:Buzzer", "Piezo", "Buzzer_Beeper:Buzzer_15x7.5RM7.6", "Passiv piezo, 14 mm, 7,6 mm mellom beina"),
+    "R14": ("Device:R", "220", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", "Begrenser strømmen fra modulen til piezoen"),
     "H1": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
     "H2": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
     "H3": ("Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", "Festehull"),
@@ -52,7 +55,7 @@ NETS = {
     "GND": [("U1", "7"), ("U2", "7"), ("U2", "3"), ("U2", "5"), ("U2", "9"), ("U2", "11"), ("U2", "13"),
             ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"), ("SW1", "2"), ("SW2", "2"),
             ("T1", "1"), ("T2", "1"), ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1"),
-            ("J3", "2"), ("T3", "1"), ("T4", "1"), ("R7", "2"), ("R8", "2"), ("R10", "2"), ("R12", "2"), ("J4", "3"), ("D4", "1")],
+            ("J3", "2"), ("T3", "1"), ("T4", "1"), ("R7", "2"), ("R8", "2"), ("R10", "2"), ("R12", "2"), ("J4", "3"), ("D4", "1"), ("BZ1", "2")],
     "CLK_KNAPP": [("U2", "1"), ("R1", "2"), ("C1", "1"), ("R5", "2")],
     "CLK_SW": [("SW1", "1"), ("R5", "1"), ("T3", "3")],
     "CLK": [("U2", "2"), ("U1", "3")],
@@ -73,6 +76,8 @@ NETS = {
     "Q1_3V3": [("J2", "5"), ("R11", "2"), ("R12", "1")],     # D4 / GPIO6
     "NISSE_LED": [("J2", "6"), ("R13", "1")],                # D5 / GPIO7
     "NISSE_A": [("R13", "2"), ("D4", "2")],
+    "SUMMER": [("J3", "7"), ("R14", "1")],                    # D7 / GPIO20
+    "SUMMER_A": [("R14", "2"), ("BZ1", "1")],
     "3V3": [("J3", "3"), ("J4", "1")],
     "PIR": [("J3", "4"), ("J4", "2")],                       # D10 / GPIO10
 }
@@ -80,6 +85,6 @@ NETS = {
 # Ubrukte utganger på 74HC14 (inngangene ligger på GND over)
 NO_CONNECT = [("U2", p) for p in ("4", "6", "8", "10", "12")]
 # Ledige pinner på XIAO. D0, D8 og D9 styrer oppstarten av ESP32-C3 og får stå i fred.
-NO_CONNECT += [("J2", "1"), ("J2", "7"), ("J3", "5"), ("J3", "6"), ("J3", "7")]
+NO_CONNECT += [("J2", "1"), ("J2", "7"), ("J3", "5"), ("J3", "6")]
 
 POWER = {"VCC", "GND"}

@@ -115,7 +115,7 @@ pre .c{color:var(--mut)}
 
 <figure class="top">
 <div class="car-img"><img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper, klokkemodulen med USB-C til venstre og en liten hvit bevegelsessensor mellom lysene, på et mørkt bord"></div>
-<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. Klokkemodulen står til venstre, og den hvite kuppelen mellom lysene er NISSE_DETECT. LED-telys, se errata E4.</figcaption>
+<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. Klokkemodulen står til venstre, den hvite kuppelen mellom lysene er NISSE_DETECT, og den svarte sylinderen til høyre er piezoen. LED-telys, se errata E4.</figcaption>
 </figure>
 
 <section aria-labelledby="h1">
@@ -239,6 +239,7 @@ pre .c{color:var(--mut)}
 <tr><td class="mono">R7, R8, R10, R12</td><td class="n">4</td><td class="mono">47 kΩ</td><td>R7 og R8 holder T3 og T4 av mens modulen starter. R10 og R12 er nedre halvdel av spenningsdelerne.</td></tr>
 <tr><td class="mono">R9, R11</td><td class="n">2</td><td class="mono">22 kΩ</td><td>Øvre halvdel av spenningsdelerne for Q0 og Q1.</td></tr>
 <tr><td class="mono">J4, D4, R13</td><td class="n">1</td><td>AM312, rød lysdiode 3 mm, <span class="mono">220 Ω</span></td><td>NISSE_DETECT, se kapittel 6.</td></tr>
+<tr><td class="mono">BZ1, R14</td><td class="n">1</td><td>Passiv piezo 14 mm, <span class="mono">220 Ω</span></td><td>Lyd ved ny søndag og når nissen oppdages.</td></tr>
 </tbody>
 </table>
 </div>
@@ -274,7 +275,7 @@ pre .c{color:var(--mut)}
 <li><b>Første vippe.</b> Koble 1Q̄ (6) til 1D (2), og Schmitt-utgangen til 1CLK (3). Flytt prøve-LED-en til 1Q (5). Hvert trykk skal nå skru den av eller på.</li>
 <li><b>Andre vippe.</b> Koble 1Q̄ (6) til 2CLK (11), og 2Q̄ (8) til 2D (12). Nå teller du: 00, 01, 10, 11, 00.</li>
 <li><b>Reset.</b> Bygg R2, C2, D3, R6 og SW2 og koble noden til 1CLR̅ (1) og 2CLR̅ (13). Trekk ut og sett i strømmen igjen: registeret skal starte på 00. Trykk RST midt i en telling: tilbake til 00.</li>
-<li><b>Modulen.</b> Bygg T3 og T4 over hver sin knapp, med R7 og R8 fra gate til GND, og spenningsdelerne R9–R12 fra Q0 og Q1. Koble til pinnene i tabellen i kapittel 6 og last opp koden. Til nå har modulen bare vært strømforsyning. Nå trykker den selv.</li>
+<li><b>Modulen.</b> Bygg T3 og T4 over hver sin knapp, med R7 og R8 fra gate til GND, og spenningsdelerne R9–R12 fra Q0 og Q1. Koble til pinnene i tabellen i kapittel 6, også piezoen, og last opp koden. Til nå har modulen bare vært strømforsyning. Nå trykker den selv.</li>
 <li><b>Lysene.</b> Bygg utgangstrinnet i figur 2 to ganger. Vil du bruke ferdige LED-telys, åpne dem, ta ut CR2032-batteriet og lodd to ledninger der batteriet satt: pluss til VCC gjennom en 100 Ω motstand, minus til drain på MOSFET-en. Telyset er laget for et 3 V knappcellebatteri og tåler ikke 5 V rett på.</li>
 <li><b>Inn i staken.</b> Lysdiodene går opp i telyskoppene i den 3D-printede staken, og breadboardet (eller kortet fra kapittel 7) i bunnen. Merk knappene «søndag» og «25. des».</li>
 </ol>
@@ -282,7 +283,7 @@ pre .c{color:var(--mut)}
 
 <section aria-labelledby="h6">
 <h2 id="h6"><span class="no">6</span>Klokkemodulen</h2>
-<p>Registeret kan telle, men det vet ikke hvilken dag det er. Det vet klokkemodulen: en <b>Seeed XIAO ESP32-C3</b>, en mikrokontrollermodul på størrelse med et frimerke. Den har to jobber, og bare to: å gi kretsen strøm, og å si fra når det er søndag. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
+<p>Registeret kan telle, men det vet ikke hvilken dag det er. Det vet klokkemodulen: en <b>Seeed XIAO ESP32-C3</b>, en mikrokontrollermodul på størrelse med et frimerke. Den har to jobber: å gi kretsen strøm, og å si fra når det er søndag. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
 <p>USB-C-kontakten på modulen forsyner hele kortet med 5 V. Før du har lastet opp koden, er det alt den gjør, og da teller du selv.</p>
 <div class="tbl">
 <table>
@@ -293,6 +294,7 @@ pre .c{color:var(--mut)}
 <tr><td class="mono">D3 (GPIO5)</td><td>Q0 (U1 pinne 5) gjennom R9 (22 kΩ), og R10 (47 kΩ) til GND</td><td>Spenningsdeler: 5 V blir 3,4 V.</td></tr>
 <tr><td class="mono">D4 (GPIO6)</td><td>Q1 (U1 pinne 9) gjennom R11 (22 kΩ), og R12 (47 kΩ) til GND</td><td>Samme som over.</td></tr>
 <tr><td class="mono">5V, GND</td><td>VCC og GND</td><td>USB-C på modulen forsyner hele kortet.</td></tr>
+<tr><td class="mono">D7 (GPIO20)</td><td>R14 (220 Ω) og piezoen BZ1</td><td>Lyd ved ny søndag og når nissen oppdages.</td></tr>
 <tr><td class="mono">D5 (GPIO7)</td><td>R13 (220 Ω) og D4, rød lysdiode</td><td>NISSE_DETECT, se under.</td></tr>
 <tr><td class="mono">3V3, D10 (GPIO10)</td><td>J4: pluss og utgang på AM312</td><td>NISSE_DETECT, se under.</td></tr>
 </tbody>
@@ -307,10 +309,12 @@ pre .c{color:var(--mut)}
 <li><b>Velg hjemmenettet</b> og skriv passordet. Det lagres i modulen, ikke i koden.</li>
 <li><b>Modulen starter på nytt</b>, henter klokka og stiller registeret. Bytter du ruter, dukker «ADV-2B» opp igjen etter ett minutt uten nett.</li>
 </ol>
-<pre><code><span class="c">// ADV-2B klokkekilde · Seeed XIAO ESP32-C3 · Arduino (esp32 3.x), ingen ekstra biblioteker</span>
+<pre><code><span class="c">// ADV-2B klokkemodul · Seeed XIAO ESP32-C3 · Arduino (esp32 3.x), ingen ekstra biblioteker</span>
 <span class="c">// Modulen trykker på knappene for deg. Registeret er fortsatt 74HC74.</span>
 <span class="c">// Første gang: koble mobilen til wifi-nettet «ADV-2B» og velg hjemmenettet på http://192.168.4.1</span>
+<span class="c">// Etterpå: http://adv2b.local viser dato, register og nisselogg.</span>
 #include &lt;DNSServer.h&gt;
+#include &lt;ESPmDNS.h&gt;
 #include &lt;Preferences.h&gt;
 #include &lt;WebServer.h&gt;
 #include &lt;WiFi.h&gt;
@@ -319,12 +323,20 @@ pre .c{color:var(--mut)}
 const uint8_t CLK_UT = 3, RST_UT = 4;       <span class="c">// D1, D2: gate på T3 og T4, som står over knappene</span>
 const uint8_t Q0_INN = 5, Q1_INN = 6;       <span class="c">// D3, D4: Q0 og Q1 gjennom spenningsdelere</span>
 const uint8_t NISSE_LED = 7, PIR = 10;      <span class="c">// D5, D10: NISSE_DETECT</span>
+const uint8_t SUMMER = 20;                  <span class="c">// D7: piezo gjennom R14</span>
 const char *OSLO = "CET-1CEST,M3.5.0,M10.5.0/3";
+
+<span class="c">// Still på disse etter smak</span>
+const int NATT_FRA = 23, NATT_TIL = 7;      <span class="c">// lysene er av fra kl. 23 til kl. 7. Like tall slår av nattmodus.</span>
+const bool LYD = true;                      <span class="c">// piezo ved ny søndag og når nissen oppdages</span>
+const int LOGG_MAKS = 24;
 
 Preferences minne;
 WebServer web(80);
 DNSServer dns;
 bool portal = false;
+uint16_t logg[LOGG_MAKS];                   <span class="c">// minutter etter midnatt 24. desember</span>
+int logg_n = 0;
 
 <span class="c">// Dager siden 1970-01-01 (days_from_civil, Howard Hinnant)</span>
 long dager(int y, int m, int d) {
@@ -336,12 +348,17 @@ long dager(int y, int m, int d) {
   return era * 146097 + doe - 719468;
 }
 
+<span class="c">// 1. søndag i advent for året julen hører til, som dager siden 1970</span>
+long forste_sondag(int ay) {
+  long jul = dager(ay, 12, 25);
+  int w = (int)((jul + 4) % 7);               <span class="c">// 0 = søndag (1970-01-01 var torsdag)</span>
+  return jul - (w ? w : 7) - 21;
+}
+
 <span class="c">// -1 = XX (før 1. søndag), 0..3 = 1.–4. søndag. Holder 11 til og med 6. januar.</span>
 int advent_q(int y, int m, int d) {
   int ay = (m == 1 &amp;&amp; d &lt;= 6) ? y - 1 : y;
-  long t = dager(y, m, d), jul = dager(ay, 12, 25);
-  int w = (int)((jul + 4) % 7);               <span class="c">// 0 = søndag (1970-01-01 var torsdag)</span>
-  long s1 = jul - (w ? w : 7) - 21;           <span class="c">// 1. søndag i advent</span>
+  long t = dager(y, m, d), jul = dager(ay, 12, 25), s1 = forste_sondag(ay);
   if (t &lt; s1) return -1;
   if (t &gt;= jul) return 3;
   return (int)((t - s1) / 7);
@@ -354,25 +371,86 @@ void trykk(uint8_t pin) {
   digitalWrite(pin, LOW); delay(300);         <span class="c">// la RC-leddet lade seg opp igjen</span>
 }
 
-<span class="c">// ---- wifi-oppsett fra mobilen</span>
-void side() {
-  String s = F("&lt;!doctype html&gt;&lt;meta name=viewport content='width=device-width'&gt;&lt;title&gt;ADV-2B&lt;/title&gt;"
-               "&lt;body style='font:16px monospace;max-width:22em;margin:2em auto'&gt;&lt;h1&gt;ADV-2B&lt;/h1&gt;"
-               "&lt;p&gt;Registeret trenger wifi for å vite hvilken dag det er.&lt;/p&gt;&lt;form method=post action=/lagre&gt;"
-               "&lt;p&gt;Nett&lt;br&gt;&lt;input name=ssid list=nett required&gt;&lt;datalist id=nett&gt;");
+void sett(int q) {                            <span class="c">// 0 med reset, resten ved å telle</span>
+  if (q == 0) { if (registeret() != 0) trykk(RST_UT); return; }
+  for (int i = 0; i &lt; 4 &amp;&amp; registeret() != q; i++) trykk(CLK_UT);
+}
+
+void pip(int hz, int ms) {
+  if (!LYD) { delay(ms); return; }
+  tone(SUMMER, hz); delay(ms); noTone(SUMMER);
+}
+
+<span class="c">// Ny søndag: registeret teller en hel runde, og piezoen spiller én tone per tent bit før den lander</span>
+void seremoni(int q) {
+  for (int i = 0; i &lt; 4; i++) { trykk(CLK_UT); pip(523 + 131 * registeret(), 120); }
+  sett(q);
+  const int toner[] = {523, 659, 784, 1047};
+  for (int i = 0; i &lt;= q; i++) { pip(toner[i], 180); delay(60); }
+}
+
+<span class="c">// ---- nisseloggen: hver bevegelse 24. desember, høyst én i minuttet</span>
+void logg_les(int aar) {                      <span class="c">// aar = året julen hører til</span>
+  if (minne.getInt("aar", 0) != aar) { minne.putInt("aar", aar); minne.remove("logg"); }
+  logg_n = minne.isKey("logg") ? minne.getBytes("logg", logg, sizeof logg) / sizeof logg[0] : 0;
+}
+
+void logg_skriv(int minutt) {
+  if (logg_n &amp;&amp; logg[logg_n - 1] == minutt) return;
+  if (logg_n == LOGG_MAKS) return;
+  logg[logg_n++] = minutt;
+  minne.putBytes("logg", logg, logg_n * sizeof logg[0]);
+  pip(1568, 60); delay(40); pip(2093, 90);
+}
+
+<span class="c">// ---- nettsider: oppsett når modulen mangler nett, ellers status</span>
+const char HODE[] PROGMEM = "&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content='width=device-width'&gt;"
+                            "&lt;title&gt;ADV-2B&lt;/title&gt;&lt;body style='font:16px monospace;max-width:24em;margin:2em auto;padding:0 1em'&gt;&lt;h1&gt;ADV-2B&lt;/h1&gt;";
+
+void oppsett() {
+  String s = FPSTR(HODE);
+  s += F("&lt;p&gt;Registeret trenger wifi for å vite hvilken dag det er.&lt;/p&gt;&lt;form method=post action=/lagre&gt;"
+         "&lt;p&gt;Nett&lt;br&gt;&lt;input name=ssid list=nett required&gt;&lt;datalist id=nett&gt;");
   int n = WiFi.scanComplete();
   for (int i = 0; i &lt; n; i++) s += "&lt;option&gt;" + WiFi.SSID(i) + "&lt;/option&gt;";
   s += F("&lt;/datalist&gt;&lt;p&gt;Passord&lt;br&gt;&lt;input name=pass type=password&gt;&lt;p&gt;&lt;button&gt;Lagre&lt;/button&gt;&lt;/form&gt;");
-  web.send(200, "text/html; charset=utf-8", s);
+  web.send(200, "text/html", s);
 }
 
 void lagre() {
   minne.putString("ssid", web.arg("ssid"));
   minne.putString("pass", web.arg("pass"));
-  web.send(200, "text/html; charset=utf-8", F("&lt;meta name=viewport content='width=device-width'&gt;"
-           "&lt;body style='font:16px monospace;margin:2em'&gt;Lagret. Registeret starter på nytt."));
+  web.send(200, "text/html", String(FPSTR(HODE)) + F("&lt;p&gt;Lagret. Registeret starter på nytt."));
   delay(1000);
   ESP.restart();
+}
+
+void status() {
+  struct tm t;
+  if (portal || !getLocalTime(&amp;t, 0) || t.tm_year &lt; 120) { oppsett(); return; }
+  int y = t.tm_year + 1900, m = t.tm_mon + 1, d = t.tm_mday, q = advent_q(y, m, d), r = registeret();
+  char linje[96];
+  String s = FPSTR(HODE);
+  snprintf(linje, sizeof linje, "&lt;p&gt;%02d.%02d.%04d kl. %02d:%02d", d, m, y, t.tm_hour, t.tm_min);
+  s += linje;
+  snprintf(linje, sizeof linje, "&lt;p&gt;Registeret: %d%d&lt;br&gt;Kalenderen: %s", r &gt;&gt; 1, r &amp; 1,
+           q &lt; 0 ? "XX" : q == 0 ? "00" : q == 1 ? "01" : q == 2 ? "10" : "11");
+  s += linje;
+  if (q &lt; 3) {
+    long igjen = forste_sondag(y) + 7L * (q + 1) - dager(y, m, d);
+    snprintf(linje, sizeof linje, "&lt;br&gt;Neste søndag i advent: om %ld dager", igjen);
+    s += linje;
+  }
+  s += F("&lt;h2 style='font-size:16px'&gt;NISSE_DETECT&lt;/h2&gt;");
+  bool jul = (m == 12 &amp;&amp; d &gt;= 24) || (m == 1 &amp;&amp; d &lt;= 6);
+  if (jul) logg_les(m == 1 ? y - 1 : y);
+  if (!jul) s += F("&lt;p&gt;Sover til 24. desember.");
+  else if (!logg_n) s += F("&lt;p&gt;Ingen nisse sett. Ennå.");
+  else {
+    s += F("&lt;p&gt;Bevegelse 24. desember:&lt;br&gt;");
+    for (int i = 0; i &lt; logg_n; i++) { snprintf(linje, sizeof linje, "kl. %02d:%02d&lt;br&gt;", logg[i] / 60, logg[i] % 60); s += linje; }
+  }
+  web.send(200, "text/html", s);
 }
 
 void start_portal() {
@@ -380,9 +458,6 @@ void start_portal() {
   WiFi.softAP("ADV-2B");
   WiFi.scanNetworks(true);
   dns.start(53, "*", WiFi.softAPIP());        <span class="c">// alle adresser peker hit, så mobilen åpner siden selv</span>
-  web.on("/lagre", HTTP_POST, lagre);
-  web.onNotFound(side);
-  web.begin();
   portal = true;
   Serial.println("Oppsett: koble til wifi-nettet ADV-2B");
 }
@@ -396,44 +471,69 @@ void setup() {
   configTzTime(OSLO, "pool.ntp.org", "time.cloudflare.com");
   if (ssid.length()) {
     WiFi.mode(WIFI_STA);
+    WiFi.setHostname("adv2b");
     WiFi.begin(ssid.c_str(), minne.getString("pass", "").c_str());
+    MDNS.begin("adv2b");
   } else {
     start_portal();
   }
+  web.on("/lagre", HTTP_POST, lagre);
+  web.onNotFound(status);
+  web.begin();
 }
 
 void loop() {
   static unsigned long sist = 0;
-  if (portal) { dns.processNextRequest(); web.handleClient(); }
+  static bool pir_sist = false;
+  if (portal) dns.processNextRequest();
+  web.handleClient();
   <span class="c">// Feil passord eller ny ruter: åpne oppsettet igjen etter ett minutt uten nett</span>
   if (!portal &amp;&amp; WiFi.status() != WL_CONNECTED &amp;&amp; millis() &gt; 60000 &amp;&amp; time(nullptr) &lt; 1700000000) start_portal();
 
   struct tm t;
-  bool vet_dato = getLocalTime(&amp;t, 0) &amp;&amp; t.tm_year &gt; 120;
-  bool julaften = vet_dato &amp;&amp; t.tm_mon == 11 &amp;&amp; t.tm_mday == 24;
-  digitalWrite(NISSE_LED, julaften &amp;&amp; digitalRead(PIR));
+  if (!getLocalTime(&amp;t, 0) || t.tm_year &lt; 120) return;
+  int y = t.tm_year + 1900, m = t.tm_mon + 1, d = t.tm_mday;
 
-  if (!vet_dato || millis() - sist &lt; 10000) return;
+  bool julaften = m == 12 &amp;&amp; d == 24, pir = digitalRead(PIR);
+  digitalWrite(NISSE_LED, julaften &amp;&amp; pir);
+  if (julaften &amp;&amp; pir &amp;&amp; !pir_sist) { logg_les(y); logg_skriv(t.tm_hour * 60 + t.tm_min); }
+  pir_sist = pir;
+
+  if (millis() - sist &lt; 10000) return;
   sist = millis();
-  int q = advent_q(t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
-  if (q &lt; 0) {
-    if (registeret() != 0) trykk(RST_UT);     <span class="c">// XX: begge lys av</span>
+  int q = advent_q(y, m, d), merke = (m == 1 ? y - 1 : y) * 4 + q;   <span class="c">// ett merke per søndag per år</span>
+  bool natt = NATT_FRA != NATT_TIL &amp;&amp;
+              (NATT_FRA &gt; NATT_TIL ? t.tm_hour &gt;= NATT_FRA || t.tm_hour &lt; NATT_TIL : t.tm_hour &gt;= NATT_FRA &amp;&amp; t.tm_hour &lt; NATT_TIL);
+  if (q &lt; 0 || natt) {
+    sett(0);                                  <span class="c">// XX og natt: begge lys av</span>
+  } else if (q &gt; 0 &amp;&amp; minne.getInt("vist", -1) != merke) {
+    seremoni(q);                              <span class="c">// første gang denne søndagens tilstand vises</span>
+    minne.putInt("vist", merke);
   } else {
-    for (int i = 0; i &lt; 4 &amp;&amp; registeret() != q; i++) trykk(CLK_UT);
+    sett(q);
   }
-  Serial.printf("%04d-%02d-%02d %02d:%02d  skal være %d, registeret er %d\n",
-                t.tm_year + 1900, t.tm_mon + 1, t.tm_mday, t.tm_hour, t.tm_min, q, registeret());
+  Serial.printf("%04d-%02d-%02d %02d:%02d  kalender %d, register %d%s\n", y, m, d, t.tm_hour, t.tm_min, q, registeret(), natt ? ", natt" : "");
 }</code></pre>
 <p style="font-size:14px;color:var(--mut)">Legg merke til at XX og 00 ser like ut: begge lysene er av. Det er den samme kjente feilen som i databladet, nå i maskinvare.</p>
 
+<h3>Det modulen gjør utenom</h3>
+<p>Når den først vet hva klokka er, kan den like gjerne gjøre seg nyttig:</p>
+<ul>
+<li><b>Søndagsseremoni.</b> Første gang en ny søndag vises, teller registeret en hel runde, 00, 01, 10, 11, før det lander på riktig tilstand. Piezoen spiller én tone per tent søndag.</li>
+<li><b>Nattmodus.</b> Lysene er av fra kl. 23 til kl. 7. Derfor kommer seremonien søndag morgen og ikke ved midnatt. Tidene står øverst i koden, og like tall slår nattmodus av.</li>
+<li><b>Statusside.</b> Åpne <code>http://adv2b.local</code> fra en mobil på samme nett. Siden viser dato, hva registeret står på, hva kalenderen mener det burde stå på, og nisseloggen.</li>
+<li><b>Stille drift.</b> Sett <code>LYD</code> til <code>false</code> øverst i koden, så tier piezoen.</li>
+</ul>
+
 <h3>NISSE_DETECT</h3>
 <p>Siden klokkemodulen kjenner datoen, vet den også når det er julaften. Midt på kortet, mellom lysene, står en AM312 PIR-sensor (J4) og en rød 3 mm lysdiode (D4). Lysdioden lyser når noe varmt beveger seg foran sensoren, men bare 24. desember. Resten av året er den av, og nissen går fri.</p>
+<p>Hver bevegelse den dagen får et pip fra piezoen og en linje i nisseloggen, med klokkeslett. Loggen ligger på statussiden og overlever strømbrudd, så du kan sjekke den julemorgen. Den skiller ikke mellom nisse, katt og far som henter vann.</p>
 <p>J4 er merket «+ UT −» i silketrykket. Sjekk merkingen på sensoren din før du lodder: snur du den, bytter pluss og minus plass.</p>
 </section>
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 116 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 114 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
 <section class="car" aria-roledescription="karusell" aria-label="Kortet i KiCad, tre bilder">
 <div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
@@ -471,7 +571,7 @@ void loop() {
 <tr><td class="mono">T1–T4</td><td class="n">10</td><td>2N7000, TO-92</td><td class="mono"><a href="https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma">4032&nbsp;7000</a></td><td class="n">13,50</td></tr>
 <tr><td class="mono">R1, R2, R7, R8, R10, R12</td><td class="n">10</td><td>47 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-47kohm-47k">4081&nbsp;0447</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">R3, R4</td><td class="n">10</td><td>100 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/product/resistor-carbon-film-0-25w-100ohm-100r/">4081&nbsp;0210</a></td><td class="n">10,00</td></tr>
-<tr><td class="mono">R5, R6, R13</td><td class="n">10</td><td>220 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-220ohm-220r">4081&nbsp;0222</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">R5, R6, R13, R14</td><td class="n">10</td><td>220 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-220ohm-220r">4081&nbsp;0222</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">D3</td><td class="n">50</td><td>1N4148, DO-35</td><td class="mono"><a href="https://www.electrokit.com/en/1n4148-do-35-75v-300ma">4031&nbsp;0010</a></td><td class="n">12,50</td></tr>
 <tr><td class="mono">C1, C2</td><td class="n">4</td><td>1 µF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/product/keramisk-mlcc-1uf-%C2%B110-50v-5mm/">4101&nbsp;7671</a></td><td class="n">15,60</td></tr>
 <tr><td class="mono">C3, C4</td><td class="n">4</td><td>100 nF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/keramisk-mlcc-100nf-50v-x7r-5mm">4101&nbsp;5538</a></td><td class="n">14,40</td></tr>
@@ -481,11 +581,12 @@ void loop() {
 <tr><td class="mono">J2, J3</td><td class="n">4</td><td>Hylselist 1 × 7, 2,54 mm</td><td class="mono"><a href="https://www.electrokit.com/en/hylslist-2.54mm-1x7p">4101&nbsp;6712</a></td><td class="n">14,20</td></tr>
 <tr><td class="mono">R9, R11</td><td class="n">10</td><td>22 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-22kohm-22k">4081&nbsp;0422</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">D4</td><td class="n">10</td><td>Rød lysdiode 3 mm, diffus</td><td class="mono"><a href="https://www.electrokit.com/en/led-3mm-rod-diffus-1300mcd">4030&nbsp;7000</a></td><td class="n">15,00</td></tr>
+<tr><td class="mono">BZ1</td><td class="n">2</td><td>Passiv piezo 14 mm, 7,6 mm mellom beina</td><td class="mono"><a href="https://www.electrokit.com/en/passive-piezo-buzzer-85db-12nf-14x7mm">4103&nbsp;7361</a></td><td class="n">9,80</td></tr>
 <tr><td class="mono">–</td><td class="n">6</td><td>IC-sokkel DIP-14, valgfritt</td><td class="mono"><a href="https://www.electrokit.com/en/dil-hallare-14-pin">4041&nbsp;0014</a></td><td class="n">11,70</td></tr>
 </tbody>
 </table>
 </div>
-<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 295 SEK. Frakten til Norge ser du først i kassen.</p>
+<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 305 SEK. Frakten til Norge ser du først i kassen.</p>
 <p><b>AM312</b> til NISSE_DETECT har ikke Electrokit. Søk etter «AM312 PIR» på AliExpress og kjøp den sammen med lysdiodene under.</p>
 <p><b>Lysdiodene</b> med blafring har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
 <p>Vil du ha alt i én pakke, har Electrokit vanlige 5 mm lysdioder som passer rett i D1 og D2. De lyser jevnt, uten blafring:</p>
@@ -509,6 +610,7 @@ void loop() {
 <li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Modulen retter det opp så snart den er tilbake på nett.</span></li>
 <li><b>E3</b><span>Mellom 01 og 10 står registeret i noen nanosekunder på 00, fordi Q0 faller før Q1 stiger. Dette er en ripple-teller. Øyet merker det ikke, og flammen heller ikke.</span></li>
 <li><b>E4</b><span>Ikke sett ekte telys på kortet. FR4 og stearin er ikke venner, og 30–40 W termisk er langt utenfor spesifikasjonen til en 74HC74.</span></li>
+<li><b>E5</b><span>Med nattmodus står registeret på 00 fra kl. 23 til kl. 7, også 4. søndag i advent. Databladet på forsiden nevner ikke søvn. Det bør det kanskje.</span></li>
 </ol>
 </aside>
 

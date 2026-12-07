@@ -3136,6 +3136,186 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Buzzer"
+			(pin_names
+				(offset 0.0254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "BZ"
+				(at 3.81 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Buzzer"
+				(at 3.81 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at -0.635 2.54 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at -0.635 2.54 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Buzzer, polarized"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quartz resonator ceramic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Buzzer*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Buzzer_0_1"
+				(polyline
+					(pts
+						(xy -1.651 1.905)
+						(xy -1.143 1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.397 2.159)
+						(xy -1.397 1.651)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 3.175)
+					(mid 3.1612 0)
+					(end 0 -3.175)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.175)
+						(xy 0 -3.175)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Buzzer_1_1"
+				(pin passive line
+					(at -2.54 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -7392,9 +7572,16 @@
 		(at 350.52 45.72)
 		(uuid "09864ae7-aea0-5943-a207-e6f73ad76266")
 	)
-	(no_connect
-		(at 350.52 48.26)
-		(uuid "3d1c15d9-e1f0-50ca-901f-ddfdf9dbe749")
+	(label "SUMMER"
+		(at 350.52 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d42b3d2d-f63a-5d5b-9db6-c51f63075bf6")
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
@@ -8850,6 +9037,238 @@
 		(uuid "d30fa1ac-9069-5d67-b986-2f86a16ae9b7")
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 314.96 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9756cbd2-0599-562e-b8f6-1c07ed06d319")
+		(property "Reference" "R14"
+			(at 316.99 187.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 314.96 187.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 313.18 187.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 314.96 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Begrenser strømmen fra modulen til piezoen"
+			(at 314.96 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b6b86d97-2d5f-52bd-8b4f-c2c7f7c6b824")
+		)
+		(pin "2"
+			(uuid "47df3600-9503-5c7f-8e2d-a48a6456d516")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SUMMER"
+		(at 314.96 184.15 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c859462a-4dfb-5493-b3c3-71822aca23c8")
+	)
+	(label "SUMMER_A"
+		(at 314.96 191.77 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bf856926-17b8-5ae9-b53f-d27f98a0441a")
+	)
+	(symbol
+		(lib_id "Device:Buzzer")
+		(at 340.36 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4d6372c2-a3c9-546f-ab9d-7cb240bc1027")
+		(property "Reference" "BZ1"
+			(at 344.17 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Piezo"
+			(at 344.17 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Buzzer_Beeper:Buzzer_15x7.5RM7.6"
+			(at 339.73 185.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 339.73 185.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Passiv piezo, 14 mm, 7,6 mm mellom beina"
+			(at 340.36 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a9487ed2-4297-5384-8a32-a485473d39fb")
+		)
+		(pin "2"
+			(uuid "78ef1e31-313f-53d4-8071-dac9288037ca")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "BZ1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SUMMER_A"
+		(at 337.82 185.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f040ba3a-cd34-53d3-baf2-88f1caa07e91")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 337.82 190.5 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "64e618ea-15da-55c3-b0cf-ae55a7a341db")
+		(property "Reference" "#PWR036"
+			(at 337.82 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 337.82 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 337.82 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 337.82 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 337.82 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2d2d0774-3637-5d19-a9fc-4e34cc04fa1b")
+		)
+		(instances
+			(project "adv2b"
+				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "74xx:74HC14")
 		(at 81.28 142.24 0)
 		(unit 2)
@@ -8924,8 +9343,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "64e618ea-15da-55c3-b0cf-ae55a7a341db")
-		(property "Reference" "#PWR036"
+		(uuid "ae00732d-d2eb-5feb-8058-2724c5f6d127")
+		(property "Reference" "#PWR037"
 			(at 73.66 148.59 0)
 			(effects
 				(font
@@ -8970,12 +9389,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d2d0774-3637-5d19-a9fc-4e34cc04fa1b")
+			(uuid "978b5f79-e37d-5978-8a70-908c73c08319")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR036")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -9060,8 +9479,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ae00732d-d2eb-5feb-8058-2724c5f6d127")
-		(property "Reference" "#PWR037"
+		(uuid "e234b837-fe1e-5570-b1fe-6a0bf852bc9f")
+		(property "Reference" "#PWR038"
 			(at 104.14 148.59 0)
 			(effects
 				(font
@@ -9106,12 +9525,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "978b5f79-e37d-5978-8a70-908c73c08319")
+			(uuid "09256bfa-04be-5225-b214-98084b476c12")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -9200,8 +9619,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e234b837-fe1e-5570-b1fe-6a0bf852bc9f")
-		(property "Reference" "#PWR038"
+		(uuid "91cb5c7e-d5f5-5b67-839d-411360f26836")
+		(property "Reference" "#PWR039"
 			(at 134.62 148.59 0)
 			(effects
 				(font
@@ -9246,12 +9665,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "09256bfa-04be-5225-b214-98084b476c12")
+			(uuid "8df4e410-bffa-5e7e-9fd3-863bea30b910")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR038")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -9336,8 +9755,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "91cb5c7e-d5f5-5b67-839d-411360f26836")
-		(property "Reference" "#PWR039"
+		(uuid "478dea07-8cdd-5264-a722-3f0502767374")
+		(property "Reference" "#PWR040"
 			(at 165.1 148.59 0)
 			(effects
 				(font
@@ -9382,12 +9801,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8df4e410-bffa-5e7e-9fd3-863bea30b910")
+			(uuid "833a76b1-f03c-5f47-afb1-6e7e07238cd6")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR039")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -9472,8 +9891,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "478dea07-8cdd-5264-a722-3f0502767374")
-		(property "Reference" "#PWR040"
+		(uuid "dee27c36-c72a-5f4d-9a62-e9e875c6f503")
+		(property "Reference" "#PWR041"
 			(at 195.58 148.59 0)
 			(effects
 				(font
@@ -9518,12 +9937,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "833a76b1-f03c-5f47-afb1-6e7e07238cd6")
+			(uuid "ded09f92-1564-5e89-8288-147e9537a62d")
 		)
 		(instances
 			(project "adv2b"
 				(path "/ecf000a9-cece-5f83-8d9c-e64afb6c346f"
-					(reference "#PWR040")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
