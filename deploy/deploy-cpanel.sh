@@ -71,7 +71,20 @@ options=(-z --chmod=Fu=rw,Fgo=r --no-perms --no-owner --no-group --itemize-chang
 # Bildene først, så siden aldri peker på et bilde som ikke er lastet opp. .htaccess sist:
 # før den er på plass svarer index.html som før.
 rsync "${options[@]}" -- "$site_dir"/og-*.png "$site_dir"/diy-*.jpg "$site_dir"/kicad/produksjon/adv2b-gerber.zip "$site_dir"/kicad/produksjon/kort-topp.png "$site_dir"/kicad/produksjon/kort-3d.png "$site_dir"/kicad/produksjon/kort-bunn.png "advent-deploy:$destination/"
+# Cloudflare holder på bilder og zip i fire timer. Hver fil får derfor sjekksummen sin som ?v= i diy.html,
+# så adressen endrer seg når innholdet gjør det. diy.html i repoet har rene filnavn.
+diy=$ssh_dir/diy.html
+cp -- "$site_dir/diy.html" "$diy"
+for f in diy-11.jpg kicad/produksjon/adv2b-gerber.zip kicad/produksjon/kort-topp.png kicad/produksjon/kort-3d.png kicad/produksjon/kort-bunn.png; do
+  name=${f##*/}
+  sum=$(cksum < "$site_dir/$f"); sum=${sum%% *}
+  grep -q -- "$name\"" "$diy" || fail "diy.html does not reference $name."
+  sed -i.bak "s/${name//./\\.}\"/$name?v=$sum\"/g" "$diy"
+done
+rm -f -- "$diy.bak"
 for f in index.html diy.html index.php .htaccess; do
-  rsync "${options[@]}" -- "$site_dir/$f" "advent-deploy:$destination/$f"
+  src=$site_dir/$f
+  [[ "$f" == diy.html ]] && src=$diy
+  rsync "${options[@]}" -- "$src" "advent-deploy:$destination/$f"
 done
 [[ "$mode" == --deploy ]] && printf 'Published to https://advent.teinum.no/\n' || printf 'Dry run complete; nothing published.\n'

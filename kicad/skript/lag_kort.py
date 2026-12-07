@@ -54,7 +54,7 @@ tb.SetTitle("ADV-2B · 2 Bit Advent")
 tb.SetRevision("A")
 tb.SetDate("2026-12-07")
 tb.SetCompany("advent.teinum.no")
-tb.SetComment(0, "Variant A, bruksnotat AN-01")
+tb.SetComment(0, "Bruksnotat AN-01")
 tb.SetComment(1, "2 lag, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk, ENIG")
 
 # ---------------------------------------------------------------- kortkant: avrundet rektangel
@@ -112,8 +112,7 @@ PLACE = {
     "C1": (242, 345, 0), "R1": (282, 345, 0),
     "R2": (398, 345, 0), "C2": (440, 345, 0),
     "R5": (62, 190, 90), "R6": (618, 190, 90), "D3": (488, 345, 0),
-    "J1": (648, 262, 0),
-    # variant B: XIAO-en ligger med USB-C ut over venstre kortkant. J3 er raden med 5V, J2 raden med D0.
+    # XIAO-en ligger med USB-C ut over venstre kortkant. J3 er raden med 5V, J2 raden med D0.
     "J3": (48, 246.1, 90), "J2": (48, 303.9, 90),
     "R9": (160, 285, 0), "R10": (210, 285, 0), "R7": (150, 310, 0), "T3": (205, 312, 0),
     "R11": (420, 285, 0), "R12": (470, 285, 0), "R8": (430, 310, 0), "T4": (485, 312, 0),
@@ -237,11 +236,9 @@ text("NISSE_DETECT", 340, 222, 1.0)
 for i, t in enumerate(("+", "UT", "−")):
     text(t, 340 + (i - 1) * 2.54 / S, 159, 1.0)
 text("XIAO ESP32-C3", 48, 273, 1.0)
-text("← USB", 48, 283, 1.0)
+text("← USB-C, 5 V", 48, 283, 1.0)
 text("made with ♥ and off-by-one", 640, 366, 1.2, just="r")
 text("ADV-2B · rev. A · advent.teinum.no/diy", 340, 28, 1.0)
-text("+5V", 648, 236, 1.0)
-text("GND", 648, 284, 1.0)
 star = [(0, -9), (2.6, -2.6), (9, -2.6), (3.9, 1.9), (5.8, 8.4), (0, 4.5), (-5.8, 8.4), (-3.9, 1.9), (-9, -2.6), (-2.6, -2.6)]
 for sx, sy, k in ((340, 60, 1.0), (316, 76, 0.75), (364, 76, 0.75)):
     poly([(sx + px * k, sy + py * k) for px, py in star], pn.F_SilkS)

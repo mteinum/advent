@@ -4,7 +4,6 @@
 "D1,D2","Flicker-LED","LED_THT:LED_D5.0mm","5 mm varmhvit med blafre-IC, høyre lys, Q0,5 mm varmhvit med blafre-IC, venstre lys, Q1","2"
 "D3","1N4148","Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal","Tømmer C2 når strømmen går, så reset virker etter korte brudd","1"
 "D4","Rød 3 mm","LED_THT:LED_D3.0mm","NISSE_DETECT","1"
-"J1","5V","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","Til USB-C-breakout, 5 V. Se errata E1.","1"
 "J2","XIAO D0–D6","Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical","XIAO ESP32-C3, raden med D0–D6","1"
 "J3","XIAO 5V–D7","Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical","XIAO ESP32-C3, raden med 5V, GND, 3V3 og D10–D7","1"
 "J4","AM312","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","PIR-sensor AM312: +, UT, −","1"

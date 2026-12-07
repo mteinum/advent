@@ -142,8 +142,6 @@ def g(n):
 
 
 # Plassering i skjemaet (A4). Rekkefølgen følger figur 1 og 2 i AN-01.
-J1_AT = (g(11), g(16))
-place("J1", 1, *J1_AT)
 place("R1", 1, g(18), g(11))
 place("C1", 1, g(23), g(24))
 place("SW1", 1, g(16), g(30))
@@ -167,9 +165,10 @@ place("C3", 1, g(68), g(42))
 place("C4", 1, g(74), g(42))
 for k in range(4):
     place(f"H{k + 1}", 1, g(84 + 6 * k), g(42))
-# Variant B og NISSE_DETECT, til høyre på arket
+# Modulen og NISSE_DETECT, til høyre på arket
+J3_AT = (g(140), g(16))
 place("J2", 1, g(124), g(16))
-place("J3", 1, g(140), g(16))
+place("J3", 1, *J3_AT)
 place("T3", 1, g(122), g(34))
 place("R7", 1, g(132), g(34))
 place("T4", 1, g(144), g(34))
@@ -184,10 +183,10 @@ place("R13", 1, g(150), g(62))
 for k, u in enumerate(range(2, 7)):
     place("U2", u, g(32 + 12 * k), g(56))
 
-# PWR_FLAG: J1 er en passiv kontakt, så ERC trenger å vite at den driver VCC og GND
-j1 = pins(lib["Connector_Generic:Conn_01x02"], 1)
-for n, px, py, a in j1:
-    flag(r2(J1_AT[0] + px), r2(J1_AT[1] - py))
+# PWR_FLAG: J3 er en passiv kontakt, så ERC trenger å vite at 5V og GND på XIAO-en driver VCC og GND
+for n, px, py, a in pins(lib["Connector_Generic:Conn_01x07"], 1):
+    if n in ("1", "2"):
+        flag(r2(J3_AT[0] + px), r2(J3_AT[1] - py))
 
 missing = {k for k in net_of if k not in seen}
 if missing:
@@ -199,7 +198,7 @@ notes = [
     ("C2 gir power-on reset, så registeret starter i 00. D3 tømmer C2 når strømmen går. 100 nF tett ved hver brikke.", g(6), g(69), 1.5),
     ("D1 = venstre lys (Q1, 2¹), D2 = høyre (Q0, 2⁰).", g(6), g(71), 1.5),
     ("made with ♥ and off-by-one", g(6), g(73.5), 1.5),
-    ("Variant B (valgfri): XIAO ESP32-C3 i J2 og J3. T3 og T4 står over knappene og trykker for modulen.", g(108), g(4), 1.5),
+    ("XIAO ESP32-C3 i J2 og J3 gir 5 V fra USB-C. T3 og T4 står over knappene og trykker for modulen.", g(108), g(4), 1.5),
     ("XIAO sett ovenfra med USB opp: J2 er venstre rad (D0 øverst), J3 er høyre rad (5V øverst).", g(108), g(6), 1.5),
     ("R9–R12 deler Q0 og Q1 ned fra 5 V til 3,4 V. NISSE_DETECT (valgfri): AM312 i J4, rød lysdiode D4.", g(108), g(8), 1.5),
 ]
@@ -212,7 +211,7 @@ for i, (t, x, y, s) in enumerate(notes):
 sch = ["kicad_sch", ["version", "20250114"], ["generator", Q("eeschema")], ["generator_version", Q("9.0")],
        ["uuid", ROOT], ["paper", Q("A3")],
        ["title_block", ["title", Q("ADV-2B · 2 Bit Advent")], ["date", Q("2026-12-07")], ["rev", Q("A")],
-        ["company", Q("advent.teinum.no")], ["comment", 1, Q("Variant A: 74HC74 + 74HC14. Variant B: + XIAO ESP32-C3")],
+        ["company", Q("advent.teinum.no")], ["comment", 1, Q("74HC74 + 74HC14, strøm og klokke fra XIAO ESP32-C3")],
         ["comment", 2, Q("Bruksnotat AN-01, https://advent.teinum.no/diy")]],
        ["lib_symbols", *lib.values()], *items,
        ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]], ["embedded_fonts", "no"]]

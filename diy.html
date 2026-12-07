@@ -103,19 +103,19 @@ pre .c{color:var(--mut)}
 <header class="hero">
 <div>
 <h1>Bygg ADV-2B selv</h1>
-<p>Fra nettside til ekte silisium: to D-vipper, to knapper og to blafrende lysdioder. Registeret teller adventssøndagene binært, akkurat som <a href="./">databladet</a> lover.</p>
+<p>Fra nettside til ekte silisium: to D-vipper, to knapper og to blafrende lysdioder, og en liten modul som holder styr på kalenderen. Registeret teller adventssøndagene binært, akkurat som <a href="./">databladet</a> lover.</p>
 </div>
 <dl class="facts mono">
 <dt>Byggetid</dt><dd>én kveld</dd>
 <dt>Lodding</dt><dd>valgfritt</dd>
 <dt>Brikker</dt><dd>2 × DIP-14</dd>
-<dt>Kode</dt><dd>ingen (variant A)</dd>
+<dt>Kode</dt><dd>én skisse</dd>
 </dl>
 </header>
 
 <figure class="top">
 <div class="car-img"><img src="diy-11.jpg" width="1600" height="1000" alt="Grønt kretskort med to tente LED-telys i aluminiumskopper, brikkene 74HC74 og 74HC14, to knapper og silketrykket 2 Bit Advent, på et mørkt bord"></div>
-<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. Variant B venter på modulen sin til venstre. LED-telys, se errata E4.</figcaption>
+<figcaption>Figur 0. Kortet fra kapittel 7, hentet fra KiCad-filene og rendret i Blender: utgang 11, 4. søndag i advent. Modulen står i hylselistene til venstre. LED-telys, se errata E4.</figcaption>
 </figure>
 
 <section aria-labelledby="h1">
@@ -234,7 +234,11 @@ pre .c{color:var(--mut)}
 <tr><td class="mono">C1, C2</td><td class="n">2</td><td class="mono">1 µF</td><td>Keramisk. Filter og power-on reset.</td></tr>
 <tr><td class="mono">C3, C4</td><td class="n">2</td><td class="mono">100 nF</td><td>Avkobling, én ved hver brikke.</td></tr>
 <tr><td class="mono">SW1, SW2</td><td class="n">2</td><td>Taktil bryter</td><td>Gjerne to farger: CLK og RST.</td></tr>
-<tr><td class="mono">J1</td><td class="n">1</td><td>USB-C-breakout, 5 V</td><td>Eller en gammel USB-kabel. Se errata E1 før du velger batteri.</td></tr>
+<tr><td class="mono">J2, J3</td><td class="n">1</td><td>Seeed XIAO ESP32-C3</td><td>Strøm fra USB-C, og den som trykker på knappene for deg. I to hylselister, 1 × 7.</td></tr>
+<tr><td class="mono">T3, T4</td><td class="n">2</td><td class="mono">2N7000</td><td>Står over knappene. Det er disse modulen trykker med.</td></tr>
+<tr><td class="mono">R7, R8, R10, R12</td><td class="n">4</td><td class="mono">47 kΩ</td><td>R7 og R8 holder T3 og T4 av mens modulen starter. R10 og R12 er nedre halvdel av spenningsdelerne.</td></tr>
+<tr><td class="mono">R9, R11</td><td class="n">2</td><td class="mono">22 kΩ</td><td>Øvre halvdel av spenningsdelerne for Q0 og Q1.</td></tr>
+<tr><td class="mono">J4, D4, R13</td><td class="n">1</td><td>AM312, rød lysdiode 3 mm, <span class="mono">220 Ω</span></td><td>Valgfritt: NISSE_DETECT, se kapittel 6.</td></tr>
 </tbody>
 </table>
 </div>
@@ -265,20 +269,21 @@ pre .c{color:var(--mut)}
 <h2 id="h5"><span class="no">5</span>Bygg det, steg for steg</h2>
 <p>Test etter hvert steg. Det er mye lettere å finne en feil i fire ledninger enn i førti.</p>
 <ol class="steps">
-<li><b>Strøm og avkobling.</b> Sett begge brikkene i breadboardet med VCC og GND, og en 100 nF over hver. Koble PRE̅ (pinne 4 og 10) til VCC, og de ubrukte 74HC14-inngangene til GND. Flytende CMOS-innganger gjør rare ting.</li>
+<li><b>Strøm og avkobling.</b> Sett modulen i breadboardet og koble til USB-C: pinnene 5V og GND er VCC og GND for resten. Sett inn begge brikkene med VCC og GND, og en 100 nF over hver. Koble PRE̅ (pinne 4 og 10) til VCC, og de ubrukte 74HC14-inngangene til GND. Flytende CMOS-innganger gjør rare ting.</li>
 <li><b>Knappen.</b> Bygg R1, C1, R5 og SW1 og koble noden til pinne 1 på 74HC14. Sett en lysdiode med 1 kΩ på pinne 2 som midlertidig prøve: den skal lyse mens du holder knappen inne, uten flimmer.</li>
 <li><b>Første vippe.</b> Koble 1Q̄ (6) til 1D (2), og Schmitt-utgangen til 1CLK (3). Flytt prøve-LED-en til 1Q (5). Hvert trykk skal nå skru den av eller på.</li>
 <li><b>Andre vippe.</b> Koble 1Q̄ (6) til 2CLK (11), og 2Q̄ (8) til 2D (12). Nå teller du: 00, 01, 10, 11, 00.</li>
 <li><b>Reset.</b> Bygg R2, C2, D3, R6 og SW2 og koble noden til 1CLR̅ (1) og 2CLR̅ (13). Trekk ut og sett i strømmen igjen: registeret skal starte på 00. Trykk RST midt i en telling: tilbake til 00.</li>
+<li><b>Modulen.</b> Bygg T3 og T4 over hver sin knapp, med R7 og R8 fra gate til GND, og spenningsdelerne R9–R12 fra Q0 og Q1. Koble til pinnene i tabellen i kapittel 6 og last opp koden. Til nå har modulen bare vært strømforsyning. Nå trykker den selv.</li>
 <li><b>Lysene.</b> Bygg utgangstrinnet i figur 2 to ganger. Vil du bruke ferdige LED-telys, åpne dem, ta ut CR2032-batteriet og lodd to ledninger der batteriet satt: pluss til VCC gjennom en 100 Ω motstand, minus til drain på MOSFET-en. Telyset er laget for et 3 V knappcellebatteri og tåler ikke 5 V rett på.</li>
 <li><b>Inn i staken.</b> Lysdiodene går opp i telyskoppene i den 3D-printede staken, og breadboardet (eller kortet fra kapittel 7) i bunnen. Merk knappene «søndag» og «25. des».</li>
 </ol>
 </section>
 
 <section aria-labelledby="h6">
-<h2 id="h6"><span class="no">6</span>Variant B: la en brikke trykke for deg</h2>
-<p>Variant A krever at du husker å trykke hver søndag. Variant B legger til en <b>Seeed XIAO ESP32-C3</b>, en mikrokontrollermodul på størrelse med et frimerke, som gjør det for deg. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
-<p>Kortet fra kapittel 7 har plass til alt. Lar du plassene stå tomme, har du variant A.</p>
+<h2 id="h6"><span class="no">6</span>Modulen: den som husker søndagene</h2>
+<p>Uten hjelp måtte du husket å trykke hver søndag. Det gjør en <b>Seeed XIAO ESP32-C3</b> for deg: en mikrokontrollermodul på størrelse med et frimerke. Den henter dato og klokkeslett fra nettet over wifi, så den trenger verken klokkebrikke eller batteri. Registeret er fortsatt 74HC74: modulen bare «trykker på knappene» med hver sin transistor, og leser Q0 og Q1 for å se om det stemmer. De manuelle knappene virker fortsatt, og blir rettet opp igjen i løpet av ti sekunder.</p>
+<p>Modulen er også strøminngangen: USB-C-kontakten på den forsyner hele kortet med 5 V. Før du har lastet opp koden, er det alt den gjør, og da teller du selv.</p>
 <div class="tbl">
 <table>
 <thead><tr><th>XIAO-pinne</th><th>Koblet til</th><th>Hvorfor</th></tr></thead>
@@ -287,23 +292,9 @@ pre .c{color:var(--mut)}
 <tr><td class="mono">D2 (GPIO4)</td><td>Gate på T4, og R8 (47 kΩ) til GND</td><td>T4 står over resetknappen på samme måte.</td></tr>
 <tr><td class="mono">D3 (GPIO5)</td><td>Q0 (U1 pinne 5) gjennom R9 (22 kΩ), og R10 (47 kΩ) til GND</td><td>Spenningsdeler: 5 V blir 3,4 V.</td></tr>
 <tr><td class="mono">D4 (GPIO6)</td><td>Q1 (U1 pinne 9) gjennom R11 (22 kΩ), og R12 (47 kΩ) til GND</td><td>Samme som over.</td></tr>
-<tr><td class="mono">5V, GND</td><td>VCC og GND</td><td>USB-C på modulen forsyner hele kortet. Da skal J1 stå tom: to strømkilder samtidig går mot hverandre.</td></tr>
+<tr><td class="mono">5V, GND</td><td>VCC og GND</td><td>USB-C på modulen forsyner hele kortet.</td></tr>
 <tr><td class="mono">D5 (GPIO7)</td><td>R13 (220 Ω) og D4, rød lysdiode</td><td>NISSE_DETECT, se under.</td></tr>
 <tr><td class="mono">3V3, D10 (GPIO10)</td><td>J4: pluss og utgang på AM312</td><td>NISSE_DETECT, se under.</td></tr>
-</tbody>
-</table>
-</div>
-<div class="tbl">
-<table>
-<thead><tr><th>Ref</th><th class="n">Ant.</th><th>Del</th><th>Merknad</th></tr></thead>
-<tbody>
-<tr><td class="mono">J2, J3</td><td class="n">1</td><td>Seeed XIAO ESP32-C3</td><td>I to hylselister, 1 × 7. Stiftlistene følger med modulen og må loddes på.</td></tr>
-<tr><td class="mono">T3, T4</td><td class="n">2</td><td class="mono">2N7000</td><td>Samme som T1 og T2.</td></tr>
-<tr><td class="mono">R7, R8, R10, R12</td><td class="n">4</td><td class="mono">47 kΩ</td><td>Samme som R1 og R2.</td></tr>
-<tr><td class="mono">R9, R11</td><td class="n">2</td><td class="mono">22 kΩ</td><td>Øvre halvdel av spenningsdelerne.</td></tr>
-<tr><td class="mono">J4</td><td class="n">1</td><td>AM312 PIR-sensor</td><td>Bare for NISSE_DETECT.</td></tr>
-<tr><td class="mono">D4</td><td class="n">1</td><td>Rød lysdiode, 3 mm</td><td>Bare for NISSE_DETECT.</td></tr>
-<tr><td class="mono">R13</td><td class="n">1</td><td class="mono">220 Ω</td><td>Bare for NISSE_DETECT. Samme som R5 og R6.</td></tr>
 </tbody>
 </table>
 </div>
@@ -436,13 +427,13 @@ void loop() {
 <p style="font-size:14px;color:var(--mut)">Legg merke til at XX og 00 ser like ut: begge lysene er av. Det er den samme kjente feilen som i databladet, nå i maskinvare.</p>
 
 <h3>Valgfritt: NISSE_DETECT</h3>
-<p>Midt på kortet, mellom lysene, er det plass til en AM312 PIR-sensor (J4) og en rød 3 mm lysdiode (D4). Lysdioden lyser når noe varmt beveger seg foran sensoren, men bare 24. desember. Resten av året er den av, og nissen går fri. NISSE_DETECT trenger variant B, siden det er modulen som vet hvilken dag det er.</p>
+<p>Midt på kortet, mellom lysene, er det plass til en AM312 PIR-sensor (J4) og en rød 3 mm lysdiode (D4). Lysdioden lyser når noe varmt beveger seg foran sensoren, men bare 24. desember. Resten av året er den av, og nissen går fri. Det er modulen som vet hvilken dag det er.</p>
 <p>J4 er merket «+ UT −» i silketrykket. Sjekk merkingen på sensoren din før du lodder: snur du den, bytter pluss og minus plass.</p>
 </section>
 
 <section aria-labelledby="h7">
 <h2 id="h7"><span class="no">7</span>Eget kretskort</h2>
-<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 119 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Kortet har plass til variant B og NISSE_DETECT også, se kapittel 6. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
+<p>Når breadboardet virker, er kortet klart: det er tegnet i <a href="https://www.kicad.org/">KiCad</a> med samme form som på forsiden, og det er det du ser i figur 0 og 3a–3c. Last ned <a href="adv2b-gerber.zip" download>Gerber- og borefilene</a> (zip, 116 kB) og send dem til en kortprodusent. Bestill 2 lag, 175,2 × 96,1 mm, 1,6 mm FR4, grønn loddemaske, hvitt silketrykk og ENIG-overflate, så kobberet faktisk ser ut som kobber. Silketrykket har selvfølgelig med «rev. A · ikke rør flammen» og «made with ♥ and off-by-one».</p>
 <section class="car" aria-roledescription="karusell" aria-label="Kortet i KiCad, tre bilder">
 <div class="car-track" tabindex="0" aria-label="Bilder, bruk piltastene for å bla">
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="1 av 3">
@@ -451,11 +442,11 @@ void loop() {
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="2 av 3">
 <div class="car-img cad"><img src="kort-3d.png" width="1124" height="676" loading="lazy" alt="Kretskortet i KiCad sett på skrå, med lysdiodene D1 og D2 midt i kobberringene og brikkene, motstandene og kondensatorene på rad nederst"></div>
-<figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet. De to hylselistene til venstre er plassen til XIAO-modulen i variant B.</figcaption>
+<figcaption>Figur 3b. Kortet i KiCad, på skrå. Alt er hullmontert, så det kan loddes på kjøkkenbordet. De to hylselistene til venstre er plassen til XIAO-modulen.</figcaption>
 </figure>
 <figure class="car-slide" role="group" aria-roledescription="lysbilde" aria-label="3 av 3">
 <div class="car-img cad"><img src="kort-bunn.png" width="990" height="554" loading="lazy" alt="Undersiden av kretskortet i KiCad, speilvendt: GND-flate, loddeøyne for alle hullmonterte komponenter og noen få spor, blant annet de to tykke sporene fra lysdiodene til transistorene"></div>
-<figcaption>Figur 3c. Undersiden, speilvendt, så J1 havner til venstre. Ingen komponenter, bare loddeøyne, GND-flate og sporene som ikke fikk plass oppå.</figcaption>
+<figcaption>Figur 3c. Undersiden, speilvendt, så modulen havner til høyre. Ingen komponenter, bare loddeøyne, GND-flate og sporene som ikke fikk plass oppå.</figcaption>
 </figure>
 </div>
 <div class="car-nav" role="group" aria-label="Velg bilde">
@@ -477,35 +468,24 @@ void loop() {
 <tbody>
 <tr><td class="mono">U1</td><td class="n">1</td><td>74HC74N, DIP-14 (TI)</td><td class="mono"><a href="https://www.electrokit.com/en/74hc74n-dip-14-dual-d-type-flip-flop-with-set-and-reset">4037&nbsp;0074</a></td><td class="n">10,50</td></tr>
 <tr><td class="mono">U2</td><td class="n">1</td><td>74HC14, DIP-14 (TI)</td><td class="mono"><a href="https://www.electrokit.com/en/74hc14-dip-14-hex-inverter-with-schmitt-trigger">4037&nbsp;0014</a></td><td class="n">10,80</td></tr>
-<tr><td class="mono">T1, T2</td><td class="n">10</td><td>2N7000, TO-92</td><td class="mono"><a href="https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma">4032&nbsp;7000</a></td><td class="n">13,50</td></tr>
-<tr><td class="mono">R1, R2</td><td class="n">10</td><td>47 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-47kohm-47k">4081&nbsp;0447</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">T1–T4</td><td class="n">10</td><td>2N7000, TO-92</td><td class="mono"><a href="https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma">4032&nbsp;7000</a></td><td class="n">13,50</td></tr>
+<tr><td class="mono">R1, R2, R7, R8, R10, R12</td><td class="n">10</td><td>47 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-47kohm-47k">4081&nbsp;0447</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">R3, R4</td><td class="n">10</td><td>100 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/product/resistor-carbon-film-0-25w-100ohm-100r/">4081&nbsp;0210</a></td><td class="n">10,00</td></tr>
-<tr><td class="mono">R5, R6</td><td class="n">10</td><td>220 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-220ohm-220r">4081&nbsp;0222</a></td><td class="n">10,00</td></tr>
+<tr><td class="mono">R5, R6, R13</td><td class="n">10</td><td>220 Ω, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-220ohm-220r">4081&nbsp;0222</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">D3</td><td class="n">50</td><td>1N4148, DO-35</td><td class="mono"><a href="https://www.electrokit.com/en/1n4148-do-35-75v-300ma">4031&nbsp;0010</a></td><td class="n">12,50</td></tr>
 <tr><td class="mono">C1, C2</td><td class="n">4</td><td>1 µF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/product/keramisk-mlcc-1uf-%C2%B110-50v-5mm/">4101&nbsp;7671</a></td><td class="n">15,60</td></tr>
 <tr><td class="mono">C3, C4</td><td class="n">4</td><td>100 nF X7R, 5 mm</td><td class="mono"><a href="https://www.electrokit.com/en/keramisk-mlcc-100nf-50v-x7r-5mm">4101&nbsp;5538</a></td><td class="n">14,40</td></tr>
 <tr><td class="mono">SW1</td><td class="n">6</td><td>Taktil bryter 6 × 6, rød</td><td class="mono"><a href="https://www.electrokit.com/en/tryckknapp-pcb-0.8mm-rod">4100&nbsp;2818</a></td><td class="n">15,00</td></tr>
 <tr><td class="mono">SW2</td><td class="n">10</td><td>Taktil bryter 6 × 6, svart</td><td class="mono"><a href="https://www.electrokit.com/en/tryckknapp-pcb-6x6x4.8mm-svart">4100&nbsp;1412</a></td><td class="n">12,50</td></tr>
-<tr><td class="mono">J1</td><td class="n">1</td><td>Stiftlist 1 × 40, brekkbar</td><td class="mono"><a href="https://www.electrokit.com/en/product/male-header-straight-2-54mm-1x40p-breakable-gold/">4100&nbsp;1167</a></td><td class="n">9,50</td></tr>
-<tr><td class="mono">–</td><td class="n">1</td><td>USB-C-breakout, 5,1 kΩ på CC</td><td class="mono"><a href="https://www.electrokit.com/en/breakout-board-usb-c-6-pins-3A">4103&nbsp;6209</a></td><td class="n">19,00</td></tr>
+<tr><td class="mono">–</td><td class="n">1</td><td>Seeed XIAO ESP32-C3, med antenne og stiftlister</td><td class="mono"><a href="https://www.electrokit.com/en/seeed-studio-xiao-esp32c3">4102&nbsp;4000</a></td><td class="n">109,00</td></tr>
+<tr><td class="mono">J2, J3</td><td class="n">4</td><td>Hylselist 1 × 7, 2,54 mm</td><td class="mono"><a href="https://www.electrokit.com/en/hylslist-2.54mm-1x7p">4101&nbsp;6712</a></td><td class="n">14,20</td></tr>
+<tr><td class="mono">R9, R11</td><td class="n">10</td><td>22 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-22kohm-22k">4081&nbsp;0422</a></td><td class="n">10,00</td></tr>
 <tr><td class="mono">–</td><td class="n">6</td><td>IC-sokkel DIP-14, valgfritt</td><td class="mono"><a href="https://www.electrokit.com/en/dil-hallare-14-pin">4041&nbsp;0014</a></td><td class="n">11,70</td></tr>
 </tbody>
 </table>
 </div>
-<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 175 SEK. Frakten til Norge ser du først i kassen.</p>
-<p><b>Variant B</b> trenger fire varer til fra Electrokit, ca. 150 SEK. Transistorene og resten av motstandene har du allerede til overs fra listen over.</p>
-<div class="tbl">
-<table>
-<thead><tr><th>Ref</th><th class="n">Kjøp</th><th>Del</th><th>Art.nr.</th><th class="n">SEK</th></tr></thead>
-<tbody>
-<tr><td class="mono">–</td><td class="n">1</td><td>Seeed XIAO ESP32-C3, med antenne og stiftlister</td><td class="mono"><a href="https://www.electrokit.com/en/seeed-studio-xiao-esp32c3">4102&nbsp;4000</a></td><td class="n">109,00</td></tr>
-<tr><td class="mono">J2, J3</td><td class="n">4</td><td>Hylselist 1 × 7, 2,54 mm</td><td class="mono"><a href="https://www.electrokit.com/en/hylslist-2.54mm-1x7p">4101&nbsp;6712</a></td><td class="n">14,20</td></tr>
-<tr><td class="mono">R9, R11</td><td class="n">10</td><td>22 kΩ, ¼ W</td><td class="mono"><a href="https://www.electrokit.com/en/motstand-kolfilm-0.25w-22kohm-22k">4081&nbsp;0422</a></td><td class="n">10,00</td></tr>
-<tr><td class="mono">D4</td><td class="n">10</td><td>Rød lysdiode 3 mm, diffus. Bare for NISSE_DETECT.</td><td class="mono"><a href="https://www.electrokit.com/en/led-3mm-rod-diffus-1300mcd">4030&nbsp;7000</a></td><td class="n">15,00</td></tr>
-</tbody>
-</table>
-</div>
-<p>AM312 til NISSE_DETECT har ikke Electrokit. Kjøp den sammen med lysdiodene under.</p>
+<p>«Kjøp» er Electrokits minste antall, så du får noen deler til overs. Prisene er fra desember 2026, med mva. og uten frakt. Alt i alt ca. 280 SEK. Frakten til Norge ser du først i kassen.</p>
+<p><b>NISSE_DETECT</b> er valgfritt. Den røde lysdioden har Electrokit: <a href="https://www.electrokit.com/en/led-3mm-rod-diffus-1300mcd">4030&nbsp;7000</a>, 15 SEK for ti. AM312 har de ikke. Kjøp den sammen med lysdiodene under.</p>
 <p><b>Lysdiodene</b> med blafring har ikke Electrokit lenger. Søk etter «5mm candle flicker LED» på AliExpress, som også står i VOEC-registeret. Kjøp noen ekstra. De blafrer ulikt, og noen blafrer for mye.</p>
 <p>Vil du ha alt i én pakke, har Electrokit vanlige 5 mm lysdioder som passer rett i D1 og D2. De lyser jevnt, uten blafring:</p>
 <div class="tbl">
@@ -525,7 +505,7 @@ void loop() {
 <h2 id="errh">Errata, AN-01 rev. A</h2>
 <ol>
 <li><b>E1</b><span>To lysdioder på 20 mA tømmer 3 × AA på to–tre døgn. Advent varer i fire uker. Bruk USB.</span></li>
-<li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Variant B retter det opp så snart den er tilbake på nett.</span></li>
+<li><b>E2</b><span>Registeret husker biten bare så lenge det har strøm. Etter et strømbrudd starter det på 00. Modulen retter det opp så snart den er tilbake på nett.</span></li>
 <li><b>E3</b><span>Mellom 01 og 10 står registeret i noen nanosekunder på 00, fordi Q0 faller før Q1 stiger. Dette er en ripple-teller. Øyet merker det ikke, og flammen heller ikke.</span></li>
 <li><b>E4</b><span>Ikke sett ekte telys på kortet. FR4 og stearin er ikke venner, og 30–40 W termisk er langt utenfor spesifikasjonen til en 74HC74.</span></li>
 </ol>
