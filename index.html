@@ -212,7 +212,9 @@ tr.on td{background:var(--hi)}
 </div>
 
 <style>
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:2px solid var(--ink);margin-top:32px;padding:20px 0 48px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:2px solid var(--ink);margin-top:32px;padding:20px 0 24px}
+.by{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);margin:0;padding:14px 0 48px;font-size:14px;color:var(--mut)}
+.by a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}
 .foot h3{font-size:15px;font-weight:600;margin:0 0 4px}
 .foot p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
 .foot a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}
@@ -224,6 +226,10 @@ tr.on td{background:var(--hi)}
 <div><h3>Kjente feil</h3><p>Før 1. søndag finnes ingen gyldig tilstand, siden 00 allerede er tatt. Registeret står da som udefinert, XX.</p></div>
 <div><h3>Bygg selv</h3><p>Vil du ha registeret på bordet, med ekte D-vipper og blafrende lysdioder? Se <a href="/diy">bruksnotat AN-01</a>.</p></div>
 </section>
+<footer class="by mono">
+<span>Morten Teinum · <a href="mailto:morten@teinum.no">morten@teinum.no</a></span>
+<a href="https://github.com/mteinum/advent">Kildekode på GitHub</a>
+</footer>
 </div>
 
 <script>
